@@ -26,13 +26,28 @@
   --color-ink: var(--color-ink);
   --color-ink-soft: var(--color-ink-soft);
   --color-line: var(--color-line);
+  --animate-domino: domino-flip 4s ease-in-out infinite;
+
+  @keyframes domino-flip {
+    0%, 45% {
+      transform: rotateY(0deg);
+      color: #ffffff;
+    }
+    50% {
+      transform: rotateY(90deg);
+      color: #E8530E;
+    }
+    55%, 95% {
+      transform: rotateY(0deg);
+      color: #E8530E;
+    }
+    100% {
+      transform: rotateY(0deg);
+      color: #ffffff;
+    }
+  }
 }
 
-@keyframes domino-flip {
-  0%, 45% {
-    transform: rotateY(0deg);
-    color: #ffffff;
-  }
   50% {
     transform: rotateY(90deg);
     color: #E8530E;
