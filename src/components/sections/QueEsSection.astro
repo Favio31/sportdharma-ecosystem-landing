@@ -1,6 +1,36 @@
-﻿---
+---
 // ¿Qué es SportDharma Ecosystem?
 ---
+<style>
+  .domino-word {
+    display: inline-block;
+    animation: domino-flip 4s infinite ease-in-out;
+    transform-style: preserve-3d;
+  }
+  
+  .domino-word:nth-child(2) {
+    animation-delay: 2s;
+  }
+  
+  @keyframes domino-flip {
+    0%, 45% {
+      transform: rotateY(0deg);
+      color: #ffffff;
+    }
+    50% {
+      transform: rotateY(90deg);
+      color: #E8530E;
+    }
+    55%, 95% {
+      transform: rotateY(0deg);
+      color: #E8530E;
+    }
+    100% {
+      transform: rotateY(0deg);
+      color: #ffffff;
+    }
+  }
+</style>
 
 <section class="py-24 px-6 bg-gradient-to-b from-black via-slate-900 to-black transition-colors duration-300">
   <div class="max-w-6xl mx-auto">
