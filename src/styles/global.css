@@ -20,30 +20,24 @@
   --color-line: #334155;
 }
 
-@theme inline {
+@theme {
   --color-surface: var(--color-surface);
   --color-surface-alt: var(--color-surface-alt);
   --color-ink: var(--color-ink);
   --color-ink-soft: var(--color-ink-soft);
   --color-line: var(--color-line);
+  
+  
+
   --animate-domino: domino-flip 4s ease-in-out infinite;
 
   @keyframes domino-flip {
-    0%, 45% {
-      transform: rotateY(0deg);
-      color: #ffffff;
-    }
-    50% {
-      transform: rotateY(90deg);
-      color: #E8530E;
-    }
-    55%, 95% {
-      transform: rotateY(0deg);
-      color: #E8530E;
-    }
-    100% {
-      transform: rotateY(0deg);
-      color: #ffffff;
-    }
+    0%, 40%   { transform: perspective(600px) rotateY(0deg);   color: #ffffff; }
+    45%       { transform: perspective(600px) rotateY(90deg);  color: #ffffff; }
+    45.01%    { transform: perspective(600px) rotateY(-90deg); color: #E8530E; }
+    50%, 90%  { transform: perspective(600px) rotateY(0deg);   color: #E8530E; }
+    95%       { transform: perspective(600px) rotateY(90deg);  color: #E8530E; }
+    95.01%    { transform: perspective(600px) rotateY(-90deg); color: #ffffff; }
+    100%      { transform: perspective(600px) rotateY(0deg);   color: #ffffff; }
   }
 }
