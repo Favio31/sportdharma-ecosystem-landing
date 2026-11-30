@@ -90,6 +90,10 @@
         {
           "name": "GNU/Linux",
           "url": "https://www.gnu.org"
+        },
+        {
+          "name": "Storytellus",
+          "url": "https://storytellus.it/"
         }
       ]
     },
