@@ -1,0 +1,451 @@
+src/components/ApoyoSection.astro
+  - 🌐 Traducir
+  - 🐛 Reportar bugs
+  - 💻 Pull requests
+  - 📝 Proponer contenido
+  - Aportar →
+  - Apoyá el proyecto
+  - Financiamiento recurrente para mantenimiento y nuevas features.
+  - GitHub Sponsors
+  - Invitame un café. Aportes únicos o mensuales. Sin comisiones abusivas.
+  - Ko-fi
+  - Otras formas de contribuir
+  - Software libre necesita
+  - sostén
+  - Sponsorizar →
+  - SportDharma Ecosystem es 100% abierto y gratuito. Si te sirve, podés contribuir de estas formas:
+
+src/components/ArticleCard.astro
+  - Leer más →
+
+src/components/CheckListSection.astro
+  - Antes de Pedalear | Lista de Verificación
+  - Preparación Diaria
+  - Tu ritual soberano antes de salir a la ruta. Seguridad, mecánica y mente en un solo vistazo.
+
+src/components/CommunitySection.astro
+  - Comunidad y
+  - Conectá con SportDharma en todas las plataformas
+  - CrunchBase
+  - Dev.to
+  - Facebook
+  - GitHub
+  - Gust
+  - Hacker News
+  - Hashnode
+  - Instagram
+  - Ko-Fi
+  - Lemmy
+  - LinkedIn
+  - Mastodon
+  - Páginas donde estoy registrado
+  - Páginas donde publico
+  - Pinterest
+  - Presencia Digital
+  - Product Hunt
+  - Reddit
+  - Redes Sociales
+  - Startup School
+  - Telegram
+  - Threads
+  - X (Twitter)
+
+src/components/ComparteTuRutaSection.astro
+  - Comparte tu Ruta
+  - Comunidad
+  - con el asunto
+  - contact@sportdharmaecosystem.com
+  - Envianos tu artículo
+  - Enviar mi historia
+  - Escribinos a
+  - FOTO: Cristiana Raluca
+  - Tu relato se suma a la biblioteca libre de conocimiento ciclista. Curado, verificado y soberano.
+
+src/components/ContactoSection.astro
+  - ¿Querés
+  - @sportdharma@mastodon.social
+  - 🇦 · 120.000 km · 84 países · 11 años en ruta
+  - Código abierto AGPLv3
+  - contacto@sportdharmaecosystem.com
+  - contribuir
+  - Email
+  - Fediverse
+  - GitHub
+  - Hecho desde
+  - Luang Prabang, Laos
+  - o contactarnos?
+  - Sumate al ecosistema
+
+src/components/EcosistemaSection.astro
+  - Apps y servicios que forman parte del flujo de trabajo SportDharma. Todos probados en ruta.
+  - El Ecosistema
+  - Herramientas que
+  - usamos
+
+src/components/Extra1Card.astro
+  - — XIV Dalái Lama, Tenzin Gyatso
+  - FOTO: Rodolfo Clix
+
+src/components/Footer.astro
+  - AGPLv3
+  - Contacto
+  - Ecosistema
+  - Pilares
+  - SportDharma
+
+src/components/GruposCiclistasSection.astro
+  - Comunidad en movimiento
+  - Explorar publicaciones →
+  - FOTO: Markus Spiske
+  - Publicaciones de Grupos Ciclistas
+
+src/components/InfraestructuraCard.astro
+  - "100% libre y open source"
+  - "Funciona offline, en zonas sin conectividad"
+  - "RSS open source"
+  - "Sin trackers, sin algoritmos, sin dependencia"
+  - "VAPID soberanas"
+  - Astro
+  - feed:
+  - INFRAESTRUCTURA TÉCNICA
+  - infraestructura.yml
+  - notificaciones:
+  - privacidad:
+  - PWA (offline-first)
+  - resiliencia:
+  - software:
+  - stable
+  - stack:
+  - Tailwind CSS
+
+src/components/LanguageSelector.astro
+  - ); })}
+
+src/components/LogisticaViajeSection.astro
+  - Al usar estos enlaces, obtenés un beneficio directo y apoyás el mantenimiento de esta plataforma soberana.
+  - En Ruta
+  - Explorar recursos →
+  - FOTO: Andrew Neel
+  - Herramientas y recursos soberanos para tu planificación: documentación, intercambio, salud y finanzas.
+  - La App SportDharma te permite descargar estos contactos para usarlos con total autonomía en zonas remotas.
+  - Logística de Viaje
+
+src/components/MASFSection.astro
+  - . Un flujo simple donde humanos curan contenido y Astro lo publica automáticamente.
+  - Astro detecta el nuevo .md y genera automáticamente la página HTML estática.
+  - Contenido verificado con trazabilidad total y transparencia auditable.
+  - Curación
+  - Descubrimiento
+  - Distribución
+  - El curador encuentra contenido relevante en ruta: artículos, videos, herramientas.
+  - La web se redeploya en Cloudflare Pages. Lectores acceden offline vía PWA.
+  - Manual Article Submission Flow
+  - MASF
+  - MASF =
+  - Motor
+  - Motor MASF
+  - Multi-Agent Swarm Framework
+  - Nota de transparencia
+  - Publicación
+  - Se crea un archivo Markdown en /content/ con título, fuente, resumen y nota de transparencia.
+
+src/components/NoticiasSection.astro
+  - Activa
+  - Botiquín, emergencias y protocolos de seguridad en zonas remotas.
+  - Camping, logística, fronteras, finanzas en ruta.
+  - Ciclismo, mecánica, caminata, running, trekking.
+  - Cicloviaje | Cicloturismo
+  - Deporte
+  - Educación
+  - Espiritualidad
+  - Frase del día
+  - Inspiración diaria para el camino y la mente.
+  - La forma más pura y descentralizada de seguir nuestras novedades.
+  - las notificaciones
+  - Mantenimiento, reparaciones y ajuste de tu bici en ruta.
+  - Más herramientas y guías para potenciar tu experiencia.
+  - MASF + IA + HUMANO
+  - Mecánica de bicicletas
+  - Noticias FOSS, grants, herramientas de privacidad.
+  - Notificaciones Soberanas
+  - Nutrición, recuperación física, salud mental en ruta.
+  - Open Source
+  - Otra 2
+  - Para recibir nuestras publicaciones diarias activa las:
+  - Primeros auxilios y Supervivencia
+  - Primeros auxilios, supervivencia, habilidades blandas.
+  - Privacidad y Transparencia:
+  - Próximamente →
+  - PUBLICACIONES DIARIAS
+  - Relatos de Viajeros
+  - RSS Feed (Open Source)
+  - Rutas, culturas y paisajes globales sobre dos ruedas.
+
+src/components/PresenciaDigitalSection.astro
+  - ) : (
+  - Podés conectar y sumarte con nosotros
+  - Presencia Digital
+
+src/components/PrivacyNote.astro
+  - Sin tracking, sin cookies
+
+src/components/PuentesSolidarios.astro
+  - 22.883 € recaudados de 50 mil € · 106 donativos.
+  - Apoyar →
+  - Apoyar el Fondo de Solidaridad CCST
+  - Biblioteca digital universal sin fines de lucro. Acceso libre al conocimiento.
+  - Ciencia y tecnología para jóvenes. Formación técnica y humanística.
+  - Citizen Spring
+  - Comboni College
+  - Comboni College (CCST)
+  - Comunidades
+  - Conocimiento Libre
+  - Construyen software libre para reconstruir y empoderar comunidades locales.
+  - de estudiantes provienen de familias refugiadas apoyadas a través de la educación.
+  - Donar ahora
+  - Ecológica
+  - Eden Reforestation
+  - Educación
+  - FOTO: Quang Nguyen Vinh
+  - Infraestructura
+  - Internet Archive
+  - Khartoum · Sudán
+  - Open Collective
+  - Plantación de árboles y empleo de comunidades locales en países en desarrollo.
+  - Plataforma transparente para financiar proyectos de código abierto y comunidades.
+  - Puentes Solidarios
+  - Sostén de Wikipedia y proyectos hermanos. Saber libre para toda la humanidad.
+  - Support to Nursing Training at Comboni College (CCST).
+  - Wikimedia
+
+src/components/RedesSocialesSection.astro
+  - Crónicas del viaje en Facebook y YouTube
+  - Mis páginas de viaje y canales de YouTube
+
+src/components/SponsorsSection.astro
+  - Aliados Estratégicos
+  - alpine
+  - Convertite en sponsor
+  - gear.
+  - Labs
+  - Respaldados por nuestros sponsors
+  - Ride
+  - Summit
+  - TRAILTECH
+
+src/components/SWRegister.astro
+  - console.log('SW error:', err)); }); }
+
+src/components/TacticalHudFlyer.astro
+  - [FOSS]
+  - [OFFLINE-FIRST]
+  - [OPEN-SOURCE]
+  - 12.45°E
+  - 12.4567°E
+  - 45.23°N
+  - 45.2345°N
+  - ALT: 234m
+  - MASF
+  - MULTI AGENT SWARM FRAMEWORK
+  - SOBERANO / MODULAR / OFFLINE-FIRST
+  - SPORTDHARMA ECOSYSTEM
+  - WEBPAGE
+
+src/components/WebPushSubscribe.astro
+  - Activar Notificaciones
+
+src/components/cards/AppCard.astro
+  - APP MÓVIL
+  - Tu compañero offline en ruta
+
+src/components/cards/ManifiestoCard.astro
+  - Así nació SportDharma Ecosystem
+  - MANIFIESTO
+
+src/components/cards/WebCard.astro
+  - Contenido curado por humanos
+  - PÁGINA WEB
+
+src/components/sections/Hero.astro
+  - 100%
+
+src/components/sections/PilaresSection.astro
+  - Bajo consumo energético. Arquitectura ligera. Respeto por el entorno natural. Huella digital mínima en cada interacción.
+  - Cada pilar es una decisión de diseño. Juntos forman un ecosistema coherente, soberano y resiliente.
+  - Componentes independientes y escalables. Adaptable a cada necesidad. Usá solo lo que necesitás, sin bloatware.
+  - Contenido curado por humanos. Aprendizaje continuo. Conocimiento accesible para todos, sin barreras ni paywalls.
+  - Ecológica
+  - Educación Permanente
+  - Inclusiva
+  - LOS 9 PILARES
+  - Modular
+  - PILAR 1
+  - PILAR 2
+  - PILAR 3
+  - PILAR 4
+  - PILAR 5
+  - PILAR 6
+  - PILAR 7
+  - PILAR 8
+  - PILAR 9
+  - Principios que nos definen
+  - Resiliente (Offline-First)
+  - Software Soberano
+  - Solidaria
+  - Sostenibilidad Alineada
+  - Transparente
+
+src/components/sections/QueEsSection.astro
+  - ¿Qué es
+  - 100% Código abierto
+  - App móvil
+  - Arquitectura MASF
+  - Combina
+  - Comunidad
+  - con contenido curado
+  - DESCUBRÍ
+  - El ecosistema consta de tres componentes interconectados:
+  - Energía
+  - Funciona offline
+  - Global
+  - Multi-idioma
+  - nueve pilares fundamentales
+  - Open Source
+  - Página Web
+  - para curación humana asistida por IA
+  - para seguimiento offline
+  - Privacidad
+  - que garantizan privacidad total, funcionamiento offline, y una arquitectura local-first.
+  - Rutas
+  - Sin trackers
+  - SportDharma Ecosystem
+
+src/pages/index.astro
+  - la versión en español
+  - Redirigiendo a
+  - Redirigiendo a SportDharma Ecosystem...
+
+src/pages/rss/index.astro
+  - 📡 Suscripción vía RSS
+  - Copiá esta URL en tu lector RSS favorito (Feedly, Inoreader, NetNewsWire):
+  - https://www.sportdharmaecosystem.com/rss.xml
+  - Ver el archivo XML crudo (para desarrolladores)
+
+src/pages/[lang]/index.astro
+  - ¿Qué es SportDharma Ecosystem?
+  - ¿Querés ser parte de esta comunidad de aprendizaje consciente? Envianos tu solicitud a
+  - 'deportistas outdoor', rescatistas, comunidades remotas
+  - 'libre',
+  - 'respeta tu privacidad',
+  - ['transparencia', 'privacidad', 'resiliencia']
+  - ⏱ 2h 15m
+  - ⏱ 30 min
+  - ⏱ 3h 00m
+  - ⏱ 45 min
+  - 120.000
+  - Años en ruta
+  - Autor: Andrés Ruggeri
+  - Avanzado
+  - con el asunto
+  - const
+  - contact@sportdharmaecosystem.com
+  - Contanos tu proyecto, tu experiencia y cómo te gustaría contribuir. Respondemos en 48 horas.
+  - Cripto
+  - Del Plata a La Habana. América Latina en bicicleta.
+  - Descripción breve del producto o servicio de este aliado.
+  - DESCUBRÍ
+  - Dharma Academy
+  - Educación cinematográfica y consciente. Cursos gratuitos y premium para potenciar tu camino.
+  - Enviar solicitud
+  - FOTO: Melike B
+  - FOTOS: Marcelo Curia, Marcelo Lezcano y Favio M. Giorgio.
+  - GitHub Sponsor
+  - GRATIS
+  - Imagen
+
+src/pages/[lang]/apoya/index.astro
+  - GitHub Sponsor
+  - Ko-fi
+  - Liberapay
+  - Procesado de forma segura, transparente y con OPEX mínimo.
+  - Sostené la Infraestructura Libre
+
+src/pages/[lang]/checklist/index.astro
+  - Antes de Pedalear
+  - Marcá cada ítem a medida que lo completás. Tu navegador guardará tu progreso localmente.
+  - Reiniciar lista para mañana
+
+src/pages/[lang]/contacto/index.astro
+  - favio@sportdharmaecosystem.com
+  - Luang Prabang, Laos 🇱🇦
+
+src/pages/[lang]/descubri/index.astro
+  - ¿Qué es
+  - 100% Código abierto
+  - App móvil
+  - Arquitectura de Enjambre Multiagente (MASF)
+  - Combina
+  - Comunidad
+  - con contenido curado
+  - DESCUBRÍ
+  - El ecosistema consta de tres componentes interconectados:
+  - Energía
+  - Funciona offline
+  - Global
+  - Multi-idioma
+  - nueve pilares fundamentales
+  - Open Source
+  - Página Web
+  - para seguimiento offline
+  - para una curación humana asistida por IA
+  - Privacidad
+  - Rutas
+  - Sin trackers
+  - SportDharma Ecosystem
+
+src/pages/[lang]/fundador/index.astro
+  - 120.000
+  - FOTOS: Marcelo Curia, Marcelo Lezcano y Favio M. Giorgio.
+
+src/pages/[lang]/logistica/redes-hospitalidad/index.astro
+  - La App SportDharma te permite descargar los contactos de estas redes y consultarlos offline en zonas remotas.
+  - Logística de Viaje
+  - Redes de Hospitalidad
+
+src/pages/[lang]/logistica/trabajo-voluntario/index.astro
+  - Enlaces de referido activos que canalizan una comisión hacia el fondo de OPEX Mínimo del proyecto.
+  - Logística de Viaje
+  - Trabajo Voluntario
+
+src/pages/[lang]/logistica/visas/index.astro
+  - conocé tus derechos en frontera, el trato debido y los canales de reclamo ante situaciones irregulares.
+  - Derechos del viajero:
+  - Documentación soberana:
+  - Embajadas y consulados:
+  - Gestión de Visas y Fronteras
+  - identificá los puntos oficiales de extensión de estadía y los plazos válidos para solicitarlas sin penalización.
+  - llevá copias digitales offline de pasaporte, seguros y contactos de emergencia en tu App SportDharma.
+  - Logística de Viaje
+  - Prórrogas:
+  - registrá los contactos de tu representación diplomática en cada país de la ruta para asistencia inmediata.
+  - Requisitos por país:
+
+src/pages/[lang]/manifiesto/index.astro
+  - FOTOS: Kata Francia y Favio M. Giorgio.
+
+src/pages/[lang]/rss/index.astro
+  - Copiá esta URL y pegala en tu lector preferido.
+  - El lector RSS más popular. Gratis y multiplataforma.
+  - Feedly
+  - https://sportdharmaecosystem.com/rss.xml
+  - Inoreader
+  - La forma más pura, privada y descentralizada de seguir nuestras novedades.
+  - NetNewsWire
+  - Open source para macOS e iOS. Rápido y ligero.
+  - Potente y con funciones avanzadas de filtrado.
+  - Suscripción vía RSS
+  - URL del Feed RSS
+  - Ver archivo XML crudo
+  - Visitar →
+  - Volver al inicio
+

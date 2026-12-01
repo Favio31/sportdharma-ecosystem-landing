@@ -1,0 +1,1606 @@
+{
+  "generado": "2026-12-01T15:25:32.2561251+08:00",
+  "cwd": "C:\\Users\\User\\sportdharma-ecosystem-landing",
+  "totalArchivos": 128,
+  "tipos": [
+    {
+      ".astro": 55
+    },
+    {
+      ".backup_20261120_112353": 1
+    },
+    {
+      ".backup_20261120_112801": 1
+    },
+    {
+      ".backup_20261120_113050": 1
+    },
+    {
+      ".css": 1
+    },
+    {
+      ".html": 1
+    },
+    {
+      ".jpeg": 4
+    },
+    {
+      ".jpg": 27
+    },
+    {
+      ".js": 5
+    },
+    {
+      ".json": 8
+    },
+    {
+      ".md": 1
+    },
+    {
+      ".mjs": 1
+    },
+    {
+      ".png": 8
+    },
+    {
+      ".ts": 2
+    },
+    {
+      ".txt": 2
+    },
+    {
+      ".webp": 9
+    },
+    {
+      ".xml": 1
+    }
+  ],
+  "archivos": [
+    {
+      "ruta": "src/middleware.ts",
+      "ext": ".ts",
+      "bytes": 822,
+      "lineas": 26,
+      "enlacesInternos": [],
+      "imports": [
+        "astro"
+      ]
+    },
+    {
+      "ruta": "src/visor-colores.html",
+      "ext": ".html",
+      "bytes": 7087
+    },
+    {
+      "ruta": "src/components/ApoyoSection.astro",
+      "ext": ".astro",
+      "bytes": 2939,
+      "lineas": 46,
+      "frontmatter": "// Sección de apoyo - Ko-fi y GitHub Sponsors",
+      "textosVisibles": [
+        "🌐 Traducir",
+        "🐛 Reportar bugs",
+        "💻 Pull requests",
+        "📝 Proponer contenido",
+        "Aportar →",
+        "Apoyá el proyecto",
+        "Financiamiento recurrente para mantenimiento y nuevas features.",
+        "GitHub Sponsors",
+        "Invitame un café. Aportes únicos o mensuales. Sin comisiones abusivas.",
+        "Ko-fi",
+        "Otras formas de contribuir",
+        "Software libre necesita",
+        "sostén",
+        "Sponsorizar →",
+        "SportDharma Ecosystem es 100% abierto y gratuito. Si te sirve, podés contribuir de estas formas:"
+      ],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/ArticleCard.astro",
+      "ext": ".astro",
+      "bytes": 885,
+      "lineas": 25,
+      "frontmatter": "// Componente reutilizable para artículos curados\r\ninterface Props {\r\n  titulo: string;\r\n  fuente: string;\r\n  fecha: string;\r\n  resumen: string;\r\n  url: string;\r\n}\r\n\r\nconst { titulo, fuente, fecha, resumen, url } = Astro.props;",
+      "textosVisibles": [
+        "Leer más →"
+      ],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/CardStack.astro",
+      "ext": ".astro",
+      "bytes": 2307,
+      "lineas": 76,
+      "frontmatter": "const base = import.meta.env.BASE_URL.replace(/\\/$/, \"\");\r\nconst src = `${base}/ecosistema-diagram-transparente.png`;",
+      "textosVisibles": [],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/CheckListSection.astro",
+      "ext": ".astro",
+      "bytes": 2576,
+      "lineas": 32,
+      "frontmatter": "const { lang } = Astro.props;\nconst items = [\n  { icon: 'M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4', title: 'Revisión de la bicicleta' },\n  { icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z', title: 'Revisión del equipamiento' },\n  { icon: 'M13 10V3L4 14h7v7l9-11h-7z', title: 'Calentamiento' },\n  { icon: 'M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z', title: 'Frase del día' },\n  { icon: 'M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7', title: 'Abrir OpenStreetMap' },\n  { icon: 'M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z', title: 'App de clima' },\n  { icon: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z', title: 'Cuidado físico' }\n];",
+      "textosVisibles": [
+        "Antes de Pedalear | Lista de Verificación",
+        "Preparación Diaria",
+        "Tu ritual soberano antes de salir a la ruta. Seguridad, mecánica y mente en un solo vistazo."
+      ],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/CommunitySection.astro",
+      "ext": ".astro",
+      "bytes": 22743,
+      "lineas": 168,
+      "frontmatter": "// Comunidad y Presencia Digital - Estilo Astro.build",
+      "textosVisibles": [
+        "Comunidad y",
+        "Conectá con SportDharma en todas las plataformas",
+        "CrunchBase",
+        "Dev.to",
+        "Facebook",
+        "GitHub",
+        "Gust",
+        "Hacker News",
+        "Hashnode",
+        "Instagram",
+        "Ko-Fi",
+        "Lemmy",
+        "LinkedIn",
+        "Mastodon",
+        "Páginas donde estoy registrado",
+        "Páginas donde publico",
+        "Pinterest",
+        "Presencia Digital",
+        "Product Hunt",
+        "Reddit",
+        "Redes Sociales",
+        "Startup School",
+        "Telegram",
+        "Threads",
+        "X (Twitter)"
+      ],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/ComparteTuRutaSection.astro",
+      "ext": ".astro",
+      "bytes": 3039,
+      "lineas": 29,
+      "frontmatter": "const { lang } = Astro.props;",
+      "textosVisibles": [
+        "Comparte tu Ruta",
+        "Comunidad",
+        "con el asunto",
+        "contact@sportdharmaecosystem.com",
+        "Envianos tu artículo",
+        "Enviar mi historia",
+        "Escribinos a",
+        "FOTO: Cristiana Raluca",
+        "Tu relato se suma a la biblioteca libre de conocimiento ciclista. Curado, verificado y soberano."
+      ],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/ConstructionBanner.astro",
+      "ext": ".astro",
+      "bytes": 3278,
+      "lineas": 101,
+      "frontmatter": "// Banner sticky superior: logo SportDharma (fondo blanco circular) + texto + logo GitHub (solo home)\ninterface Props { lang: string }\nconst { lang } = Astro.props;\n\nconst messages: Record<string, string> = {\n  es: 'Página Web en Construcción Activa | Seguinos en GitHub',\n  en: 'Website Under Active Construction | Follow us on GitHub',\n  fr: 'Site Web en Construction Active | Suivez-nous sur GitHub',\n  pt: 'Site em Construção Ativa | Siga-nos no GitHub',\n  de: 'Website im aktiven Aufbau | Folge uns auf GitHub',\n  it: 'Sito Web in Costruzione Attiva | Seguici su GitHub'\n};\nconst message = messages[lang] || messages['es'];\nconst repoUrl = 'https://github.com/Favio31/sportdharma-ecosystem-landing';",
+      "textosVisibles": [],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/ContactoSection.astro",
+      "ext": ".astro",
+      "bytes": 2434,
+      "lineas": 48,
+      "frontmatter": "// Sección Contacto - CTA final",
+      "textosVisibles": [
+        "¿Querés",
+        "@sportdharma@mastodon.social",
+        "🇦 · 120.000 km · 84 países · 11 años en ruta",
+        "Código abierto AGPLv3",
+        "contacto@sportdharmaecosystem.com",
+        "contribuir",
+        "Email",
+        "Fediverse",
+        "GitHub",
+        "Hecho desde",
+        "Luang Prabang, Laos",
+        "o contactarnos?",
+        "Sumate al ecosistema"
+      ],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/EcosistemaSection.astro",
+      "ext": ".astro",
+      "bytes": 2100,
+      "lineas": 40,
+      "frontmatter": "// Sección Ecosistema - Apps y herramientas\r\nimport ArticleCard from './ArticleCard.astro';\r\n\r\nconst apps = [\r\n  { titulo: 'SportDharma App', fuente: 'Flutter · Android/iOS', fecha: 'v1.0', resumen: 'App principal para cicloviajeros. Tracking offline, mapas topográficos, diario de ruta.', url: '#' },\r\n  { titulo: 'Bybit Dashboard', fuente: 'Web · React', fecha: 'Live', resumen: 'Panel de control financiero con datos en tiempo real. Sin APIs de terceros.', url: '#' },\r\n  { titulo: 'Ripio Wallet', fuente: 'Crypto · Mobile', fecha: 'v2.3', resumen: 'Billetera multi-cadena para pagos en ruta. Soporta BTC, ETH, USDC.', url: '#' },\r\n  { titulo: 'Tuta Mail', fuente: 'Email · Web', fecha: 'E2E', resumen: 'Correo encriptado end-to-end. Sin lectura de mensajes. Servidores en Alemania.', url: '#' },\r\n  { titulo: 'NotebookLM', fuente: 'IA · Google', fecha: 'Beta', resumen: 'Asistente de investigación con fuentes propias. Ideal para curar contenido.', url: '#' },\r\n  { titulo: 'Kaggle Notebooks', fuente: 'Data · Python', fecha: 'Free', resumen: 'Entorno de análisis de datos. Útil para métricas de comunidad y rutas.', url: '#' },\r\n];",
+      "textosVisibles": [
+        "Apps y servicios que forman parte del flujo de trabajo SportDharma. Todos probados en ruta.",
+        "El Ecosistema",
+        "Herramientas que",
+        "usamos"
+      ],
+      "enlacesInternos": [],
+      "imports": [
+        "./ArticleCard.astro"
+      ]
+    },
+    {
+      "ruta": "src/components/Extra1Card.astro",
+      "ext": ".astro",
+      "bytes": 4552,
+      "lineas": 29,
+      "frontmatter": "// Tarjeta RELATOS DE VIAJEROS - Cita inspiradora",
+      "textosVisibles": [
+        "— XIV Dalái Lama, Tenzin Gyatso",
+        "FOTO: Rodolfo Clix"
+      ],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/Footer.astro",
+      "ext": ".astro",
+      "bytes": 1744,
+      "lineas": 34,
+      "frontmatter": "import { getLangFromUrl, useTranslations } from '../i18n/utils.js';\nconst lang = getLangFromUrl(Astro.url);\nconst t = useTranslations(lang);\r\n// Footer de SportDharma Ecosystem",
+      "textosVisibles": [
+        "AGPLv3",
+        "Contacto",
+        "Ecosistema",
+        "Pilares",
+        "SportDharma"
+      ],
+      "enlacesInternos": [],
+      "imports": [
+        "../i18n/utils.js"
+      ]
+    },
+    {
+      "ruta": "src/components/GruposCiclistasSection.astro",
+      "ext": ".astro",
+      "bytes": 3186,
+      "lineas": 37,
+      "frontmatter": "const { lang } = Astro.props;\r\nconst grupos = [\r\n  { label: 'LA PAZ · BOLIVIA', title: 'Ruta de los Andes', desc: 'Rodamos por los caminos de altura del altiplano, compartiendo rutas técnicas y cultura andina.', badges: ['48 miembros', '120 rutas', '3.400 km'] },\r\n  { label: 'LUANG PRABANG · LAOS', title: 'Pedales del Mekong', desc: 'Exploramos selvas, templos y riberas del Mekong con salidas semanales de ritmo pausado.', badges: ['35 miembros', '80 rutas', '2.100 km'] },\r\n  { label: 'BARILOCHE · ARGENTINA', title: 'Rueda Libre Patagonia', desc: 'Recorremos la cordillera patagónica, sus lagos y vientos, forjando comunidad en cada travesía.', badges: ['62 miembros', '95 rutas', '5.800 km'] },\r\n  { label: 'MARRAKECH · MARRUECOS', title: 'Cicloviajeros del Atlas', desc: 'Cruzamos el desierto y las montañas del Atlas, uniendo rutas ancestrales con hospitalidad bereber.', badges: ['29 miembros', '60 rutas', '1.900 km'] }\r\n];",
+      "textosVisibles": [
+        "Comunidad en movimiento",
+        "Explorar publicaciones →",
+        "FOTO: Markus Spiske",
+        "Publicaciones de Grupos Ciclistas"
+      ],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/InfraestructuraCard.astro",
+      "ext": ".astro",
+      "bytes": 2398,
+      "lineas": 49,
+      "frontmatter": "// Tarjeta \"Infraestructura Técnica\" con consola estilo VS Code",
+      "textosVisibles": [
+        "\"100% libre y open source\"",
+        "\"Funciona offline, en zonas sin conectividad\"",
+        "\"RSS open source\"",
+        "\"Sin trackers, sin algoritmos, sin dependencia\"",
+        "\"VAPID soberanas\"",
+        "Astro",
+        "feed:",
+        "INFRAESTRUCTURA TÉCNICA",
+        "infraestructura.yml",
+        "notificaciones:",
+        "privacidad:",
+        "PWA (offline-first)",
+        "resiliencia:",
+        "software:",
+        "stable",
+        "stack:",
+        "Tailwind CSS"
+      ],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/LanguageSelector.astro",
+      "ext": ".astro",
+      "bytes": 1287,
+      "lineas": 42,
+      "frontmatter": "import { locales, defaultLocale } from '../i18n/index.js';\nconst { lang = defaultLocale } = Astro.props;\n\n// Navegación segura para la ruta actual\nconst pathname = Astro.url?.pathname || '/';\nconst currentPath = pathname.replace(/^\\/[a-z]{2}(?=\\/|$)/, '') || '/';\n\n// Mapeo de códigos a nombres completos para tooltip\nconst langNames = {\n  es: 'Español',\n  en: 'English',\n  fr: 'Français',\n  pt: 'Português',\n  de: 'Deutsch',\n  it: 'Italiano'\n};",
+      "textosVisibles": [
+        "); })}"
+      ],
+      "enlacesInternos": [],
+      "imports": [
+        "../i18n/index.js"
+      ]
+    },
+    {
+      "ruta": "src/components/LogisticaViajeSection.astro",
+      "ext": ".astro",
+      "bytes": 4363,
+      "lineas": 44,
+      "frontmatter": "const { lang } = Astro.props;\r\nconst cards = [\r\n  { href: `/${lang}/logistica/documentacion/`, label: 'FRONTERAS', title: 'Documentación y Visas', desc: 'Consultá los requisitos de entrada, duración de estadía y procesos de prórroga en cada territorio.', badges: ['Pasaporte', 'Visas', 'Seguros'], hasAffiliate: false },\r\n  { href: `/${lang}/logistica/intercambio/`, label: 'VOLUNTARIADO', title: 'Trabajo e Intercambio', desc: 'Conectá con anfitriones globales ofreciendo tu tiempo y saberes a cambio de alojamiento y manutención.', badges: ['Workaway', 'Worldpackers', 'WWOOF'], hasAffiliate: true },\r\n  { href: `/${lang}/logistica/hospitalidad/`, label: 'ACOGIDA', title: 'Redes de Hospitalidad', desc: 'Disfrutá de alojamiento colaborativo basado en la confianza. Compartís tu tiempo y saberes con familias anfitrionas.', badges: ['Warmshowers', 'BeWelcome', 'Trustroots', 'HelpX'], hasAffiliate: false },\r\n  { href: `/${lang}/logistica/seguro-medico/`, label: 'SALUD', title: 'Seguro Médico de Viaje', desc: 'Accedé a cobertura global y flexible, diseñada para la dinámica de los nómadas y cicloviajeros.', badges: ['SafetyWing', 'Heymondo'], hasAffiliate: true },\r\n  { href: `/${lang}/logistica/finanzas/`, label: 'FINANZAS', title: 'Dinero y Cuentas', desc: 'Gestioná tu dinero en cualquier país con comisiones transparentes y el tipo de cambio real.', badges: ['Wise', 'Revolut', 'N26'], hasAffiliate: true },\r\n  { href: `/${lang}/logistica/guias/`, label: 'RECURSOS', title: 'Guías y Recursos de Ruta', desc: 'Planificá tu travesía con información verificada. Explorá guías clásicas y rutas comunitarias actualizadas.', badges: ['Lonely Planet', 'Wikiloc', 'Amazon'], hasAffiliate: true }\r\n];",
+      "textosVisibles": [
+        "Al usar estos enlaces, obtenés un beneficio directo y apoyás el mantenimiento de esta plataforma soberana.",
+        "En Ruta",
+        "Explorar recursos →",
+        "FOTO: Andrew Neel",
+        "Herramientas y recursos soberanos para tu planificación: documentación, intercambio, salud y finanzas.",
+        "La App SportDharma te permite descargar estos contactos para usarlos con total autonomía en zonas remotas.",
+        "Logística de Viaje"
+      ],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/MASFSection.astro",
+      "ext": ".astro",
+      "bytes": 3791,
+      "lineas": 63,
+      "frontmatter": "// Motor MASF - Flujo Human-in-the-Loop\r\n    <p class=\"text-base md:text-lg text-ink-soft mt-2 font-medium\">Multi-Agent Swarm Framework</p>",
+      "textosVisibles": [
+        ". Un flujo simple donde humanos curan contenido y Astro lo publica automáticamente.",
+        "Astro detecta el nuevo .md y genera automáticamente la página HTML estática.",
+        "Contenido verificado con trazabilidad total y transparencia auditable.",
+        "Curación",
+        "Descubrimiento",
+        "Distribución",
+        "El curador encuentra contenido relevante en ruta: artículos, videos, herramientas.",
+        "La web se redeploya en Cloudflare Pages. Lectores acceden offline vía PWA.",
+        "Manual Article Submission Flow",
+        "MASF",
+        "MASF =",
+        "Motor",
+        "Motor MASF",
+        "Multi-Agent Swarm Framework",
+        "Nota de transparencia",
+        "Publicación",
+        "Se crea un archivo Markdown en /content/ con título, fuente, resumen y nota de transparencia."
+      ],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/NoticiasSection.astro",
+      "ext": ".astro",
+      "bytes": 19138,
+      "lineas": 160,
+      "frontmatter": "// Título movido a la sección correcta\r\nimport WebPushSubscribe from './WebPushSubscribe.astro';\r\n\r\ninterface Props { lang: string }\r\nconst { lang } = Astro.props;",
+      "textosVisibles": [
+        "Activa",
+        "Botiquín, emergencias y protocolos de seguridad en zonas remotas.",
+        "Camping, logística, fronteras, finanzas en ruta.",
+        "Ciclismo, mecánica, caminata, running, trekking.",
+        "Cicloviaje | Cicloturismo",
+        "Deporte",
+        "Educación",
+        "Espiritualidad",
+        "Frase del día",
+        "Inspiración diaria para el camino y la mente.",
+        "La forma más pura y descentralizada de seguir nuestras novedades.",
+        "las notificaciones",
+        "Mantenimiento, reparaciones y ajuste de tu bici en ruta.",
+        "Más herramientas y guías para potenciar tu experiencia.",
+        "MASF + IA + HUMANO",
+        "Mecánica de bicicletas",
+        "Noticias FOSS, grants, herramientas de privacidad.",
+        "Notificaciones Soberanas",
+        "Nutrición, recuperación física, salud mental en ruta.",
+        "Open Source",
+        "Otra 2",
+        "Para recibir nuestras publicaciones diarias activa las:",
+        "Primeros auxilios y Supervivencia",
+        "Primeros auxilios, supervivencia, habilidades blandas.",
+        "Privacidad y Transparencia:",
+        "Próximamente →",
+        "PUBLICACIONES DIARIAS",
+        "Relatos de Viajeros",
+        "RSS Feed (Open Source)",
+        "Rutas, culturas y paisajes globales sobre dos ruedas.",
+        "Salud",
+        "Tai Chi, yoga, meditación, filosofía de ruta.",
+        "TOTAL ACTIVACIONES NOTIFICACIONES",
+        "Ver instrucciones",
+        "Viaje"
+      ],
+      "enlacesInternos": [],
+      "imports": [
+        "./WebPushSubscribe.astro"
+      ]
+    },
+    {
+      "ruta": "src/components/NoticiasSection.astro.backup_20261120_112353",
+      "ext": ".backup_20261120_112353",
+      "bytes": 14394
+    },
+    {
+      "ruta": "src/components/NoticiasSection.astro.backup_20261120_112801",
+      "ext": ".backup_20261120_112801",
+      "bytes": 14308
+    },
+    {
+      "ruta": "src/components/NoticiasSection.astro.backup_20261120_113050",
+      "ext": ".backup_20261120_113050",
+      "bytes": 14308
+    },
+    {
+      "ruta": "src/components/PilarCard.astro",
+      "ext": ".astro",
+      "bytes": 985,
+      "lineas": 26,
+      "frontmatter": "// Componente reutilizable para los 9 Pilares\r\ninterface Props {\r\n  numero: string;\r\n  titulo: string;\r\n  descripcion: string;\r\n  icono: string;\r\n}\r\n\r\nconst { numero, titulo, descripcion, icono } = Astro.props;",
+      "textosVisibles": [],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/PresenciaDigitalSection.astro",
+      "ext": ".astro",
+      "bytes": 4003,
+      "lineas": 60,
+      "frontmatter": "// Seccion Presencia Digital\n// Diseno: glow violeta intenso + logos/textos flotando (sin bordes, sin tarjeta)\nimport * as SI from 'simple-icons';\n\nconst redes = [\n  { name: 'GitHub',        url: 'https://github.com/Favio31',                                   icon: SI.siGithub?.path },\n  { name: 'LinkedIn',      url: 'https://www.linkedin.com/in/faviomgiorgiodata',                icon: null },\n  { name: 'Ko-fi',         url: 'https://ko-fi.com/fmgiorgiodata',                              icon: SI.siKofi?.path },\n  { name: 'Liberapay',     url: 'https://es.liberapay.com/SportDharmaEcosystem/',               icon: SI.siLiberapay?.path },\n  { name: 'GoatCounter',   url: 'https://sportdharmaecosystem.goatcounter.com/',                icon: null },\n  { name: 'F6S',           url: 'https://www.f6s.com/favio-marcelo-giorgio-data',               icon: null },\n  { name: 'Crunchbase',    url: 'https://www.crunchbase.com/organization/sportdharma-ecosystem', icon: SI.siCrunchbase?.path },\n  { name: 'Gust',          url: 'https://gust.com/companies/sportdharma-ecosystem',             icon: null },\n  { name: 'Product Hunt',  url: 'https://www.producthunt.com/@sportdharmaecosystem',            icon: SI.siProducthunt?.path },\n  { name: 'Dev.to',        url: 'https://dev.to/favio31',                                       icon: SI.siDevdotto?.path },\n  { name: 'Vivaldi',       url: 'https://social.vivaldi.net/@SportDharmaEcosystem',             icon: SI.siVivaldi?.path },\n  { name: 'OpenStreetMap', url: 'https://www.openstreetmap.org/user/Favio31',                   icon: SI.siOpenstreetmap?.path },\n  { name: 'Warmshowers',   url: 'https://app.warmshowers.org/profiles/b2670d74-d76d-43a8-aeb0-157126a14ea5', icon: null },\n  { name: 'Lemmy',         url: 'https://lemmy.world/u/SportDharmaEcosystem',                   icon: SI.siLemmy?.path },\n  { name: 'Hashnode',      url: 'https://hashnode.com/@sportdharmaecosystem',                   icon: SI.siHashnode?.path },\n  { name: 'Open Collective', url: 'https://opencollective.com/sportdharma-ecosystem',          icon: SI.siOpencollective?.path },\n];",
+      "textosVisibles": [
+        ") : (",
+        "Podés conectar y sumarte con nosotros",
+        "Presencia Digital"
+      ],
+      "enlacesInternos": [],
+      "imports": [
+        "simple-icons"
+      ]
+    },
+    {
+      "ruta": "src/components/PrivacyNote.astro",
+      "ext": ".astro",
+      "bytes": 958,
+      "lineas": 19,
+      "frontmatter": "// Nota de privacidad (Pilar 1: Zero-tracking)",
+      "textosVisibles": [
+        "Sin tracking, sin cookies"
+      ],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/PuentesSolidarios.astro",
+      "ext": ".astro",
+      "bytes": 10784,
+      "lineas": 101,
+      "frontmatter": "// Sección Puentes Solidarios",
+      "textosVisibles": [
+        "22.883 € recaudados de 50 mil € · 106 donativos.",
+        "Apoyar →",
+        "Apoyar el Fondo de Solidaridad CCST",
+        "Biblioteca digital universal sin fines de lucro. Acceso libre al conocimiento.",
+        "Ciencia y tecnología para jóvenes. Formación técnica y humanística.",
+        "Citizen Spring",
+        "Comboni College",
+        "Comboni College (CCST)",
+        "Comunidades",
+        "Conocimiento Libre",
+        "Construyen software libre para reconstruir y empoderar comunidades locales.",
+        "de estudiantes provienen de familias refugiadas apoyadas a través de la educación.",
+        "Donar ahora",
+        "Ecológica",
+        "Eden Reforestation",
+        "Educación",
+        "FOTO: Quang Nguyen Vinh",
+        "Infraestructura",
+        "Internet Archive",
+        "Khartoum · Sudán",
+        "Open Collective",
+        "Plantación de árboles y empleo de comunidades locales en países en desarrollo.",
+        "Plataforma transparente para financiar proyectos de código abierto y comunidades.",
+        "Puentes Solidarios",
+        "Sostén de Wikipedia y proyectos hermanos. Saber libre para toda la humanidad.",
+        "Support to Nursing Training at Comboni College (CCST).",
+        "Wikimedia"
+      ],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/RedesSocialesSection.astro",
+      "ext": ".astro",
+      "bytes": 2458,
+      "lineas": 41,
+      "frontmatter": "import * as SI from 'simple-icons';\r\n\r\nconst canales = [\r\n  { nombre: 'Pedalear el Mundo', plataforma: 'Facebook', url: 'https://www.facebook.com/PedalearElMundo/', img: '/fundador/fb-pedalear.jpg', icono: SI.siFacebook.path },\r\n  { nombre: 'Sueños a Pedal',    plataforma: 'Facebook', url: 'https://www.facebook.com/SuenosAPedal/',     img: '/fundador/fb-suenos.jpg',   icono: SI.siFacebook.path },\r\n  { nombre: 'Favio Marcelo Giorgio Data', plataforma: 'YouTube', url: 'https://www.youtube.com/@faviomarcelogiorgiodata4684', img: '/fundador/yt-favio1.jpg', icono: SI.siYoutube.path },\r\n  { nombre: 'Favio Giorgio',     plataforma: 'YouTube',  url: 'https://www.youtube.com/@faviogiorgio8492',  img: '/fundador/yt-favio2.jpg',   icono: SI.siYoutube.path }\r\n];",
+      "textosVisibles": [
+        "Crónicas del viaje en Facebook y YouTube",
+        "Mis páginas de viaje y canales de YouTube"
+      ],
+      "enlacesInternos": [],
+      "imports": [
+        "simple-icons"
+      ]
+    },
+    {
+      "ruta": "src/components/SponsorsSection.astro",
+      "ext": ".astro",
+      "bytes": 2734,
+      "lineas": 41,
+      "frontmatter": "// Sección Aliados Estratégicos - estilo grid de sponsors tailwindcss.com",
+      "textosVisibles": [
+        "Aliados Estratégicos",
+        "alpine",
+        "Convertite en sponsor",
+        "gear.",
+        "Labs",
+        "Respaldados por nuestros sponsors",
+        "Ride",
+        "Summit",
+        "TRAILTECH"
+      ],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/SWRegister.astro",
+      "ext": ".astro",
+      "bytes": 341,
+      "lineas": 12,
+      "frontmatter": "// Componente para registrar el Service Worker",
+      "textosVisibles": [
+        "console.log('SW error:', err)); }); }"
+      ],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/TacticalHudFlyer.astro",
+      "ext": ".astro",
+      "bytes": 7605,
+      "lineas": 68,
+      "frontmatter": "// Flyer SVG Táctico HUD - APP / WEBPAGE / MASF (diseño aprobado)",
+      "textosVisibles": [
+        "[FOSS]",
+        "[OFFLINE-FIRST]",
+        "[OPEN-SOURCE]",
+        "12.45°E",
+        "12.4567°E",
+        "45.23°N",
+        "45.2345°N",
+        "ALT: 234m",
+        "MASF",
+        "MULTI AGENT SWARM FRAMEWORK",
+        "SOBERANO / MODULAR / OFFLINE-FIRST",
+        "SPORTDHARMA ECOSYSTEM",
+        "WEBPAGE"
+      ],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/WebPushSubscribe.astro",
+      "ext": ".astro",
+      "bytes": 4572,
+      "lineas": 133,
+      "frontmatter": "// Componente de suscripción a Web Push con estado persistente y verificación robusta",
+      "textosVisibles": [
+        "Activar Notificaciones"
+      ],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/cards/AppCard.astro",
+      "ext": ".astro",
+      "bytes": 1342,
+      "lineas": 28,
+      "frontmatter": "// Tarjeta resumen de la App - Estilo Astro.build",
+      "textosVisibles": [
+        "APP MÓVIL",
+        "Tu compañero offline en ruta"
+      ],
+      "enlacesInternos": [
+        "/app"
+      ],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/cards/ManifiestoCard.astro",
+      "ext": ".astro",
+      "bytes": 1679,
+      "lineas": 42,
+      "frontmatter": "// Tarjeta resumen del Manifiesto - Estilo Astro.build",
+      "textosVisibles": [
+        "Así nació SportDharma Ecosystem",
+        "MANIFIESTO"
+      ],
+      "enlacesInternos": [
+        "/manifiesto"
+      ],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/cards/WebCard.astro",
+      "ext": ".astro",
+      "bytes": 1374,
+      "lineas": 28,
+      "frontmatter": "// Tarjeta resumen de la Página Web - Estilo Astro.build",
+      "textosVisibles": [
+        "Contenido curado por humanos",
+        "PÁGINA WEB"
+      ],
+      "enlacesInternos": [
+        "/web"
+      ],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/sections/Header.astro",
+      "ext": ".astro",
+      "bytes": 7795,
+      "lineas": 145,
+      "frontmatter": "import LanguageSelector from '../LanguageSelector.astro';\n\nimport { useTranslations } from '../../i18n/utils.js';\n\nconst { lang = 'es' } = Astro.props;\nconst t = useTranslations(lang);",
+      "textosVisibles": [],
+      "enlacesInternos": [],
+      "imports": [
+        "../../i18n/utils.js",
+        "../LanguageSelector.astro"
+      ]
+    },
+    {
+      "ruta": "src/components/sections/Hero.astro",
+      "ext": ".astro",
+      "bytes": 4466,
+      "lineas": 88,
+      "frontmatter": "import { getLangFromUrl, useTranslations } from '../../i18n/utils.js';\r\n\r\nconst lang = getLangFromUrl(Astro.url);\r\nconst t = useTranslations(lang);",
+      "textosVisibles": [
+        "100%"
+      ],
+      "enlacesInternos": [],
+      "imports": [
+        "../../i18n/utils.js"
+      ]
+    },
+    {
+      "ruta": "src/components/sections/PilaresSection.astro",
+      "ext": ".astro",
+      "bytes": 12210,
+      "lineas": 170,
+      "frontmatter": "// Los 9 Pilares - Principios que nos definen",
+      "textosVisibles": [
+        "Bajo consumo energético. Arquitectura ligera. Respeto por el entorno natural. Huella digital mínima en cada interacción.",
+        "Cada pilar es una decisión de diseño. Juntos forman un ecosistema coherente, soberano y resiliente.",
+        "Componentes independientes y escalables. Adaptable a cada necesidad. Usá solo lo que necesitás, sin bloatware.",
+        "Contenido curado por humanos. Aprendizaje continuo. Conocimiento accesible para todos, sin barreras ni paywalls.",
+        "Ecológica",
+        "Educación Permanente",
+        "Inclusiva",
+        "LOS 9 PILARES",
+        "Modular",
+        "PILAR 1",
+        "PILAR 2",
+        "PILAR 3",
+        "PILAR 4",
+        "PILAR 5",
+        "PILAR 6",
+        "PILAR 7",
+        "PILAR 8",
+        "PILAR 9",
+        "Principios que nos definen",
+        "Resiliente (Offline-First)",
+        "Software Soberano",
+        "Solidaria",
+        "Sostenibilidad Alineada",
+        "Transparente"
+      ],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/components/sections/QueEsSection.astro",
+      "ext": ".astro",
+      "bytes": 8778,
+      "lineas": 69,
+      "frontmatter": "// ¿Qué es SportDharma Ecosystem?",
+      "textosVisibles": [
+        "¿Qué es",
+        "100% Código abierto",
+        "App móvil",
+        "Arquitectura MASF",
+        "Combina",
+        "Comunidad",
+        "con contenido curado",
+        "DESCUBRÍ",
+        "El ecosistema consta de tres componentes interconectados:",
+        "Energía",
+        "Funciona offline",
+        "Global",
+        "Multi-idioma",
+        "nueve pilares fundamentales",
+        "Open Source",
+        "Página Web",
+        "para curación humana asistida por IA",
+        "para seguimiento offline",
+        "Privacidad",
+        "que garantizan privacidad total, funcionamiento offline, y una arquitectura local-first.",
+        "Rutas",
+        "Sin trackers",
+        "SportDharma Ecosystem"
+      ],
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/content/config.ts",
+      "ext": ".ts",
+      "bytes": 691,
+      "lineas": 22,
+      "enlacesInternos": [],
+      "imports": [
+        "astro:content"
+      ]
+    },
+    {
+      "ruta": "src/i18n/de.json",
+      "ext": ".json",
+      "bytes": 23273,
+      "lineas": 317,
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/i18n/en.json",
+      "ext": ".json",
+      "bytes": 21709,
+      "lineas": 317,
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/i18n/es.json",
+      "ext": ".json",
+      "bytes": 29494,
+      "lineas": 322,
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/i18n/fr.json",
+      "ext": ".json",
+      "bytes": 23718,
+      "lineas": 317,
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/i18n/index.js",
+      "ext": ".js",
+      "bytes": 320,
+      "lineas": 10,
+      "enlacesInternos": [],
+      "imports": [
+        "./de.json",
+        "./en.json",
+        "./es.json",
+        "./fr.json",
+        "./it.json",
+        "./pt.json"
+      ]
+    },
+    {
+      "ruta": "src/i18n/it.json",
+      "ext": ".json",
+      "bytes": 22437,
+      "lineas": 317,
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/i18n/pt.json",
+      "ext": ".json",
+      "bytes": 22346,
+      "lineas": 317,
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "src/i18n/utils.js",
+      "ext": ".js",
+      "bytes": 703,
+      "lineas": 23,
+      "enlacesInternos": [],
+      "imports": [
+        "./index.js"
+      ]
+    },
+    {
+      "ruta": "src/layouts/Layout.astro",
+      "ext": ".astro",
+      "bytes": 4781,
+      "lineas": 119,
+      "frontmatter": "import LanguageSelector from '../components/LanguageSelector.astro';\nimport { getLangFromUrl, useTranslations } from '../i18n/utils.js';\nimport '../styles/global.css';\nimport Header from '../components/sections/Header.astro';\nimport Footer from '../components/Footer.astro';\nimport SWRegister from '../components/SWRegister.astro';\n\nconst lang = getLangFromUrl(Astro.url);\nconst t = useTranslations(lang);\nconst canonical = new URL(Astro.url.pathname, Astro.site ? Astro.site.href : 'https://sportdharmaecosystem.com');\n\ninterface Props { \n  title: string;\n  description?: string;\n  ogImage?: string;\n  ogTitle?: string;\n  ogDescription?: string;\n}\n\nconst props = Astro.props as Props;\nconst title = props.title;\nconst description = props.description || t(\"meta.description\");\nconst ogImage = props.ogImage || \"https://sportdharmaecosystem.com/logo-social.jpg?v=10\";\nconst ogTitle = props.ogTitle || title;\nconst ogDescription = props.ogDescription || description;",
+      "textosVisibles": [],
+      "enlacesInternos": [
+        "/logo.jpg?v=2",
+        "/manifest.webmanifest"
+      ],
+      "imports": [
+        "../components/Footer.astro",
+        "../components/LanguageSelector.astro",
+        "../components/sections/Header.astro",
+        "../components/SWRegister.astro",
+        "../i18n/utils.js"
+      ]
+    },
+    {
+      "ruta": "src/pages/index.astro",
+      "ext": ".astro",
+      "bytes": 600,
+      "lineas": 20,
+      "frontmatter": "// Redirección automática al idioma por defecto (Español)\nAstro.redirect('/es/', 301);",
+      "textosVisibles": [
+        "la versión en español",
+        "Redirigiendo a",
+        "Redirigiendo a SportDharma Ecosystem..."
+      ],
+      "enlacesInternos": [
+        "/es/"
+      ],
+      "imports": []
+    },
+    {
+      "ruta": "src/pages/rss.xml.js",
+      "ext": ".js",
+      "bytes": 712,
+      "lineas": 20,
+      "enlacesInternos": [],
+      "imports": [
+        "@astrojs/rss"
+      ]
+    },
+    {
+      "ruta": "src/pages/rss/index.astro",
+      "ext": ".astro",
+      "bytes": 1593,
+      "lineas": 39,
+      "frontmatter": "import Layout from '../../layouts/Layout.astro';",
+      "textosVisibles": [
+        "📡 Suscripción vía RSS",
+        "Copiá esta URL en tu lector RSS favorito (Feedly, Inoreader, NetNewsWire):",
+        "https://www.sportdharmaecosystem.com/rss.xml",
+        "Ver el archivo XML crudo (para desarrolladores)"
+      ],
+      "enlacesInternos": [
+        "/rss.xml"
+      ],
+      "imports": [
+        "../../layouts/Layout.astro"
+      ]
+    },
+    {
+      "ruta": "src/pages/[lang]/index.astro",
+      "ext": ".astro",
+      "bytes": 41713,
+      "lineas": 513,
+      "frontmatter": "import Layout from '../../layouts/Layout.astro'\r\nimport Hero from '../../components/sections/Hero.astro'\r\nimport NoticiasSection from '../../components/NoticiasSection.astro'\r\nimport Extra1Card from '../../components/Extra1Card.astro'\r\nimport CardStack from '../../components/CardStack.astro'\r\nimport ConstructionBanner from '../../components/ConstructionBanner.astro'\r\nimport { useTranslations } from '../../i18n/utils.js';\r\nimport PresenciaDigitalSection from '../../components/PresenciaDigitalSection.astro'\r\nimport TacticalHudFlyer from '../../components/TacticalHudFlyer.astro';;\r\nimport PuentesSolidarios from '../../components/PuentesSolidarios.astro';\r\nimport SponsorsSection from '../../components/SponsorsSection.astro';\r\nimport CheckListSection from '../../components/CheckListSection.astro';\r\nimport LogisticaViajeSection from '../../components/LogisticaViajeSection.astro';\r\nimport GruposCiclistasSection from '../../components/GruposCiclistasSection.astro';\r\nimport ComparteTuRutaSection from '../../components/ComparteTuRutaSection.astro';\r\n\r\nexport async function getStaticPaths() {\r\n  return [\r\n    { params: { lang: 'es' } },\r\n    { params: { lang: 'en' } },\r\n    { params: { lang: 'fr' } },\r\n    { params: { lang: 'pt' } },\r\n    { params: { lang: 'de' } },\r\n    { params: { lang: 'it' } },\r\n  ];\r\n}\r\n\r\nconst { lang } = Astro.params;\r\nconst t = useTranslations(lang);",
+      "textosVisibles": [
+        "¿Qué es SportDharma Ecosystem?",
+        "¿Querés ser parte de esta comunidad de aprendizaje consciente? Envianos tu solicitud a",
+        "'deportistas outdoor', rescatistas, comunidades remotas",
+        "'libre',",
+        "'respeta tu privacidad',",
+        "['transparencia', 'privacidad', 'resiliencia']",
+        "⏱ 2h 15m",
+        "⏱ 30 min",
+        "⏱ 3h 00m",
+        "⏱ 45 min",
+        "120.000",
+        "Años en ruta",
+        "Autor: Andrés Ruggeri",
+        "Avanzado",
+        "con el asunto",
+        "const",
+        "contact@sportdharmaecosystem.com",
+        "Contanos tu proyecto, tu experiencia y cómo te gustaría contribuir. Respondemos en 48 horas.",
+        "Cripto",
+        "Del Plata a La Habana. América Latina en bicicleta.",
+        "Descripción breve del producto o servicio de este aliado.",
+        "DESCUBRÍ",
+        "Dharma Academy",
+        "Educación cinematográfica y consciente. Cursos gratuitos y premium para potenciar tu camino.",
+        "Enviar solicitud",
+        "FOTO: Melike B",
+        "FOTOS: Marcelo Curia, Marcelo Lezcano y Favio M. Giorgio.",
+        "GitHub Sponsor",
+        "GRATIS",
+        "Imagen",
+        "infraestructura:",
+        "Intermedio",
+        "Introducción a la Meditación Mindfulness",
+        "km recorridos",
+        "Ko-fi",
+        "Liberapay",
+        "Masterclass: Software Soberano y MASF",
+        "NOWPayments",
+        "offline_first:",
+        "Open Collective",
+        "países",
+        "para:",
+        "Por Favio",
+        "PREMIUM",
+        "Principiante",
+        "Producto aliado 2",
+        "Producto aliado 3",
+        "Producto aliado 4",
+        "Producto aliado 5",
+        "Producto aliado 6",
+        "Productos verificados de aliados que comparten nuestros valores.",
+        "Respiración Consciente en Ruta",
+        "soberania:",
+        "SportDharmaEcosystem",
+        "sportdharmaecosystem.mjs",
+        "Sumate a Dharma Academy",
+        "Sumate al proyecto",
+        "tecnologia:",
+        "Thumbnail",
+        "Tienda SDE",
+        "Todos los niveles",
+        "true,",
+        "Tu apoyo sostiene esta página web e impulsa el desarrollo de la futura App.",
+        "Tu compra nos hace crecer a todos: usuario, creador y proyecto.",
+        "valores:",
+        "Yoga y Neurociencia para Deportistas"
+      ],
+      "enlacesInternos": [],
+      "imports": [
+        "../../components/CardStack.astro",
+        "../../components/CheckListSection.astro",
+        "../../components/ComparteTuRutaSection.astro",
+        "../../components/ConstructionBanner.astro",
+        "../../components/Extra1Card.astro",
+        "../../components/GruposCiclistasSection.astro",
+        "../../components/LogisticaViajeSection.astro",
+        "../../components/NoticiasSection.astro",
+        "../../components/PresenciaDigitalSection.astro",
+        "../../components/PuentesSolidarios.astro",
+        "../../components/sections/Hero.astro",
+        "../../components/SponsorsSection.astro",
+        "../../components/TacticalHudFlyer.astro",
+        "../../i18n/utils.js",
+        "../../layouts/Layout.astro"
+      ]
+    },
+    {
+      "ruta": "src/pages/[lang]/apoya/index.astro",
+      "ext": ".astro",
+      "bytes": 5794,
+      "lineas": 81,
+      "frontmatter": "import Layout from '../../../layouts/Layout.astro';\nimport { useTranslations } from '../../../i18n/utils.js';\n\nexport async function getStaticPaths() {\n  return [\n    { params: { lang: 'es' } }, { params: { lang: 'en' } }, { params: { lang: 'fr' } },\n    { params: { lang: 'pt' } }, { params: { lang: 'de' } }, { params: { lang: 'it' } },\n  ];\n}\nconst { lang } = Astro.params;\nconst t = useTranslations(lang);",
+      "textosVisibles": [
+        "GitHub Sponsor",
+        "Ko-fi",
+        "Liberapay",
+        "Procesado de forma segura, transparente y con OPEX mínimo.",
+        "Sostené la Infraestructura Libre"
+      ],
+      "enlacesInternos": [],
+      "imports": [
+        "../../../i18n/utils.js",
+        "../../../layouts/Layout.astro"
+      ]
+    },
+    {
+      "ruta": "src/pages/[lang]/app/index.astro",
+      "ext": ".astro",
+      "bytes": 7130,
+      "lineas": 126,
+      "frontmatter": "import Layout from '../../../layouts/Layout.astro';\nimport { useTranslations } from '../../../i18n/utils.js';\n\nexport async function getStaticPaths() {\n  return [\n    { params: { lang: 'es' } },\n    { params: { lang: 'en' } },\n    { params: { lang: 'fr' } },\n    { params: { lang: 'pt' } },\n    { params: { lang: 'de' } },\n    { params: { lang: 'it' } },\n  ];\n}\nconst { lang } = Astro.params;\nconst t = useTranslations(lang);",
+      "textosVisibles": [],
+      "enlacesInternos": [],
+      "imports": [
+        "../../../i18n/utils.js",
+        "../../../layouts/Layout.astro"
+      ]
+    },
+    {
+      "ruta": "src/pages/[lang]/checklist/index.astro",
+      "ext": ".astro",
+      "bytes": 3808,
+      "lineas": 77,
+      "frontmatter": "import Layout from '../../../layouts/Layout.astro';\n\nexport async function getStaticPaths() {\n  return [\n    { params: { lang: 'es' } },\n    { params: { lang: 'en' } },\n    { params: { lang: 'fr' } },\n    { params: { lang: 'pt' } },\n    { params: { lang: 'de' } },\n    { params: { lang: 'it' } },\n  ];\n}\n\nconst { lang } = Astro.params;\n\nconst fullList = [\n  { id: 'bike', title: '1. Revisión de la bicicleta', desc: 'Frenos, presión de cubiertas, cadena lubricada y ajuste de cambios. Una bici segura es tu principal aliada.' },\n  { id: 'gear', title: '2. Revisión del equipamiento', desc: 'Alforjas bien sujetas, kit de reparación, cámara de repuesto, documentación y agua suficiente para la etapa.' },\n  { id: 'warmup', title: '3. Calentamiento', desc: '10 minutos de movilidad articular y estiramientos dinámicos. Prepara tus músculos y previene lesiones en ruta.' },\n  { id: 'quote', title: '4. Frase del día', desc: 'Conecta con tu propósito. Lee una reflexión, un verso o un pensamiento que guíe tu estado mental durante el pedaleo.' },\n  { id: 'map', title: '5. Abrir OpenStreetMap', desc: 'Descarga la zona de hoy. Verifica la ruta, los puntos de agua y los posibles refugios. Navegación 100% offline y soberana.' },\n  { id: 'weather', title: '6. App de clima', desc: 'Revisá el pronóstico de las próximas 6 horas. Anticipate al viento, la lluvia o el calor extremo para ajustar tu ritmo.' },\n  { id: 'health', title: '7. Cuidado físico', desc: 'Hidratación antes de salir. Proteger la piel del sol. Escuchar a tu cuerpo: si hay dolor agudo, es momento de parar.' }\n];",
+      "textosVisibles": [
+        "Antes de Pedalear",
+        "Marcá cada ítem a medida que lo completás. Tu navegador guardará tu progreso localmente.",
+        "Reiniciar lista para mañana"
+      ],
+      "enlacesInternos": [],
+      "imports": [
+        "../../../layouts/Layout.astro"
+      ]
+    },
+    {
+      "ruta": "src/pages/[lang]/comunidad/index.astro",
+      "ext": ".astro",
+      "bytes": 3030,
+      "lineas": 50,
+      "frontmatter": "import Layout from '../../../layouts/Layout.astro';\nimport { useTranslations } from '../../../i18n/utils.js';\n\nexport async function getStaticPaths() {\n  return [\n    { params: { lang: 'es' } }, { params: { lang: 'en' } }, { params: { lang: 'fr' } },\n    { params: { lang: 'pt' } }, { params: { lang: 'de' } }, { params: { lang: 'it' } },\n  ];\n}\nconst { lang } = Astro.params;\nconst t = useTranslations(lang);",
+      "textosVisibles": [],
+      "enlacesInternos": [],
+      "imports": [
+        "../../../i18n/utils.js",
+        "../../../layouts/Layout.astro"
+      ]
+    },
+    {
+      "ruta": "src/pages/[lang]/contacto/index.astro",
+      "ext": ".astro",
+      "bytes": 3195,
+      "lineas": 57,
+      "frontmatter": "import Layout from '../../../layouts/Layout.astro';\nimport { useTranslations } from '../../../i18n/utils.js';\n\nexport async function getStaticPaths() {\n  return [\n    { params: { lang: 'es' } }, { params: { lang: 'en' } }, { params: { lang: 'fr' } },\n    { params: { lang: 'pt' } }, { params: { lang: 'de' } }, { params: { lang: 'it' } },\n  ];\n}\nconst { lang } = Astro.params;\nconst t = useTranslations(lang);",
+      "textosVisibles": [
+        "favio@sportdharmaecosystem.com",
+        "Luang Prabang, Laos 🇱🇦"
+      ],
+      "enlacesInternos": [],
+      "imports": [
+        "../../../i18n/utils.js",
+        "../../../layouts/Layout.astro"
+      ]
+    },
+    {
+      "ruta": "src/pages/[lang]/descubri/index.astro",
+      "ext": ".astro",
+      "bytes": 11070,
+      "lineas": 193,
+      "frontmatter": "import Layout from '../../../layouts/Layout.astro';\nimport { useTranslations } from '../../../i18n/utils.js';\n\nexport async function getStaticPaths() {\n  return [\n    { params: { lang: 'es' } },\n    { params: { lang: 'en' } },\n    { params: { lang: 'fr' } },\n    { params: { lang: 'pt' } },\n    { params: { lang: 'de' } },\n    { params: { lang: 'it' } },\n  ];\n}\n\nconst { lang } = Astro.params;\nconst t = useTranslations(lang);",
+      "textosVisibles": [
+        "¿Qué es",
+        "100% Código abierto",
+        "App móvil",
+        "Arquitectura de Enjambre Multiagente (MASF)",
+        "Combina",
+        "Comunidad",
+        "con contenido curado",
+        "DESCUBRÍ",
+        "El ecosistema consta de tres componentes interconectados:",
+        "Energía",
+        "Funciona offline",
+        "Global",
+        "Multi-idioma",
+        "nueve pilares fundamentales",
+        "Open Source",
+        "Página Web",
+        "para seguimiento offline",
+        "para una curación humana asistida por IA",
+        "Privacidad",
+        "Rutas",
+        "Sin trackers",
+        "SportDharma Ecosystem"
+      ],
+      "enlacesInternos": [],
+      "imports": [
+        "../../../i18n/utils.js",
+        "../../../layouts/Layout.astro"
+      ]
+    },
+    {
+      "ruta": "src/pages/[lang]/ecosistema/index.astro",
+      "ext": ".astro",
+      "bytes": 3067,
+      "lineas": 45,
+      "frontmatter": "import Layout from '../../../layouts/Layout.astro';\nimport { useTranslations } from '../../../i18n/utils.js';\n\nexport async function getStaticPaths() {\n  return [\n    { params: { lang: 'es' } }, { params: { lang: 'en' } }, { params: { lang: 'fr' } },\n    { params: { lang: 'pt' } }, { params: { lang: 'de' } }, { params: { lang: 'it' } },\n  ];\n}\nconst { lang } = Astro.params;\nconst t = useTranslations(lang);",
+      "textosVisibles": [],
+      "enlacesInternos": [],
+      "imports": [
+        "../../../i18n/utils.js",
+        "../../../layouts/Layout.astro"
+      ]
+    },
+    {
+      "ruta": "src/pages/[lang]/estado/index.astro",
+      "ext": ".astro",
+      "bytes": 2678,
+      "lineas": 54,
+      "frontmatter": "import Layout from '../../../layouts/Layout.astro';\nimport { useTranslations } from '../../../i18n/utils.js';\n\nexport async function getStaticPaths() {\n  return [\n    { params: { lang: 'es' } }, { params: { lang: 'en' } }, { params: { lang: 'fr' } },\n    { params: { lang: 'pt' } }, { params: { lang: 'de' } }, { params: { lang: 'it' } },\n  ];\n}\nconst { lang } = Astro.params;\nconst t = useTranslations(lang);",
+      "textosVisibles": [],
+      "enlacesInternos": [],
+      "imports": [
+        "../../../i18n/utils.js",
+        "../../../layouts/Layout.astro"
+      ]
+    },
+    {
+      "ruta": "src/pages/[lang]/fundador/index.astro",
+      "ext": ".astro",
+      "bytes": 7930,
+      "lineas": 152,
+      "frontmatter": "import Layout from '../../../layouts/Layout.astro';\r\nimport { useTranslations } from '../../../i18n/utils.js';\r\nimport RedesSocialesSection from '../../../components/RedesSocialesSection.astro';\r\n\r\nexport async function getStaticPaths() {\r\n  return [\r\n    { params: { lang: 'es' } },\r\n    { params: { lang: 'en' } },\r\n    { params: { lang: 'fr' } },\r\n    { params: { lang: 'pt' } },\r\n    { params: { lang: 'de' } },\r\n    { params: { lang: 'it' } },\r\n  ];\r\n}\r\n\r\nconst { lang } = Astro.params;\r\nconst t = useTranslations(lang);",
+      "textosVisibles": [
+        "120.000",
+        "FOTOS: Marcelo Curia, Marcelo Lezcano y Favio M. Giorgio."
+      ],
+      "enlacesInternos": [],
+      "imports": [
+        "../../../components/RedesSocialesSection.astro",
+        "../../../i18n/utils.js",
+        "../../../layouts/Layout.astro"
+      ]
+    },
+    {
+      "ruta": "src/pages/[lang]/logistica/redes-hospitalidad/index.astro",
+      "ext": ".astro",
+      "bytes": 2227,
+      "lineas": 38,
+      "frontmatter": "import Layout from '../../../../layouts/Layout.astro';\nexport async function getStaticPaths() {\n  return [\n    { params: { lang: 'es' } },\n    { params: { lang: 'en' } },\n    { params: { lang: 'fr' } },\n    { params: { lang: 'pt' } },\n    { params: { lang: 'de' } },\n    { params: { lang: 'it' } },\n  ];\n}\nconst { lang } = Astro.params;\nconst redes = [\n  { name: 'Warmshowers', url: 'https://www.warmshowers.org/', desc: 'Hospitalidad recíproca exclusiva para ciclistas de ruta en 160+ países.' },\n  { name: 'BeWelcome', url: 'https://bewelcome.org/', desc: 'Comunidad sin fines de lucro, de código abierto y sin publicidad.' },\n  { name: 'Trustroots', url: 'https://www.trustroots.org/', desc: 'Comunidad de viajeros basada en confianza, aventura e intercambio intercultural.' },\n  { name: 'HelpX', url: 'https://www.helpx.net/', desc: 'Listado de granjas, hostales y hogares que ofrecen alojamiento por ayuda.' }\n];",
+      "textosVisibles": [
+        "La App SportDharma te permite descargar los contactos de estas redes y consultarlos offline en zonas remotas.",
+        "Logística de Viaje",
+        "Redes de Hospitalidad"
+      ],
+      "enlacesInternos": [],
+      "imports": [
+        "../../../../layouts/Layout.astro"
+      ]
+    },
+    {
+      "ruta": "src/pages/[lang]/logistica/trabajo-voluntario/index.astro",
+      "ext": ".astro",
+      "bytes": 2042,
+      "lineas": 37,
+      "frontmatter": "import Layout from '../../../../layouts/Layout.astro';\nexport async function getStaticPaths() {\n  return [\n    { params: { lang: 'es' } },\n    { params: { lang: 'en' } },\n    { params: { lang: 'fr' } },\n    { params: { lang: 'pt' } },\n    { params: { lang: 'de' } },\n    { params: { lang: 'it' } },\n  ];\n}\nconst { lang } = Astro.params;\nconst apps = [\n  { name: 'Workaway', url: 'https://www.workaway.info/', desc: 'La mayor comunidad de intercambio cultural y voluntariado en 170 países.' },\n  { name: 'Worldpackers', url: 'https://www.worldpackers.com/', desc: 'Plataforma con verificación de anfitriones y fuerte enfoque en turismo regenerativo.' },\n  { name: 'WWOOF', url: 'https://wwoof.net/', desc: 'Red mundial de voluntariado en granjas orgánicas y sostenibles.' }\n];",
+      "textosVisibles": [
+        "Enlaces de referido activos que canalizan una comisión hacia el fondo de OPEX Mínimo del proyecto.",
+        "Logística de Viaje",
+        "Trabajo Voluntario"
+      ],
+      "enlacesInternos": [],
+      "imports": [
+        "../../../../layouts/Layout.astro"
+      ]
+    },
+    {
+      "ruta": "src/pages/[lang]/logistica/visas/index.astro",
+      "ext": ".astro",
+      "bytes": 1741,
+      "lineas": 29,
+      "frontmatter": "import Layout from '../../../../layouts/Layout.astro';\nexport async function getStaticPaths() {\n  return [\n    { params: { lang: 'es' } },\n    { params: { lang: 'en' } },\n    { params: { lang: 'fr' } },\n    { params: { lang: 'pt' } },\n    { params: { lang: 'de' } },\n    { params: { lang: 'it' } },\n  ];\n}\nconst { lang } = Astro.params;",
+      "textosVisibles": [
+        "conocé tus derechos en frontera, el trato debido y los canales de reclamo ante situaciones irregulares.",
+        "Derechos del viajero:",
+        "Documentación soberana:",
+        "Embajadas y consulados:",
+        "Gestión de Visas y Fronteras",
+        "identificá los puntos oficiales de extensión de estadía y los plazos válidos para solicitarlas sin penalización.",
+        "llevá copias digitales offline de pasaporte, seguros y contactos de emergencia en tu App SportDharma.",
+        "Logística de Viaje",
+        "Prórrogas:",
+        "registrá los contactos de tu representación diplomática en cada país de la ruta para asistencia inmediata.",
+        "Requisitos por país:"
+      ],
+      "enlacesInternos": [],
+      "imports": [
+        "../../../../layouts/Layout.astro"
+      ]
+    },
+    {
+      "ruta": "src/pages/[lang]/manifiesto/index.astro",
+      "ext": ".astro",
+      "bytes": 4004,
+      "lineas": 84,
+      "frontmatter": "import Layout from '../../../layouts/Layout.astro';\nimport { useTranslations } from '../../../i18n/utils.js';\n\nexport async function getStaticPaths() {\n  return [\n    { params: { lang: 'es' } },\n    { params: { lang: 'en' } },\n    { params: { lang: 'fr' } },\n    { params: { lang: 'pt' } },\n    { params: { lang: 'de' } },\n    { params: { lang: 'it' } },\n  ];\n}\nconst { lang } = Astro.params;\nconst t = useTranslations(lang);",
+      "textosVisibles": [
+        "FOTOS: Kata Francia y Favio M. Giorgio."
+      ],
+      "enlacesInternos": [],
+      "imports": [
+        "../../../i18n/utils.js",
+        "../../../layouts/Layout.astro"
+      ]
+    },
+    {
+      "ruta": "src/pages/[lang]/masf/index.astro",
+      "ext": ".astro",
+      "bytes": 6190,
+      "lineas": 122,
+      "frontmatter": "import Layout from '../../../layouts/Layout.astro';\nimport { useTranslations } from '../../../i18n/utils.js';\n\nexport async function getStaticPaths() {\n  return [\n    { params: { lang: 'es' } },\n    { params: { lang: 'en' } },\n    { params: { lang: 'fr' } },\n    { params: { lang: 'pt' } },\n    { params: { lang: 'de' } },\n    { params: { lang: 'it' } },\n  ];\n}\nconst { lang } = Astro.params;\nconst t = useTranslations(lang);",
+      "textosVisibles": [],
+      "enlacesInternos": [],
+      "imports": [
+        "../../../i18n/utils.js",
+        "../../../layouts/Layout.astro"
+      ]
+    },
+    {
+      "ruta": "src/pages/[lang]/noticias/index.astro",
+      "ext": ".astro",
+      "bytes": 2005,
+      "lineas": 39,
+      "frontmatter": "import Layout from '../../../layouts/Layout.astro';\nimport { useTranslations } from '../../../i18n/utils.js';\n\nexport async function getStaticPaths() {\n  return [\n    { params: { lang: 'es' } }, { params: { lang: 'en' } }, { params: { lang: 'fr' } },\n    { params: { lang: 'pt' } }, { params: { lang: 'de' } }, { params: { lang: 'it' } },\n  ];\n}\nconst { lang } = Astro.params;\nconst t = useTranslations(lang);",
+      "textosVisibles": [],
+      "enlacesInternos": [],
+      "imports": [
+        "../../../i18n/utils.js",
+        "../../../layouts/Layout.astro"
+      ]
+    },
+    {
+      "ruta": "src/pages/[lang]/pilares/index.astro",
+      "ext": ".astro",
+      "bytes": 725,
+      "lineas": 21,
+      "frontmatter": "import Layout from '../../../layouts/Layout.astro';\nimport { useTranslations } from '../../../i18n/utils.js';\n\nexport async function getStaticPaths() {\n  return [\n    { params: { lang: 'es' } }, { params: { lang: 'en' } }, { params: { lang: 'fr' } },\n    { params: { lang: 'pt' } }, { params: { lang: 'de' } }, { params: { lang: 'it' } },\n  ];\n}\nconst { lang } = Astro.params;\nconst t = useTranslations(lang);",
+      "textosVisibles": [],
+      "enlacesInternos": [],
+      "imports": [
+        "../../../i18n/utils.js",
+        "../../../layouts/Layout.astro"
+      ]
+    },
+    {
+      "ruta": "src/pages/[lang]/rss/index.astro",
+      "ext": ".astro",
+      "bytes": 3807,
+      "lineas": 74,
+      "frontmatter": "import Layout from '../../../layouts/Layout.astro';\n\nexport async function getStaticPaths() {\n  return [\n    { params: { lang: 'es' } },\n    { params: { lang: 'en' } },\n    { params: { lang: 'fr' } },\n    { params: { lang: 'pt' } },\n    { params: { lang: 'de' } },\n  ];\n}\n\nconst { lang } = Astro.params;",
+      "textosVisibles": [
+        "Copiá esta URL y pegala en tu lector preferido.",
+        "El lector RSS más popular. Gratis y multiplataforma.",
+        "Feedly",
+        "https://sportdharmaecosystem.com/rss.xml",
+        "Inoreader",
+        "La forma más pura, privada y descentralizada de seguir nuestras novedades.",
+        "NetNewsWire",
+        "Open source para macOS e iOS. Rápido y ligero.",
+        "Potente y con funciones avanzadas de filtrado.",
+        "Suscripción vía RSS",
+        "URL del Feed RSS",
+        "Ver archivo XML crudo",
+        "Visitar →",
+        "Volver al inicio"
+      ],
+      "enlacesInternos": [
+        "/rss.xml"
+      ],
+      "imports": [
+        "../../../layouts/Layout.astro"
+      ]
+    },
+    {
+      "ruta": "src/pages/[lang]/web/index.astro",
+      "ext": ".astro",
+      "bytes": 7756,
+      "lineas": 137,
+      "frontmatter": "import Layout from '../../../layouts/Layout.astro';\r\nimport { useTranslations } from '../../../i18n/utils.js';\r\n\r\nexport async function getStaticPaths() {\r\n  return [\r\n    { params: { lang: 'es' } },\r\n    { params: { lang: 'en' } },\r\n    { params: { lang: 'fr' } },\r\n    { params: { lang: 'pt' } },\r\n    { params: { lang: 'de' } },\r\n    { params: { lang: 'it' } },\r\n  ];\r\n}\r\nconst { lang } = Astro.params;\r\nconst t = useTranslations(lang);",
+      "textosVisibles": [],
+      "enlacesInternos": [],
+      "imports": [
+        "../../../i18n/utils.js",
+        "../../../layouts/Layout.astro"
+      ]
+    },
+    {
+      "ruta": "src/raw/test-ciclismo.txt",
+      "ext": ".txt",
+      "bytes": 385
+    },
+    {
+      "ruta": "src/styles/global.css",
+      "ext": ".css",
+      "bytes": 1354,
+      "lineas": 47,
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "public/app-web-masf.png",
+      "ext": ".png",
+      "bytes": 147761
+    },
+    {
+      "ruta": "public/comboni-college.webp",
+      "ext": ".webp",
+      "bytes": 140712
+    },
+    {
+      "ruta": "public/comboni-college1.jpeg",
+      "ext": ".jpeg",
+      "bytes": 457818
+    },
+    {
+      "ruta": "public/comboni-nursing.webp",
+      "ext": ".webp",
+      "bytes": 213744
+    },
+    {
+      "ruta": "public/comparte-ruta-bg.webp",
+      "ext": ".webp",
+      "bytes": 338318
+    },
+    {
+      "ruta": "public/ecosistema-diagram-darkbg.png",
+      "ext": ".png",
+      "bytes": 373459
+    },
+    {
+      "ruta": "public/ecosistema-diagram-transparente.bak.png",
+      "ext": ".png",
+      "bytes": 902254
+    },
+    {
+      "ruta": "public/ecosistema-diagram-transparente.png",
+      "ext": ".png",
+      "bytes": 897069
+    },
+    {
+      "ruta": "public/ecosistema-diagram-transparente2.jpg",
+      "ext": ".jpg",
+      "bytes": 215993
+    },
+    {
+      "ruta": "public/ecosistema-diagram-transparente3.png",
+      "ext": ".png",
+      "bytes": 535551
+    },
+    {
+      "ruta": "public/ecosistema-diagram.jpg",
+      "ext": ".jpg",
+      "bytes": 108330
+    },
+    {
+      "ruta": "public/frase-fondo.webp",
+      "ext": ".webp",
+      "bytes": 283108
+    },
+    {
+      "ruta": "public/fundador-1.jpg",
+      "ext": ".jpg",
+      "bytes": 583704
+    },
+    {
+      "ruta": "public/fundador-2.jpg",
+      "ext": ".jpg",
+      "bytes": 1529503
+    },
+    {
+      "ruta": "public/grupos-ciclistas-bg.webp",
+      "ext": ".webp",
+      "bytes": 89646
+    },
+    {
+      "ruta": "public/hero-bike.jpg",
+      "ext": ".jpg",
+      "bytes": 308251
+    },
+    {
+      "ruta": "public/libro-ruggeri.webp",
+      "ext": ".webp",
+      "bytes": 107848
+    },
+    {
+      "ruta": "public/logistica-bg.webp",
+      "ext": ".webp",
+      "bytes": 343308
+    },
+    {
+      "ruta": "public/logo-header.png",
+      "ext": ".png",
+      "bytes": 64613
+    },
+    {
+      "ruta": "public/logo-social.jpg",
+      "ext": ".jpg",
+      "bytes": 28504
+    },
+    {
+      "ruta": "public/logo-social2.jpg",
+      "ext": ".jpg",
+      "bytes": 95818
+    },
+    {
+      "ruta": "public/logo.jpg",
+      "ext": ".jpg",
+      "bytes": 28504
+    },
+    {
+      "ruta": "public/logo.png",
+      "ext": ".png",
+      "bytes": 95818
+    },
+    {
+      "ruta": "public/manifiesto-camino.jpg",
+      "ext": ".jpg",
+      "bytes": 367891
+    },
+    {
+      "ruta": "public/manifiesto-grupo.jpg",
+      "ext": ".jpg",
+      "bytes": 303852
+    },
+    {
+      "ruta": "public/manifiesto-laos.jpg",
+      "ext": ".jpg",
+      "bytes": 2476283
+    },
+    {
+      "ruta": "public/manifiesto-pamir.jpg",
+      "ext": ".jpg",
+      "bytes": 70558
+    },
+    {
+      "ruta": "public/manifiesto-ruta.jpg",
+      "ext": ".jpg",
+      "bytes": 26175
+    },
+    {
+      "ruta": "public/manifiesto-tayikistan.jpg",
+      "ext": ".jpg",
+      "bytes": 429759
+    },
+    {
+      "ruta": "public/masf-captura-v2.png",
+      "ext": ".png",
+      "bytes": 744115
+    },
+    {
+      "ruta": "public/puentes-solidarios-bg.webp",
+      "ext": ".webp",
+      "bytes": 246470
+    },
+    {
+      "ruta": "public/push-handler.js",
+      "ext": ".js",
+      "bytes": 2597,
+      "lineas": 59,
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "public/robots.txt",
+      "ext": ".txt",
+      "bytes": 80
+    },
+    {
+      "ruta": "public/sitemap.xml",
+      "ext": ".xml",
+      "bytes": 9055
+    },
+    {
+      "ruta": "public/stats.json",
+      "ext": ".json",
+      "bytes": 31,
+      "lineas": 4,
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "public/theme.js",
+      "ext": ".js",
+      "bytes": 3499,
+      "lineas": 116,
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "public/tienda.webp",
+      "ext": ".webp",
+      "bytes": 317574
+    },
+    {
+      "ruta": "public/fundador/fb-pedalear.jpg",
+      "ext": ".jpg",
+      "bytes": 51681
+    },
+    {
+      "ruta": "public/fundador/fb-suenos.jpg",
+      "ext": ".jpg",
+      "bytes": 14102
+    },
+    {
+      "ruta": "public/fundador/yt-favio1.jpg",
+      "ext": ".jpg",
+      "bytes": 45316
+    },
+    {
+      "ruta": "public/fundador/yt-favio2.jpg",
+      "ext": ".jpg",
+      "bytes": 8497
+    },
+    {
+      "ruta": "public/images/camping-atardecer.jpeg",
+      "ext": ".jpeg",
+      "bytes": 118716
+    },
+    {
+      "ruta": "public/images/templo-blanco.jpg",
+      "ext": ".jpg",
+      "bytes": 178696
+    },
+    {
+      "ruta": "public/images/fundador/documental-un-ano-en-bicicleta.jpg",
+      "ext": ".jpg",
+      "bytes": 326381
+    },
+    {
+      "ruta": "public/images/fundador/foto-1.jpg",
+      "ext": ".jpg",
+      "bytes": 515111
+    },
+    {
+      "ruta": "public/images/fundador/foto-2.jpg",
+      "ext": ".jpg",
+      "bytes": 435662
+    },
+    {
+      "ruta": "public/images/fundador/foto-3.jpg",
+      "ext": ".jpg",
+      "bytes": 421780
+    },
+    {
+      "ruta": "public/images/fundador/foto-4.jpg",
+      "ext": ".jpg",
+      "bytes": 945114
+    },
+    {
+      "ruta": "public/images/fundador/foto-5.jpg",
+      "ext": ".jpg",
+      "bytes": 523765
+    },
+    {
+      "ruta": "public/images/fundador/foto-6.jpeg",
+      "ext": ".jpeg",
+      "bytes": 166520
+    },
+    {
+      "ruta": "public/images/fundador/foto-7.jpg",
+      "ext": ".jpg",
+      "bytes": 1992985
+    },
+    {
+      "ruta": "public/images/fundador/foto-8.jpeg",
+      "ext": ".jpeg",
+      "bytes": 303852
+    },
+    {
+      "ruta": "public/images/fundador/suenos-a-pedal.jpg",
+      "ext": ".jpg",
+      "bytes": 18010
+    },
+    {
+      "ruta": "astro.config.mjs",
+      "ext": ".mjs",
+      "bytes": 1621,
+      "lineas": 51,
+      "enlacesInternos": [],
+      "imports": [
+        "@tailwindcss/vite",
+        "astro/config",
+        "vite-plugin-pwa"
+      ]
+    },
+    {
+      "ruta": "package.json",
+      "ext": ".json",
+      "bytes": 493,
+      "lineas": 23,
+      "enlacesInternos": [],
+      "imports": []
+    },
+    {
+      "ruta": "README.md",
+      "ext": ".md",
+      "bytes": 3173,
+      "lineas": 52,
+      "frontmatter": "",
+      "textosVisibles": [],
+      "enlacesInternos": [],
+      "imports": []
+    }
+  ]
+}
