@@ -450,7 +450,7 @@ const t = useTranslations(lang);
         {t('home.friendly_pages.links').map(l => (
           <a href={l.url} target="_blank" rel="noopener noreferrer" class="group block p-6 rounded-2xl border border-line bg-surface hover:border-[#E8530E]/50 hover:shadow-lg transition-all duration-300">
             <div class="flex items-center gap-3 mb-3">
-              <span class="text-3xl">{l.logo}</span>
+              <span class="text-3xl text-ink">{l.logo}</span>
               <h3 class="text-lg font-bold text-ink group-hover:text-[#E8530E] transition-colors">{l.name}</h3>
             </div>
             <p class="text-ink-soft text-sm mb-4 leading-relaxed">{l.desc}</p>
