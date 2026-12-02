@@ -446,7 +446,20 @@ const t = useTranslations(lang);
   <section class="py-16 px-6 bg-surface">
     <div class="max-w-6xl mx-auto text-center">
       <h2 class="text-3xl font-bold text-ink mb-2">{t('home.friendly_pages.title')}</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-6xl mx-auto">{t('home.friendly_pages.links').map(l=><a href={l.url} target="_blank" class="p-5 rounded-xl border hover:border-[#E8530E]/40"><span class="font-semibold">{l.name}</span></a>)}</div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        {t('home.friendly_pages.links').map(l => (
+          <a href={l.url} target="_blank" rel="noopener noreferrer" class="group block p-6 rounded-2xl border border-line bg-surface hover:border-[#E8530E]/50 hover:shadow-lg transition-all duration-300">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-3xl">{l.logo}</span>
+              <h3 class="text-lg font-bold text-ink group-hover:text-[#E8530E] transition-colors">{l.name}</h3>
+            </div>
+            <p class="text-ink-soft text-sm mb-4 leading-relaxed">{l.desc}</p>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#E8530E]/10 text-[#E8530E] text-xs font-semibold">
+              {l.country}
+            </span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 

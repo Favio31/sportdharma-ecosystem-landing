@@ -85,15 +85,24 @@
                                         "links":  [
                                                       {
                                                           "name":  "Proton Foundation",
-                                                          "url":  "https://proton.me"
+                                                          "url":  "https://proton.me",
+                                                          "logo":  "🔐",
+                                                          "country":  "🇨🇭 Suiza",
+                                                          "desc":  "Fundación sin fines de lucro que impulsa servicios de privacidad digital soberana desde Ginebra."
                                                       },
                                                       {
                                                           "name":  "GNU/Linux",
-                                                          "url":  "https://www.gnu.org"
+                                                          "url":  "https://www.gnu.org",
+                                                          "logo":  "🐧",
+                                                          "country":  "🇺🇸 Estados Unidos",
+                                                          "desc":  "Sistema operativo libre y el proyecto que lo sostiene, pilar del software soberano desde 1983."
                                                       },
                                                       {
                                                           "name":  "Storytellus",
-                                                          "url":  "https://storytellus.it/"
+                                                          "url":  "https://storytellus.it/",
+                                                          "logo":  "📖",
+                                                          "country":  "🇮🇹 Italia",
+                                                          "desc":  "Plataforma italiana de narración y publicación de historias digitales."
                                                       }
                                                   ]
                                     },

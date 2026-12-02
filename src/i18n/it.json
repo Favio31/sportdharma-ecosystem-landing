@@ -84,17 +84,26 @@
       "desc": "Progetti e comunità che condividono la nostra visione del software libero.",
       "links": [
         {
-          "name": "Proton Foundation",
-          "url": "https://proton.me"
-        },
+                                                          "name":  "Proton Foundation",
+                                                          "url":  "https://proton.me",
+                                                          "logo":  "🔐",
+                                                          "country":  "🇨🇭 Svizzera",
+                                                          "desc":  "Fondazione no-profit che promuove servizi di privacy digitale sovrana da Ginevra."
+                                                      },
         {
-          "name": "GNU/Linux",
-          "url": "https://www.gnu.org"
-        },
+                                                          "name":  "GNU/Linux",
+                                                          "url":  "https://www.gnu.org",
+                                                          "logo":  "🐧",
+                                                          "country":  "🇺🇸 Stati Uniti",
+                                                          "desc":  "Sistema operativo libero e il progetto che lo sostiene, pilastro del software sovrano dal 1983."
+                                                      },
         {
-          "name": "Storytellus",
-          "url": "https://storytellus.it/"
-        }
+                                                          "name":  "Storytellus",
+                                                          "url":  "https://storytellus.it/",
+                                                          "logo":  "📖",
+                                                          "country":  "🇮🇹 Italia",
+                                                          "desc":  "Piattaforma italiana per la narrazione e pubblicazione di storie digitali."
+                                                      }
       ]
     },
     "social_media": {
