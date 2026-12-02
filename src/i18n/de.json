@@ -79,6 +79,16 @@
     "rss_btn": "Anweisungen anzeigen",
     "fundador_alt_1": "Radreisender unterwegs",
     "fundador_alt_2": "Unterwegs",
+        "visor":  {
+                      "label":  "Souveränes Werkzeug",
+                      "title":  "SportDharma Ecosystem Kartenviewer",
+                      "desc":  "Plane Routen, entdecke offizielle Radwege und exportiere deine Tracks für die Offline-Navigation.",
+                      "cta":  "Vollständigen Viewer öffnen",
+                      "layer_osm":  "OpenStreetMap",
+                      "layer_cycle":  "Radwege (Waymarked Trails)",
+                      "layer_hike":  "Wanderwege (Waymarked Trails)",
+                      "page_title":  "Viewer | SportDharma Ecosystem"
+                  },
     "friendly_pages": {
       "title": "Freundliche Seiten",
       "desc": "Projekte und Gemeinschaften, die unsere Vision von freier Software teilen.",

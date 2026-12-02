@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import MapViewer from '../../../components/MapViewer.astro';
+import { useTranslations } from '../../../i18n/utils.js';
 export function getStaticPaths() {
   return [
     { params: { lang: 'es' } },
@@ -13,14 +14,15 @@ export function getStaticPaths() {
 }
 
 const { lang } = Astro.params;
+const t = useTranslations(lang);
 ---
-<Layout lang={lang} title="Visor SportDharma Ecosystem">
+<Layout lang={lang} title={t('home.visor.page_title')}>
   <main class="min-h-screen py-16 px-4 md:px-8">
     <div class="max-w-6xl mx-auto">
-      <p class="text-[#E8530E] dark:text-orange-500 font-semibold text-sm uppercase tracking-wider mb-2">Herramienta Soberana</p>
-      <h1 class="text-4xl md:text-5xl font-bold text-ink mb-3">Visor SportDharma Ecosystem</h1>
-      <p class="text-ink-soft text-lg max-w-2xl mb-10">Planificá recorridos, descubrí ciclorutas oficiales y exportá tus rutas para navegación offline.</p>
-      <MapViewer lang={lang} />
+      <p class="text-[#E8530E] dark:text-orange-500 font-semibold text-sm uppercase tracking-wider mb-2">{t('home.visor.label')}</p>
+      <h1 class="text-4xl md:text-5xl font-bold text-ink mb-3">{t('home.visor.title')}</h1>
+      <p class="text-ink-soft text-lg max-w-2xl mb-10">{t('home.visor.desc')}</p>
+      <MapViewer lang={lang} layer_osm={t('home.visor.layer_osm')} layer_cycle={t('home.visor.layer_cycle')} layer_hike={t('home.visor.layer_hike')} />
     </div>
   </main>
 </Layout>

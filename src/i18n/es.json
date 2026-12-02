@@ -79,6 +79,16 @@
                  "rss_btn":  "Ver instrucciones",
                  "fundador_alt_1":  "Cicloviajero en ruta",
                  "fundador_alt_2":  "En camino",
+        "visor":  {
+                      "label":  "Herramienta Soberana",
+                      "title":  "Visor SportDharma Ecosystem",
+                      "desc":  "Planificá recorridos, descubrí ciclorutas oficiales y exportá tus rutas para navegación offline.",
+                      "cta":  "Abrir visor completo",
+                      "layer_osm":  "OpenStreetMap",
+                      "layer_cycle":  "Ciclorutas (Waymarked Trails)",
+                      "layer_hike":  "Senderos (Waymarked Trails)",
+                      "page_title":  "Visor | SportDharma Ecosystem"
+                  },
                  "friendly_pages":  {
                                         "title":  "Páginas Amigas",
                                         "desc":  "Proyectos y comunidades que comparten nuestra visión de software libre y resiliencia.",

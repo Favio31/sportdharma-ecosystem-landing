@@ -1,6 +1,6 @@
 ---
 import 'leaflet/dist/leaflet.css';
-const { lang } = Astro.props;
+const { lang, layer_osm = 'OpenStreetMap', layer_cycle = 'Ciclorutas (Waymarked Trails)', layer_hike = 'Senderos (Waymarked Trails)' } = Astro.props;
 ---
 <div data-sde-map class="relative h-[500px] md:h-[600px] w-full rounded-2xl border border-white/20 overflow-hidden z-0"></div>
 
@@ -10,14 +10,15 @@ const { lang } = Astro.props;
   const initMap = (el) => {
     if (el.dataset.ready) return;
     el.dataset.ready = '1';
+    const labels = JSON.parse(el.dataset.labels);
     const map = L.map(el, { scrollWheelZoom: false }).setView([19.8856, 102.1347], 12);
     const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
     const wt = '&copy; OpenStreetMap, Waymarked Trails';
-    L.control.layers({ OpenStreetMap: osm }, {
-      'Ciclorutas (Waymarked Trails)': L.tileLayer('https://tile.waymarkedtrails.org/cycling/{z}/{x}/{y}.png', { maxZoom: 18, attribution: wt }),
-      'Senderos (Waymarked Trails)': L.tileLayer('https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png', { maxZoom: 18, attribution: wt }),
+    L.control.layers({ [labels.osm]: osm }, {
+      [labels.cycle]: L.tileLayer('https://tile.waymarkedtrails.org/cycling/{z}/{x}/{y}.png', { maxZoom: 18, attribution: wt }),
+      [labels.hike]: L.tileLayer('https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png', { maxZoom: 18, attribution: wt }),
     }, { position: 'topright' }).addTo(map);
     setTimeout(() => map.invalidateSize(), 300);
   };

@@ -79,6 +79,16 @@
     "rss_btn": "Vedi istruzioni",
     "fundador_alt_1": "Cicloturista in viaggio",
     "fundador_alt_2": "In cammino",
+        "visor":  {
+                      "label":  "Strumento Sovrano",
+                      "title":  "Visualizzatore SportDharma Ecosystem",
+                      "desc":  "Pianifica percorsi, scopri le ciclovie ufficiali ed esporta i tuoi itinerari per la navigazione offline.",
+                      "cta":  "Apri visualizzatore completo",
+                      "layer_osm":  "OpenStreetMap",
+                      "layer_cycle":  "Ciclovie (Waymarked Trails)",
+                      "layer_hike":  "Sentieri (Waymarked Trails)",
+                      "page_title":  "Visualizzatore | SportDharma Ecosystem"
+                  },
     "friendly_pages": {
       "title": "Pagine Amiche",
       "desc": "Progetti e comunità che condividono la nostra visione del software libero.",

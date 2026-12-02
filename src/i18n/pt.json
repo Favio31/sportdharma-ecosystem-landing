@@ -79,6 +79,16 @@
     "rss_btn": "Ver instruções",
     "fundador_alt_1": "Cicloturista na estrada",
     "fundador_alt_2": "A caminho",
+        "visor":  {
+                      "label":  "Ferramenta Soberana",
+                      "title":  "Visualizador SportDharma Ecosystem",
+                      "desc":  "Planeje rotas, descubra ciclovias oficiais e exporte seus trajetos para navegação offline.",
+                      "cta":  "Abrir visualizador",
+                      "layer_osm":  "OpenStreetMap",
+                      "layer_cycle":  "Ciclovias (Waymarked Trails)",
+                      "layer_hike":  "Trilhas (Waymarked Trails)",
+                      "page_title":  "Visualizador | SportDharma Ecosystem"
+                  },
     "friendly_pages": {
       "title": "Páginas Amigas",
       "desc": "Projetos e comunidades que compartilham nossa visão de software livre.",
