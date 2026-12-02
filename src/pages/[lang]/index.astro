@@ -193,8 +193,8 @@ const t = useTranslations(lang);
     <div class='absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(167,139,250,0.35),transparent_70%)] pointer-events-none'></div>
     <div class='relative max-w-6xl mx-auto'>
       <div class='text-center mb-10'>
-        <p class='text-[#a78bfa] font-semibold text-sm uppercase tracking-wider mb-2'>Herramienta Soberana</p>
-        <h2 class='text-4xl md:text-5xl font-bold text-white mb-3'>Visor SportDharma Ecosystem</h2>
+        <p class='text-[#a78bfa] font-semibold text-sm uppercase tracking-wider mb-2'>{t('home.visor.label')}</p>
+        <h2 class='text-4xl md:text-5xl font-bold text-white mb-3'>{t('home.visor.title')}</h2>
         <p class='text-slate-300 text-lg max-w-2xl mx-auto mb-6'>{t('home.visor.desc')}</p>
         <a href={'/' + lang + '/visor/'} class='inline-flex items-center gap-2 px-8 py-3 rounded-full bg-white text-[#4c1d95] font-bold hover:bg-slate-100 transition-all duration-300 hover:scale-105'>
           <span>{t('home.visor.cta')}</span>
@@ -545,4 +545,3 @@ const t = useTranslations(lang);
   })();
 </script>
 </Layout>
-
