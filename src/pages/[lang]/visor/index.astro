@@ -1,0 +1,15 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import MapViewer from '../../../components/MapViewer.astro';
+const { lang } = Astro.params;
+---
+<Layout lang={lang} title="Visor SportDharma Ecosystem">
+  <main class="min-h-screen py-16 px-4 md:px-8">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-[#E8530E] dark:text-orange-500 font-semibold text-sm uppercase tracking-wider mb-2">Herramienta Soberana</p>
+      <h1 class="text-4xl md:text-5xl font-bold text-ink mb-3">Visor SportDharma Ecosystem</h1>
+      <p class="text-ink-soft text-lg max-w-2xl mb-10">Planificá recorridos, descubrí ciclorutas oficiales y exportá tus rutas para navegación offline.</p>
+      <MapViewer lang={lang} />
+    </div>
+  </main>
+</Layout>
