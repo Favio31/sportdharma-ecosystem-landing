@@ -1,0 +1,10 @@
+{
+  "routes": [
+    {
+      "id": "la-lp-001",
+      "name": "Luang Prabang – Nong Khiaw",
+      "file": "la-lp-001.geojson",
+      "bbox": [102.1347, 19.8856, 102.4500, 20.6167]
+    }
+  ]
+}

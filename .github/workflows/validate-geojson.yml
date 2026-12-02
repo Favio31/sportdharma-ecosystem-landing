@@ -1,0 +1,29 @@
+name: Validate GeoJSON Schema
+
+on:
+  pull_request:
+    paths:
+      - 'src/data/routes/*.geojson'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate GeoJSON
+        run: |
+          node -e "
+          const fs = require('fs');
+          const files = fs.readdirSync('src/data/routes').filter(f => f.endsWith('.geojson'));
+          let valid = true;
+          files.forEach(file => {
+            const data = JSON.parse(fs.readFileSync('src/data/routes/' + file, 'utf8'));
+            const props = data.features[0].properties;
+            const required = ['id', 'name', 'difficulty', 'surface', 'distance_km', 'ascent_m', 'author', 'license', 'updated'];
+            const missing = required.filter(k => !(k in props));
+            if (missing.length > 0) { console.error('Missing in ' + file + ': ' + missing.join(', ')); valid = false; }
+            if (props.license !== 'CC-BY-4.0') { console.error('Invalid license in ' + file); valid = false; }
+          });
+          if (!valid) process.exit(1);
+          console.log('All GeoJSON files valid.');
+          "
