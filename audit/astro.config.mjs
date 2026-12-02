@@ -35,7 +35,7 @@ export default defineConfig({
           globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg}'],
           globIgnores: ['**/push-handler.js'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-          cacheId: 'sportdharma-v97',
+          cacheId: 'sportdharma-v98',
           skipWaiting: true,
           clientsClaim: true,
           cleanupOutdatedCaches: true,
