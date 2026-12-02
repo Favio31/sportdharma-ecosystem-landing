@@ -1,6 +1,17 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import MapViewer from '../../../components/MapViewer.astro';
+export function getStaticPaths() {
+  return [
+    { params: { lang: 'es' } },
+    { params: { lang: 'en' } },
+    { params: { lang: 'fr' } },
+    { params: { lang: 'pt' } },
+    { params: { lang: 'de' } },
+    { params: { lang: 'it' } }
+  ];
+}
+
 const { lang } = Astro.params;
 ---
 <Layout lang={lang} title="Visor SportDharma Ecosystem">
