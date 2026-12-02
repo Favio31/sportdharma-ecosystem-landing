@@ -86,21 +86,21 @@
                                                       {
                                                           "name":  "Proton Foundation",
                                                           "url":  "https://proton.me",
-                                                          "logo":  "🔐",
+                                                          "logo": "proton",
                                                           "country":  "🇨🇭 Suiza",
                                                           "desc":  "Fundación sin fines de lucro que impulsa servicios de privacidad digital soberana desde Ginebra."
                                                       },
                                                       {
                                                           "name":  "GNU/Linux",
                                                           "url":  "https://www.gnu.org",
-                                                          "logo":  "🐧",
+                                                          "logo": "gnu",
                                                           "country":  "🇺🇸 Estados Unidos",
                                                           "desc":  "Sistema operativo libre y el proyecto que lo sostiene, pilar del software soberano desde 1983."
                                                       },
                                                       {
                                                           "name":  "Storytellus",
                                                           "url":  "https://storytellus.it/",
-                                                          "logo": "<svg viewBox="0 0 120 24" class="w-20 h-5"><text x="0" y="18" fill="currentColor" font-family="Arial Black, sans-serif" font-weight="900" font-size="16" letter-spacing="1">STORYTELLUS</text><line x1="0" y1="22" x2="120" y2="22" stroke="currentColor" stroke-width="1.5"/></svg>",
+                                                          "logo": "storytellus",
                                                           "country":  "🇮🇹 Italia",
                                                           "desc":  "Plataforma italiana de narración y publicación de historias digitales."
                                                       }

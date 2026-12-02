@@ -450,7 +450,11 @@ const t = useTranslations(lang);
         {t('home.friendly_pages.links').map(l => (
           <a href={l.url} target="_blank" rel="noopener noreferrer" class="group block p-6 rounded-2xl border border-line bg-surface hover:border-[#E8530E]/50 hover:shadow-lg transition-all duration-300">
             <div class="flex items-center gap-3 mb-3">
-              <span class="text-3xl text-ink">{l.logo}</span>
+              <span class="text-3xl text-ink">
+              {l.logo === 'proton' && <svg viewBox="0 0 24 24" class="w-8 h-8" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15H9v-2h2v2zm0-4H9V7h2v6zm3 4h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>}
+              {l.logo === 'gnu' && <svg viewBox="0 0 24 24" class="w-8 h-8" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>}
+              {l.logo === 'storytellus' && <svg viewBox="0 0 120 24" class="w-20 h-5"><text x="0" y="18" fill="currentColor" font-family="Arial Black, sans-serif" font-weight="900" font-size="16" letter-spacing="1">STORYTELLUS</text><line x1="0" y1="22" x2="120" y2="22" stroke="currentColor" stroke-width="1.5"/></svg>}
+            </span>
               <h3 class="text-lg font-bold text-ink group-hover:text-[#E8530E] transition-colors">{l.name}</h3>
             </div>
             <p class="text-ink-soft text-sm mb-4 leading-relaxed">{l.desc}</p>
