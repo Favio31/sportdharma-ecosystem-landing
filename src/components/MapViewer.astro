@@ -308,38 +308,44 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     const calculateRoute = async () => {
       if (!origin || !destination) { alert('Elige origen y destino de la lista.'); return; }
       const seq = [origin, ...waypoints, destination];
-      const coordStr = seq.map(c => `${c.lng},${c.lat}`).join(';');
-      const url = `https://routing.openstreetmap.de/routed-bike/route/v1/driving/${coordStr}?overview=full&geometries=geojson`;
-      document.getElementById('route-stats').textContent = 'Calculando ruta y elevación...';
+      document.getElementById('route-stats').textContent = 'Calculando ruta...';
+      let latlngs = null, distKm = null, durH = null, src = '';
       try {
-        const r = await fetch(url);
+        const body = { locations: seq.map(c => ({ lat: c.lat, lon: c.lng })), costing: 'bicycle', units: 'kilometers', shape_format: 'geojson' };
+        const r = await fetch('https://valhalla1.openstreetmap.de/route', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
         const data = await r.json();
-        if (!data.routes || !data.routes.length) throw new Error('Sin rutas');
-        const route = data.routes[0];
-        const latlngs = route.geometry.coordinates.map(([lng, lat]) => ({ lat, lng }));
-        const distKm = (route.distance / 1000).toFixed(1);
-        const withEle = await buildElevationProfile(latlngs);
-        plannedCoords = withEle;
-        drawHotline(withEle, false);
-        const asc = computeAscent(withEle);
-        document.getElementById('route-stats').textContent = `Distancia: ${distKm} km | Ascenso: ${asc} m | Tiempo: ${(route.duration / 3600).toFixed(1)} h`;
-        map.fitBounds(L.latLngBounds(withEle.map(c => [c.lat, c.lng])), { padding: [50, 50] });
-        updateElevationChart(withEle);
+        const leg = data.trip.legs[0];
+        latlngs = leg.shape.geometry.coordinates.map(([lng, lat]) => ({ lat, lng }));
+        distKm = data.trip.summary.total_distance.toFixed(1);
+        durH = (data.trip.summary.total_time / 3600).toFixed(1);
+        src = 'Valhalla';
       } catch (e) {
-        console.error('Routing error:', e);
-        const latlngs = densify(seq.map(c => ({ lat: c.lat, lng: c.lng })));
-        const line = turf.lineString(latlngs.map(p => [p.lng, p.lat]));
-        const distKm = turf.length(line, { units: 'kilometers' }).toFixed(1);
-        const withEle = await buildElevationProfile(latlngs);
-        plannedCoords = withEle;
-        drawHotline(withEle, true);
-        const asc = computeAscent(withEle);
-        document.getElementById('route-stats').textContent = `Distancia recta: ${distKm} km | Ascenso: ${asc} m (OSRM no disponible)`;
-        map.fitBounds(L.latLngBounds(withEle.map(c => [c.lat, c.lng])), { padding: [50, 50] });
-        updateElevationChart(withEle);
+        console.warn('Valhalla falló, probando OSRM:', e);
+        try {
+          const coordStr = seq.map(c => `${c.lng},${c.lat}`).join(';');
+          const r2 = await fetch(`https://routing.openstreetmap.de/routed-bike/route/v1/driving/${coordStr}?overview=full&geometries=geojson`);
+          const d2 = await r2.json();
+          const route = d2.routes[0];
+          latlngs = route.geometry.coordinates.map(([lng, lat]) => ({ lat, lng }));
+          distKm = (route.distance / 1000).toFixed(1);
+          durH = (route.duration / 3600).toFixed(1);
+          src = 'OSRM';
+        } catch (e2) {
+          console.warn('OSRM falló, línea recta:', e2);
+          latlngs = densify(seq.map(c => ({ lat: c.lat, lng: c.lng })));
+          distKm = turf.length(turf.lineString(latlngs.map(p => [p.lng, p.lat])), { units: 'kilometers' }).toFixed(1);
+          durH = (distKm / 15).toFixed(1);
+          src = 'recta';
+        }
       }
+      const withEle = await buildElevationProfile(latlngs);
+      plannedCoords = withEle;
+      drawHotline(withEle, src === 'recta');
+      const asc = computeAscent(withEle);
+      document.getElementById('route-stats').textContent = `Distancia: ${distKm} km | Ascenso: ${asc} m | Tiempo: ${durH} h (${src})`;
+      map.fitBounds(L.latLngBounds(withEle.map(c => [c.lat, c.lng])), { padding: [50, 50] });
+      updateElevationChart(withEle);
     };
-
     const autoFillOriginFromLocation = () => {
       if (!navigator.geolocation) return;
       navigator.geolocation.getCurrentPosition(
