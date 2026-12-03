@@ -207,7 +207,7 @@ const t = useTranslations(lang);
 
       <div class="grid md:grid-cols-2 gap-10 items-center">
         <!-- COLUMNA IZQUIERDA: MAPA HUD -->
-        <div class="relative group cursor-pointer" onclick={"window.location.href='//visor/'"}>
+        <div class="relative group cursor-pointer" onclick={`window.location.href='/${lang}/visor/'`}>
           <div class="relative rounded-2xl overflow-hidden border border-emerald-400/50 shadow-[0_0_35px_rgba(16,185,129,0.4)] bg-black/50 backdrop-blur-sm">
             <div class="relative w-full aspect-[16/10] overflow-hidden">
               <img src="/visor-preview.webp" alt="Mapa de ciclorrutas" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="filter:grayscale(40%) hue-rotate(140deg) saturate(160%) contrast(130%) brightness(80%);" />
