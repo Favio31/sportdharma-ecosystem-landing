@@ -136,7 +136,27 @@
         "desc": "Votre parcours devient un guide pour d'autres cyclistes. Téléversez votre GPX et rejoignez le réseau mondial de routes curatées.",
         "title": "Partagez votre itinéraire",
         "btn": "Contribuer"
-      }
+      },
+                  "filters":  {
+                      "difficulty":  "Difficulté",
+                      "surface":  "Surface",
+                      "distance":  "Distance",
+                      "all":  "Toutes",
+                      "easy":  "Facile",
+                      "medium":  "Moyenne",
+                      "hard":  "Difficile",
+                      "paved":  "Goudron",
+                      "unpaved":  "Terre",
+                      "mixed":  "Mixte",
+                      "short":  "< 50 km",
+                      "medium_dist":  "50-150 km",
+                      "long":  "> 150 km",
+                      "showing":  "Affichage",
+                      "routes":  "itinéraires",
+                      "no_routes":  "Aucun itinéraire",
+                      "clear":  "Effacer filtres",
+                      "list_title":  "Itinéraires disponibles"
+                  }
     },
     "friendly_pages": {
       "title": "Pages Amies",

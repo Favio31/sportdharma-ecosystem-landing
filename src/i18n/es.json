@@ -136,7 +136,27 @@
         "desc": "Tu recorrido se convierte en guía para otros cicloviajeros. Compartí tu GPX y sumate a la red global de rutas curadas.",
         "title": "Sumá tu ruta",
         "btn": "Contribuir"
-      }
+      },
+                  "filters":  {
+                      "difficulty":  "Dificultad",
+                      "surface":  "Superficie",
+                      "distance":  "Distancia",
+                      "all":  "Todas",
+                      "easy":  "Fácil",
+                      "medium":  "Media",
+                      "hard":  "Difícil",
+                      "paved":  "Asfalto",
+                      "unpaved":  "Tierra",
+                      "mixed":  "Mixta",
+                      "short":  "< 50 km",
+                      "medium_dist":  "50-150 km",
+                      "long":  "> 150 km",
+                      "showing":  "Mostrando",
+                      "routes":  "rutas",
+                      "no_routes":  "Sin rutas",
+                      "clear":  "Limpiar filtros",
+                      "list_title":  "Rutas disponibles"
+                  }
     },
     "friendly_pages": {
       "title": "Páginas Amigas",

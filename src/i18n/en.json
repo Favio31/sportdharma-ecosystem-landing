@@ -136,7 +136,27 @@
         "desc": "Your journey becomes a guide for other cyclists. Upload your GPX and join the global network of curated routes.",
         "title": "Share your route",
         "btn": "Contribute"
-      }
+      },
+                  "filters":  {
+                      "difficulty":  "Difficulty",
+                      "surface":  "Surface",
+                      "distance":  "Distance",
+                      "all":  "All",
+                      "easy":  "Easy",
+                      "medium":  "Medium",
+                      "hard":  "Hard",
+                      "paved":  "Paved",
+                      "unpaved":  "Unpaved",
+                      "mixed":  "Mixed",
+                      "short":  "< 50 km",
+                      "medium_dist":  "50-150 km",
+                      "long":  "> 150 km",
+                      "showing":  "Showing",
+                      "routes":  "routes",
+                      "no_routes":  "No routes",
+                      "clear":  "Clear filters",
+                      "list_title":  "Available routes"
+                  }
     },
     "friendly_pages": {
       "title": "Friendly Pages",

@@ -136,7 +136,27 @@
         "desc": "Deine Reise wird zum Leitfaden für andere Radfahrer. Lade dein GPX hoch und schließe dich dem globalen Netzwerk kuratierter Routen an.",
         "title": "Teile deine Route",
         "btn": "Beitragen"
-      }
+      },
+                  "filters":  {
+                      "difficulty":  "Schwierigkeit",
+                      "surface":  "Oberfläche",
+                      "distance":  "Entfernung",
+                      "all":  "Alle",
+                      "easy":  "Leicht",
+                      "medium":  "Mittel",
+                      "hard":  "Schwer",
+                      "paved":  "Asphalt",
+                      "unpaved":  "Erde",
+                      "mixed":  "Gemischt",
+                      "short":  "< 50 km",
+                      "medium_dist":  "50-150 km",
+                      "long":  "> 150 km",
+                      "showing":  "Anzeige",
+                      "routes":  "Routen",
+                      "no_routes":  "Keine Routen",
+                      "clear":  "Filter löschen",
+                      "list_title":  "Verfügbare Routen"
+                  }
     },
     "friendly_pages": {
       "title": "Freundliche Seiten",

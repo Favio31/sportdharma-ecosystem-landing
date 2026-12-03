@@ -136,7 +136,27 @@
         "desc": "A sua jornada torna-se um guia para outros ciclistas. Carregue o seu GPX e junte-se à rede global de rotas curadas.",
         "title": "Partilhe a sua rota",
         "btn": "Contribuir"
-      }
+      },
+                  "filters":  {
+                      "difficulty":  "Dificuldade",
+                      "surface":  "Superfície",
+                      "distance":  "Distância",
+                      "all":  "Todas",
+                      "easy":  "Fácil",
+                      "medium":  "Média",
+                      "hard":  "Difícil",
+                      "paved":  "Asfalto",
+                      "unpaved":  "Terra",
+                      "mixed":  "Mista",
+                      "short":  "< 50 km",
+                      "medium_dist":  "50-150 km",
+                      "long":  "> 150 km",
+                      "showing":  "Mostrando",
+                      "routes":  "rotas",
+                      "no_routes":  "Sem rotas",
+                      "clear":  "Limpar filtros",
+                      "list_title":  "Rotas disponíveis"
+                  }
     },
     "friendly_pages": {
       "title": "Páginas Amigas",
