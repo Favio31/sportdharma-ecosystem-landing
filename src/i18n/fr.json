@@ -19,7 +19,28 @@
     "p7": "De cette fusion entre la route et la technologie naît SportDharma Ecosystem. C'est la continuité numérique de l'essence de Rêves à Pédales, c'est mon héritage et ma façon de redonner à la communauté tout ce que le monde m'a donné.",
     "p8": "Aujourd'hui, à 60 ans, je continue à bouger, je continue à rêver les yeux ouverts. Je complète la vie quotidienne avec le Tai Chi, la méditation et la marche ; des disciplines qui renforcent l'équilibre et la conscience que j'imprime dans chaque ligne de code de ce projet.",
     "cta": "Je vous invite à faire partie de notre communauté !",
-                  "features": [{"icon": "map", "title": "Cycloroutes curatées", "desc": "Routes officielles et communautaires vérifiées par le réseau mondial."},{"icon": "water", "title": "Points vitaux", "desc": "Eau, hospitalité et refuges dans les zones reculées où vous en avez le plus besoin."},{"icon": "download", "title": "Export GPX", "desc": "Emportez votre itinéraire sur Organic Maps et naviguez hors ligne."},{"icon": "layers", "title": "Couches spécialisées", "desc": "CyclOSM, Waymarked Trails et données communautaires dans un visualiseur souverain."}],
+    "features": [
+      {
+        "icon": "map",
+        "title": "Cycloroutes curatées",
+        "desc": "Routes officielles et communautaires vérifiées par le réseau mondial."
+      },
+      {
+        "icon": "water",
+        "title": "Points vitaux",
+        "desc": "Eau, hospitalité et refuges dans les zones reculées où vous en avez le plus besoin."
+      },
+      {
+        "icon": "download",
+        "title": "Export GPX",
+        "desc": "Emportez votre itinéraire sur Organic Maps et naviguez hors ligne."
+      },
+      {
+        "icon": "layers",
+        "title": "Couches spécialisées",
+        "desc": "CyclOSM, Waymarked Trails et données communautaires dans un visualiseur souverain."
+      }
+    ],
     "gallery_title": "Moments qui ont défini le chemin",
     "photo1_alt": "Moment épique du voyage",
     "photo2_alt": "Aventure sur la route",
@@ -80,42 +101,68 @@
     "rss_btn": "Voir les instructions",
     "fundador_alt_1": "Cyclotouriste sur la route",
     "fundador_alt_2": "En chemin",
-        "visor":  {
-                      "label":  "Outil Souverain",
-                      "title":  "Visualiseur SportDharma Ecosystem",
-                      "desc":  "Planifiez vos parcours, découvrez les cycloroutes officielles et exportez vos itinéraires pour la navigation hors ligne.",
-                      "cta":  "Ouvrir le visualiseur",
-                  "features": [{"icon": "map", "title": "Cycloroutes curatées", "desc": "Routes officielles et communautaires vérifiées par le réseau mondial."},{"icon": "water", "title": "Points vitaux", "desc": "Eau, hospitalité et refuges dans les zones reculées où vous en avez le plus besoin."},{"icon": "download", "title": "Export GPX", "desc": "Emportez votre itinéraire sur Organic Maps et naviguez hors ligne."},{"icon": "layers", "title": "Couches spécialisées", "desc": "CyclOSM, Waymarked Trails et données communautaires dans un visualiseur souverain."}],
-                      "layer_osm":  "OpenStreetMap",
-                      "layer_cycle":  "Cycloroutes (Waymarked Trails)",
-                      "layer_hike":  "Sentiers (Waymarked Trails)",
-                      "page_title":  "Visualiseur | SportDharma Ecosystem"
-                  },
+    "visor": {
+      "label": "Outil Souverain",
+      "title": "Visualiseur SportDharma Ecosystem",
+      "desc": "Planifiez vos parcours, découvrez les cycloroutes officielles et exportez vos itinéraires pour la navigation hors ligne.",
+      "cta": "Ouvrir le visualiseur",
+      "features": [
+        {
+          "icon": "map",
+          "title": "Cycloroutes curatées",
+          "desc": "Routes officielles et communautaires vérifiées par le réseau mondial."
+        },
+        {
+          "icon": "water",
+          "title": "Points vitaux",
+          "desc": "Eau, hospitalité et refuges dans les zones reculées où vous en avez le plus besoin."
+        },
+        {
+          "icon": "download",
+          "title": "Export GPX",
+          "desc": "Emportez votre itinéraire sur Organic Maps et naviguez hors ligne."
+        },
+        {
+          "icon": "layers",
+          "title": "Couches spécialisées",
+          "desc": "CyclOSM, Waymarked Trails et données communautaires dans un visualiseur souverain."
+        }
+      ],
+      "layer_osm": "OpenStreetMap",
+      "layer_cycle": "Cycloroutes (Waymarked Trails)",
+      "layer_hike": "Sentiers (Waymarked Trails)",
+      "page_title": "Visualiseur | SportDharma Ecosystem",
+      "contribute": {
+        "desc": "Votre parcours devient un guide pour d'autres cyclistes. Téléversez votre GPX et rejoignez le réseau mondial de routes curatées.",
+        "title": "Partagez votre itinéraire",
+        "btn": "Contribuer"
+      }
+    },
     "friendly_pages": {
       "title": "Pages Amies",
       "desc": "Projets et communautés partageant notre vision du logiciel libre et de la résilience.",
       "links": [
         {
-                                                          "name":  "Proton Foundation",
-                                                          "url":  "https://proton.me",
-                                                          "logo": "proton",
-                                                          "country":  "🇨🇭 Suisse",
-                                                          "desc":  "Fondation à but non lucratif qui impulse des services de confidentialité numérique souveraine depuis Genève."
-                                                      },
+          "name": "Proton Foundation",
+          "url": "https://proton.me",
+          "logo": "proton",
+          "country": "🇨🇭 Suisse",
+          "desc": "Fondation à but non lucratif qui impulse des services de confidentialité numérique souveraine depuis Genève."
+        },
         {
-                                                          "name":  "GNU/Linux",
-                                                          "url":  "https://www.gnu.org",
-                                                          "logo": "gnu",
-                                                          "country":  "🇺🇸 États-Unis",
-                                                          "desc":  "Système d'exploitation libre et le projet qui le soutient, pilier du logiciel souverain depuis 1983."
-                                                      },
+          "name": "GNU/Linux",
+          "url": "https://www.gnu.org",
+          "logo": "gnu",
+          "country": "🇺🇸 États-Unis",
+          "desc": "Système d'exploitation libre et le projet qui le soutient, pilier du logiciel souverain depuis 1983."
+        },
         {
-                                                          "name":  "Storytellus",
-                                                          "url":  "https://storytellus.it/",
-                                                          "logo": "storytellus",
-                                                          "country":  "🇮🇹 Italie",
-                                                          "desc":  "Elle donne la voix à ceux qui restent en dehors des titres, mais portent des histoires qui nous appartiennent à tous."
-                                                      }
+          "name": "Storytellus",
+          "url": "https://storytellus.it/",
+          "logo": "storytellus",
+          "country": "🇮🇹 Italie",
+          "desc": "Elle donne la voix à ceux qui restent en dehors des titres, mais portent des histoires qui nous appartiennent à tous."
+        }
       ]
     },
     "social_media": {
@@ -123,8 +170,8 @@
       "desc": "Suivez-nous sur nos plateformes officielles.",
       "links": [
         {
-          "name":  "Email Institucional",
-          "url":  "mailto:contact@sportdharmaecosystem.com"
+          "name": "Email Institucional",
+          "url": "mailto:contact@sportdharmaecosystem.com"
         },
         {
           "name": "GitHub (SportDharma)",

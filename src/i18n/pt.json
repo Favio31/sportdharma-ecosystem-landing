@@ -19,7 +19,28 @@
     "p7": "Desta fusão entre a rota e a tecnologia surge o SportDharma Ecosystem. É a continuidade digital da essência de Sonhos Sobre Rodas, é meu legado e minha forma de retribuir à comunidade tudo o que o mundo me deu.",
     "p8": "Hoje, aos 60 anos, continuo em movimento, continuo sonhando com os olhos abertos. Complemento a vida diária com Tai Chi, meditação e caminhadas; disciplinas que reforçam o equilíbrio e a consciência que imprimo em cada linha de código deste projeto.",
     "cta": "Convido você a fazer parte da nossa comunidade!",
-                  "features": [{"icon": "map", "title": "Ciclovias curadas", "desc": "Rotas oficiais e comunitárias verificadas pela rede global de ciclistas."},{"icon": "water", "title": "Pontos vitais", "desc": "Água, hospitalidade e abrigos em áreas remotas onde você mais precisa."},{"icon": "download", "title": "Exportação GPX", "desc": "Leve sua rota para o Organic Maps e navegue offline, em qualquer território."},{"icon": "layers", "title": "Camadas especializadas", "desc": "CyclOSM, Waymarked Trails e dados comunitários em um visor soberano."}],
+    "features": [
+      {
+        "icon": "map",
+        "title": "Ciclovias curadas",
+        "desc": "Rotas oficiais e comunitárias verificadas pela rede global de ciclistas."
+      },
+      {
+        "icon": "water",
+        "title": "Pontos vitais",
+        "desc": "Água, hospitalidade e abrigos em áreas remotas onde você mais precisa."
+      },
+      {
+        "icon": "download",
+        "title": "Exportação GPX",
+        "desc": "Leve sua rota para o Organic Maps e navegue offline, em qualquer território."
+      },
+      {
+        "icon": "layers",
+        "title": "Camadas especializadas",
+        "desc": "CyclOSM, Waymarked Trails e dados comunitários em um visor soberano."
+      }
+    ],
     "gallery_title": "Momentos que definiram o caminho",
     "photo1_alt": "Momento épico da viagem",
     "photo2_alt": "Aventura na estrada",
@@ -80,42 +101,68 @@
     "rss_btn": "Ver instruções",
     "fundador_alt_1": "Cicloturista na estrada",
     "fundador_alt_2": "A caminho",
-        "visor":  {
-                      "label":  "Ferramenta Soberana",
-                      "title":  "Visualizador SportDharma Ecosystem",
-                      "desc":  "Planeje rotas, descubra ciclovias oficiais e exporte seus trajetos para navegação offline.",
-                      "cta":  "Abrir visualizador",
-                  "features": [{"icon": "map", "title": "Ciclovias curadas", "desc": "Rotas oficiais e comunitárias verificadas pela rede global de ciclistas."},{"icon": "water", "title": "Pontos vitais", "desc": "Água, hospitalidade e abrigos em áreas remotas onde você mais precisa."},{"icon": "download", "title": "Exportação GPX", "desc": "Leve sua rota para o Organic Maps e navegue offline, em qualquer território."},{"icon": "layers", "title": "Camadas especializadas", "desc": "CyclOSM, Waymarked Trails e dados comunitários em um visor soberano."}],
-                      "layer_osm":  "OpenStreetMap",
-                      "layer_cycle":  "Ciclovias (Waymarked Trails)",
-                      "layer_hike":  "Trilhas (Waymarked Trails)",
-                      "page_title":  "Visualizador | SportDharma Ecosystem"
-                  },
+    "visor": {
+      "label": "Ferramenta Soberana",
+      "title": "Visualizador SportDharma Ecosystem",
+      "desc": "Planeje rotas, descubra ciclovias oficiais e exporte seus trajetos para navegação offline.",
+      "cta": "Abrir visualizador",
+      "features": [
+        {
+          "icon": "map",
+          "title": "Ciclovias curadas",
+          "desc": "Rotas oficiais e comunitárias verificadas pela rede global de ciclistas."
+        },
+        {
+          "icon": "water",
+          "title": "Pontos vitais",
+          "desc": "Água, hospitalidade e abrigos em áreas remotas onde você mais precisa."
+        },
+        {
+          "icon": "download",
+          "title": "Exportação GPX",
+          "desc": "Leve sua rota para o Organic Maps e navegue offline, em qualquer território."
+        },
+        {
+          "icon": "layers",
+          "title": "Camadas especializadas",
+          "desc": "CyclOSM, Waymarked Trails e dados comunitários em um visor soberano."
+        }
+      ],
+      "layer_osm": "OpenStreetMap",
+      "layer_cycle": "Ciclovias (Waymarked Trails)",
+      "layer_hike": "Trilhas (Waymarked Trails)",
+      "page_title": "Visualizador | SportDharma Ecosystem",
+      "contribute": {
+        "desc": "A sua jornada torna-se um guia para outros ciclistas. Carregue o seu GPX e junte-se à rede global de rotas curadas.",
+        "title": "Partilhe a sua rota",
+        "btn": "Contribuir"
+      }
+    },
     "friendly_pages": {
       "title": "Páginas Amigas",
       "desc": "Projetos e comunidades que compartilham nossa visão de software livre.",
       "links": [
         {
-                                                          "name":  "Proton Foundation",
-                                                          "url":  "https://proton.me",
-                                                          "logo": "proton",
-                                                          "country":  "🇨🇭 Suíça",
-                                                          "desc":  "Fundação sem fins lucrativos que impulsiona serviços de privacidade digital soberana desde Genebra."
-                                                      },
+          "name": "Proton Foundation",
+          "url": "https://proton.me",
+          "logo": "proton",
+          "country": "🇨🇭 Suíça",
+          "desc": "Fundação sem fins lucrativos que impulsiona serviços de privacidade digital soberana desde Genebra."
+        },
         {
-                                                          "name":  "GNU/Linux",
-                                                          "url":  "https://www.gnu.org",
-                                                          "logo": "gnu",
-                                                          "country":  "🇺🇸 Estados Unidos",
-                                                          "desc":  "Sistema operacional livre e o projeto que o sustenta, pilar do software soberano desde 1983."
-                                                      },
+          "name": "GNU/Linux",
+          "url": "https://www.gnu.org",
+          "logo": "gnu",
+          "country": "🇺🇸 Estados Unidos",
+          "desc": "Sistema operacional livre e o projeto que o sustenta, pilar do software soberano desde 1983."
+        },
         {
-                                                          "name":  "Storytellus",
-                                                          "url":  "https://storytellus.it/",
-                                                          "logo": "storytellus",
-                                                          "country":  "🇮🇹 Itália",
-                                                          "desc":  "Dá voz àqueles que permanecem fora das manchetes, mas carregam histórias que pertencem a todos nós."
-                                                      }
+          "name": "Storytellus",
+          "url": "https://storytellus.it/",
+          "logo": "storytellus",
+          "country": "🇮🇹 Itália",
+          "desc": "Dá voz àqueles que permanecem fora das manchetes, mas carregam histórias que pertencem a todos nós."
+        }
       ]
     },
     "social_media": {
@@ -123,8 +170,8 @@
       "desc": "Siga-nos em nossas plataformas oficiais.",
       "links": [
         {
-          "name":  "Email Institucional",
-          "url":  "mailto:contact@sportdharmaecosystem.com"
+          "name": "Email Institucional",
+          "url": "mailto:contact@sportdharmaecosystem.com"
         },
         {
           "name": "GitHub (SportDharma)",
