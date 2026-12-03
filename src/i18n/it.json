@@ -156,6 +156,14 @@
                       "no_routes":  "Nessun percorso",
                       "clear":  "Cancella filtri",
                       "list_title":  "Percorsi disponibili"
+                  },
+                  "export":  {
+                      "export":  "Esporta GPX",
+                      "export_desc":  "Scarica il percorso filtrato in formato GPX per la navigazione offline",
+                      "share":  "Condividi",
+                      "share_desc":  "Invia il percorso a Organic Maps o altre app",
+                      "success":  "Percorso esportato con successo",
+                      "error":  "Errore durante l'esportazione"
                   }
     },
     "friendly_pages": {

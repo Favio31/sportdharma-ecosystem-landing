@@ -15,12 +15,16 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const t = useTranslations(lang);
 const f = t('home.visor.filters');
+const e = t('home.visor.export');
 const filterLabels = JSON.stringify({
   difficulty: f.difficulty, surface: f.surface, distance: f.distance,
   all: f.all, easy: f.easy, medium: f.medium, hard: f.hard,
   paved: f.paved, unpaved: f.unpaved, mixed: f.mixed,
   short: f.short, medium_dist: f.medium_dist, long: f.long,
   clear: f.clear, list_title: f.list_title, showing: f.showing, routes: f.routes
+});
+const exportLabels = JSON.stringify({
+  export: e.export, export_desc: e.export_desc, share: e.share, share_desc: e.share_desc, success: e.success, error: e.error
 });
 ---
 <Layout lang={lang} title={t('home.visor.page_title')}>
@@ -31,7 +35,7 @@ const filterLabels = JSON.stringify({
       <p class="text-emerald-200/70 text-base max-w-2xl">{t('home.visor.desc')}</p>
     </div>
     <div class="max-w-6xl mx-auto h-[calc(100vh-260px)] isolate">
-      <MapViewer lang={lang} layer_osm={t('home.visor.layer_osm')} layer_cycle={t('home.visor.layer_cycle')} layer_hike={t('home.visor.layer_hike')} layer_cyclosm={t('home.visor.layer_cyclosm')} filterLabels={filterLabels} />
+      <MapViewer lang={lang} layer_osm={t('home.visor.layer_osm')} layer_cycle={t('home.visor.layer_cycle')} layer_hike={t('home.visor.layer_hike')} layer_cyclosm={t('home.visor.layer_cyclosm')} filterLabels={filterLabels} exportLabels={exportLabels} />
     </div>
   </main>
 </Layout>

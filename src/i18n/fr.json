@@ -156,6 +156,14 @@
                       "no_routes":  "Aucun itinéraire",
                       "clear":  "Effacer filtres",
                       "list_title":  "Itinéraires disponibles"
+                  },
+                  "export":  {
+                      "export":  "Exporter GPX",
+                      "export_desc":  "Téléchargez l'itinéraire filtré au format GPX pour la navigation hors ligne",
+                      "share":  "Partager",
+                      "share_desc":  "Envoyez l'itinéraire à Organic Maps ou autres apps",
+                      "success":  "Itinéraire exporté avec succès",
+                      "error":  "Erreur lors de l'exportation"
                   }
     },
     "friendly_pages": {

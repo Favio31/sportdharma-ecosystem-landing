@@ -156,6 +156,14 @@
                       "no_routes":  "Sem rotas",
                       "clear":  "Limpar filtros",
                       "list_title":  "Rotas disponíveis"
+                  },
+                  "export":  {
+                      "export":  "Exportar GPX",
+                      "export_desc":  "Baixe a rota filtrada em formato GPX para navegação offline",
+                      "share":  "Compartilhar",
+                      "share_desc":  "Envie a rota para Organic Maps ou outros apps",
+                      "success":  "Rota exportada com sucesso",
+                      "error":  "Erro ao exportar rota"
                   }
     },
     "friendly_pages": {

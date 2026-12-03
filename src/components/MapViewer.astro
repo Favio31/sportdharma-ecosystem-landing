@@ -1,12 +1,13 @@
 ---
 import 'leaflet/dist/leaflet.css';
-const { lang, layer_osm = 'OpenStreetMap', layer_cycle = 'Ciclorutas', layer_hike = 'Senderos', layer_cyclosm = 'CyclOSM', filterLabels = '{}' } = Astro.props;
+const { lang, layer_osm = 'OpenStreetMap', layer_cycle = 'Ciclorutas', layer_hike = 'Senderos', layer_cyclosm = 'CyclOSM', filterLabels = '{}', exportLabels = '{}' } = Astro.props;
 const labels = JSON.stringify({ osm: layer_osm, cycle: layer_cycle, hike: layer_hike, cyclosm: layer_cyclosm });
 const fl = JSON.parse(filterLabels);
+const ex = JSON.parse(exportLabels);
 const btn = 'filter-btn px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors';
 const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors';
 ---
-<div data-sde-visor data-labels={labels} data-filters={filterLabels} class="relative h-full w-full rounded-2xl border border-emerald-400/50 overflow-hidden shadow-[0_0_35px_rgba(16,185,129,0.4)] isolate">
+<div data-sde-visor data-labels={labels} data-filters={filterLabels} data-export={exportLabels} class="relative h-full w-full rounded-2xl border border-emerald-400/50 overflow-hidden shadow-[0_0_35px_rgba(16,185,129,0.4)] isolate">
   <aside class="absolute top-0 left-0 bottom-0 w-80 bg-[#022c22]/95 backdrop-blur-md border-r border-emerald-400/30 z-[1000] overflow-y-auto">
     <div class="p-5 border-b border-emerald-400/30">
       <h2 class="font-mono text-emerald-300 text-sm uppercase tracking-wider mb-4">{fl.difficulty}</h2>
@@ -37,7 +38,17 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
           <button data-filter="distance" data-value="long" class={btn}>{fl.long}</button>
         </div>
       </div>
-      <button id="clear-filters" class="w-full px-3 py-2 rounded bg-emerald-400/10 border border-emerald-400/30 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors">{fl.clear}</button>
+      <button id="clear-filters" class="w-full px-3 py-2 rounded bg-emerald-400/10 border border-emerald-400/30 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-2">{fl.clear}</button>
+      
+      <!-- BOTONES EXPORTAR/COMPARTIR -->
+      <button id="export-gpx" class="w-full px-3 py-2 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-2">
+        <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        {ex.export}
+      </button>
+      <button id="share-gpx" class="w-full px-3 py-2 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors">
+        <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+        {ex.share}
+      </button>
     </div>
     <div class="p-5">
       <h3 class="font-mono text-emerald-300 text-sm uppercase tracking-wider mb-3">{fl.list_title}</h3>
@@ -55,6 +66,7 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
     el.dataset.ready = '1';
     const labels = JSON.parse(el.dataset.labels);
     const fl = JSON.parse(el.dataset.filters);
+    const ex = JSON.parse(el.dataset.export);
     const res = await fetch('/data/routes/la-lp-001.geojson');
     const routeData = await res.json();
     const map = L.map('map', { scrollWheelZoom: true }).setView([19.8856, 102.1347], 10);
@@ -69,8 +81,44 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
     const filters = { difficulty: 'all', surface: 'all', distance: 'all' };
     const routeListEl = document.getElementById('route-list');
     const routeCountEl = document.getElementById('route-count');
+    let filteredFeatures = [];
+    
+    const geoJSONtoGPX = (features) => {
+      const gpx = ['<?xml version="1.0" encoding="UTF-8"?>','<gpx version="1.1" creator="SportDharma Ecosystem" xmlns="http://www.topografix.com/GPX/1/1">'];
+      gpx.push('<trk><name>SportDharma Route</name><trkseg>');
+      features.forEach(f => {
+        if (f.geometry.type === 'LineString') {
+          f.geometry.coordinates.forEach(([lng, lat]) => {
+            gpx.push(`<trkpt lat="${lat}" lon="${lng}"></trkpt>`);
+          });
+        }
+      });
+      gpx.push('</trkseg></trk></gpx>');
+      return gpx.join('\n');
+    };
+    
+    const downloadGPX = (gpxContent, filename) => {
+      const blob = new Blob([gpxContent], { type: 'application/gpx+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    };
+    
+    const shareGPX = async (gpxContent, filename) => {
+      const blob = new Blob([gpxContent], { type: 'application/gpx+xml' });
+      const file = new File([blob], filename, { type: 'application/gpx+xml' });
+      if (navigator.share && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: 'SportDharma Route', text: ex.share_desc }); }
+        catch (err) { console.error('Share failed:', err); }
+      } else {
+        downloadGPX(gpxContent, filename);
+      }
+    };
+    
     const applyFilters = () => {
       routeLayer.clearLayers();
+      filteredFeatures = [];
       let count = 0;
       routeData.features.forEach(feature => {
         const p = feature.properties;
@@ -87,11 +135,13 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
             const details = L.DomUtil.create('div', '', popup); details.textContent = `${f.properties.distance_km} km · ${f.properties.ascent_m}m · ${f.properties.difficulty}`;
             layer.bindPopup(popup);
           }}).addTo(routeLayer);
+          filteredFeatures.push(feature);
           count++;
         }
       });
       routeCountEl.textContent = `${fl.showing} ${count} ${fl.routes}`;
     };
+    
     const renderRouteList = () => {
       routeListEl.innerHTML = '';
       routeData.features.forEach(feature => {
@@ -105,6 +155,7 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
         routeListEl.appendChild(item);
       });
     };
+    
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const filter = btn.dataset.filter; const value = btn.dataset.value; filters[filter] = value;
@@ -113,11 +164,27 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
         applyFilters();
       });
     });
+    
     document.getElementById('clear-filters').addEventListener('click', () => {
       filters.difficulty = 'all'; filters.surface = 'all'; filters.distance = 'all';
       document.querySelectorAll('.filter-btn').forEach(btn => { if (btn.dataset.value === 'all') { btn.classList.remove('bg-emerald-950/40','border-emerald-400/20'); btn.classList.add('bg-emerald-400/20','border-emerald-400/40'); } else { btn.classList.remove('bg-emerald-400/20','border-emerald-400/40'); btn.classList.add('bg-emerald-950/40','border-emerald-400/20'); } });
       applyFilters();
     });
+    
+    document.getElementById('export-gpx').addEventListener('click', () => {
+      if (filteredFeatures.length === 0) { alert(ex.error); return; }
+      const gpx = geoJSONtoGPX(filteredFeatures);
+      const filename = `sportdharma-route-${Date.now()}.gpx`;
+      downloadGPX(gpx, filename);
+    });
+    
+    document.getElementById('share-gpx').addEventListener('click', () => {
+      if (filteredFeatures.length === 0) { alert(ex.error); return; }
+      const gpx = geoJSONtoGPX(filteredFeatures);
+      const filename = `sportdharma-route-${Date.now()}.gpx`;
+      shareGPX(gpx, filename);
+    });
+    
     applyFilters(); renderRouteList();
     setTimeout(() => map.invalidateSize(), 300);
   };
