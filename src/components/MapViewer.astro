@@ -7,13 +7,11 @@ const fl = JSON.parse(filterLabels);
 const ex = JSON.parse(exportLabels);
 const btn = 'filter-btn px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors';
 const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors';
-const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emerald-400/30 text-emerald-200 font-mono text-xs mb-2 placeholder:text-emerald-400/40 focus:outline-none focus:border-emerald-400';
+const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emerald-400/30 text-emerald-200 font-mono text-xs mb-1 placeholder:text-emerald-400/40 focus:outline-none focus:border-emerald-400';
 ---
 
 <div data-sde-visor data-labels={labels} data-filters={filterLabels} data-export={exportLabels} class="relative h-full w-full rounded-2xl border border-emerald-400/50 overflow-hidden shadow-[0_0_35px_rgba(16,185,129,0.4)] isolate flex flex-col md:flex-row bg-[#022c22]">
-  
-  <!-- SIDEBAR: En móvil ocupa el 40% arriba, en desktop 320px a la izquierda -->
-  <aside class="w-full md:w-80 h-auto md:h-full max-h-[40vh] md:max-h-none overflow-y-auto bg-[#022c22]/95 backdrop-blur-md border-b md:border-b-0 md:border-r border-emerald-400/30 z-10 flex flex-col">
+  <aside class="w-full md:w-80 max-h-[45vh] md:max-h-none overflow-y-auto bg-[#022c22]/95 backdrop-blur-md border-b md:border-b-0 md:border-r border-emerald-400/30 z-10 flex flex-col">
     <div class="p-5 border-b border-emerald-400/30">
       <button id="toggle-mode" class="w-full px-3 py-2 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-4">Activar Modo Planificación</button>
 
@@ -50,11 +48,12 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 
       <div id="planning-panel" class="hidden">
         <label class="font-mono text-emerald-400 text-xs uppercase tracking-wider block mb-1">Desde</label>
-        <input id="from-input" type="text" class={inputCls} placeholder="Escribe el lugar de partida" />
+        <input id="from-input" type="text" class={inputCls} placeholder="Escribe el lugar de partida" autocomplete="off" />
+        <div id="from-suggest" class="hidden mb-2 rounded border border-emerald-400/30 bg-[#022c22] max-h-32 overflow-y-auto"></div>
         <label class="font-mono text-emerald-400 text-xs uppercase tracking-wider block mb-1">Hasta</label>
-        <input id="to-input" type="text" class={inputCls} placeholder="Escribe el destino" />
+        <input id="to-input" type="text" class={inputCls} placeholder="Escribe el destino" autocomplete="off" />
+        <div id="to-suggest" class="hidden mb-2 rounded border border-emerald-400/30 bg-[#022c22] max-h-32 overflow-y-auto"></div>
         <button id="calc-route" class="w-full px-3 py-2 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-2">Calcular Ruta</button>
-        <p class="font-mono text-emerald-400/70 text-[10px] mb-3">Consejo: haz clic en el mapa para añadir puntos intermedios.</p>
         <div id="route-stats" class="font-mono text-emerald-300 text-sm mb-3 p-2 bg-emerald-950/40 rounded border border-emerald-400/20">Distancia: 0 km | Ascenso: 0 m</div>
         <button id="clear-route" class="w-full px-3 py-2 rounded bg-red-400/10 border border-red-400/30 text-red-300 font-mono text-xs uppercase tracking-wider hover:bg-red-400 hover:text-[#022c22] transition-colors mb-2">Limpiar Ruta</button>
         <div class="h-32 mt-2 border border-emerald-400/20 rounded"><canvas id="elevation-chart"></canvas></div>
@@ -79,8 +78,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     </div>
   </aside>
 
-  <!-- MAPA: En móvil ocupa el 60% restante, en desktop el resto del ancho -->
-  <div id="map" class="flex-1 h-[60vh] md:h-full w-full relative z-0"></div>
+  <div id="map" class="flex-1 h-[55vh] md:h-full w-full relative z-0"></div>
 </div>
 
 <script>
@@ -121,6 +119,47 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     let plannedCoords = [];
     let markersLayer = L.layerGroup().addTo(map);
 
+    // ===== Elevación real vía terrain-RGB (terrarium, acceso abierto, sin API key) =====
+    const tileCache = new Map();
+    const TILE = 256;
+    const llToTile = (lat, lng, z) => {
+      const n = Math.pow(2, z);
+      const x = Math.floor((lng + 180) / 360 * n);
+      const latRad = lat * Math.PI / 180;
+      const y = Math.floor((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * n);
+      return { x, y, z };
+    };
+    const getTileCanvas = async (z, x, y) => {
+      const key = `${z}/${x}/${y}`;
+      if (tileCache.has(key)) return tileCache.get(key);
+      const r = await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`);
+      const blob = await r.blob();
+      const bmp = await createImageBitmap(blob);
+      const c = document.createElement('canvas'); c.width = TILE; c.height = TILE;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      tileCache.set(key, c);
+      return c;
+    };
+    const elevationAt = async (lat, lng, z = 11) => {
+      const { x, y } = llToTile(lat, lng, z);
+      const n = Math.pow(2, z);
+      const fracX = ((lng + 180) / 360 * n) - x;
+      const latRad = lat * Math.PI / 180;
+      const fracY = ((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * n) - y;
+      const px = Math.min(TILE - 1, Math.floor(fracX * TILE));
+      const py = Math.min(TILE - 1, Math.floor(fracY * TILE));
+      try {
+        const c = await getTileCanvas(z, x, y);
+        const d = c.getContext('2d').getImageData(px, py, 1, 1).data;
+        return Math.round((d[0] * 256 + d[1] + d[2] / 256) - 32768);
+      } catch (e) { return 0; }
+    };
+    const sampleLine = (latlngs, maxPts = 120) => {
+      if (latlngs.length <= maxPts) return latlngs;
+      const step = Math.ceil(latlngs.length / maxPts);
+      return latlngs.filter((_, i) => i % step === 0);
+    };
+
     const makeMarker = (latlng, color, label) => {
       const m = L.circleMarker(latlng, { radius: 10, fillColor: color, color: '#fff', weight: 3, fillOpacity: 1 }).addTo(markersLayer);
       m.bindPopup(`<strong>${label}</strong><br>Lat: ${latlng.lat.toFixed(5)}<br>Lng: ${latlng.lng.toFixed(5)}`);
@@ -130,7 +169,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     const geoJSONtoGPX = (coords, name) => {
       const gpx = ['<?xml version="1.0" encoding="UTF-8"?>', '<gpx version="1.1" creator="SportDharma Ecosystem" xmlns="http://www.topografix.com/GPX/1/1">'];
       gpx.push(`<trk><name>${name}</name><trkseg>`);
-      coords.forEach(c => gpx.push(`<trkpt lat="${c.lat}" lon="${c.lng}"></trkpt>`));
+      coords.forEach(c => gpx.push(`<trkpt lat="${c.lat}" lon="${c.lng}"><ele>${c.ele || 0}</ele></trkpt>`));
       gpx.push('</trkseg></trk></gpx>');
       return gpx.join('\n');
     };
@@ -152,16 +191,46 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       } else { downloadGPX(gpxContent, filename); }
     };
 
-    const geocode = async (query) => {
-      const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(query)}`;
+    const geocodeSearch = async (query) => {
+      const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&addressdetails=1&q=${encodeURIComponent(query)}`;
       const r = await fetch(url, { headers: { 'Accept-Language': 'es,en' } });
-      const data = await r.json();
-      if (!data.length) throw new Error('Lugar no encontrado');
-      return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon), name: data[0].display_name.split(',')[0] };
+      return await r.json();
+    };
+
+    const renderSuggestions = (container, results, onPick) => {
+      container.innerHTML = '';
+      container.classList.remove('hidden');
+      results.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'px-3 py-2 text-emerald-200 font-mono text-xs cursor-pointer hover:bg-emerald-400/20 border-b border-emerald-400/10';
+        div.textContent = item.display_name;
+        div.addEventListener('click', () => { container.classList.add('hidden'); onPick(item); });
+        container.appendChild(div);
+      });
+    };
+
+    const confirmPlace = (item, kind) => {
+      const lat = parseFloat(item.lat), lng = parseFloat(item.lon);
+      const name = item.display_name.split(',')[0];
+      const marker = makeMarker({ lat, lng }, kind === 'from' ? '#10b981' : '#ef4444', name);
+      const popup = L.popup({ maxWidth: 260 }).setLatLng({ lat, lng }).setContent(
+        `<div style="font-family:monospace;font-size:12px;color:#022c22">
+          <strong>${name}</strong><br>
+          <span style="color:#065f46">${item.display_name}</span><br>
+          <button data-confirm="${kind}" style="margin-top:6px;padding:4px 10px;background:#10b981;color:#fff;border:0;border-radius:4px;cursor:pointer;font-family:monospace;font-size:11px">Confirmar ${kind === 'from' ? 'origen' : 'destino'}</button>
+        </div>`
+      ).openOn(map);
+      popup.on('popupopen', (e) => {
+        const btn = e.popup.getElement().querySelector('[data-confirm]');
+        if (btn) btn.addEventListener('click', () => {
+          const place = { lat, lng, name };
+          if (kind === 'from') origin = place; else destination = place;
+          map.closePopup();
+        });
+      });
     };
 
     const updateElevationChart = (coords) => {
-      // coords es array de {lat, lng, ele}
       const elevations = coords.map(c => c.ele || 0);
       const canvas = document.getElementById('elevation-chart');
       if (!canvas) return;
@@ -171,10 +240,19 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         type: 'line',
         data: {
           labels: coords.map((_, i) => i),
-          datasets: [{ label: 'Elevación (m)', data: elevations, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.2)', fill: true, tension: 0.4, pointRadius: 2 }]
+          datasets: [{ label: 'Elevación (m)', data: elevations, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.2)', fill: true, tension: 0.3, pointRadius: 0 }]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { display: false }, y: { beginAtZero: false, grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#6ee7b7', font: { size: 10 } } } } }
       });
+    };
+
+    const computeAscent = (coords) => {
+      let asc = 0, desc = 0;
+      for (let i = 1; i < coords.length; i++) {
+        const d = (coords[i].ele || 0) - (coords[i-1].ele || 0);
+        if (d > 0) asc += d; else desc -= d;
+      }
+      return { asc: Math.round(asc), desc: Math.round(desc) };
     };
 
     const calculateRoute = async () => {
@@ -182,20 +260,24 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       const seq = [origin, ...waypoints, destination];
       const coordStr = seq.map(c => `${c.lng},${c.lat}`).join(';');
       const url = `https://routing.openstreetmap.de/routed-bike/route/v1/driving/${coordStr}?overview=full&geometries=geojson`;
-      document.getElementById('route-stats').textContent = 'Calculando ruta...';
+      document.getElementById('route-stats').textContent = 'Calculando ruta y elevación...';
       try {
         const r = await fetch(url);
         const data = await r.json();
         if (!data.routes || !data.routes.length) throw new Error('Sin rutas');
         const route = data.routes[0];
-        const latlngs = route.geometry.coordinates.map(([lng, lat]) => [lat, lng]);
+        const latlngs = route.geometry.coordinates.map(([lng, lat]) => ({ lat, lng }));
         if (plannedLine) map.removeLayer(plannedLine);
-        plannedLine = L.polyline(latlngs, { color: '#E8530E', weight: 6, opacity: 0.85 }).addTo(map);
-        plannedCoords = latlngs.map(([lat, lng]) => ({ lat, lng, ele: 0 })); // OSRM no da elevación
+        plannedLine = L.polyline(latlngs.map(p => [p.lat, p.lng]), { color: '#E8530E', weight: 6, opacity: 0.85 }).addTo(map);
         const distKm = (route.distance / 1000).toFixed(1);
-        document.getElementById('route-stats').textContent = `Distancia: ${distKm} km | Tiempo: ${(route.duration / 3600).toFixed(1)} h`;
+        const sampled = sampleLine(latlngs);
+        const withEle = [];
+        for (const p of sampled) { const ele = await elevationAt(p.lat, p.lng); withEle.push({ lat: p.lat, lng: p.lng, ele }); }
+        plannedCoords = withEle;
+        const { asc } = computeAscent(withEle);
+        document.getElementById('route-stats').textContent = `Distancia: ${distKm} km | Ascenso: ${asc} m | Tiempo: ${(route.duration / 3600).toFixed(1)} h`;
         map.fitBounds(plannedLine.getBounds(), { padding: [50, 50] });
-        updateElevationChart(plannedCoords);
+        updateElevationChart(withEle);
       } catch (e) {
         console.error('Routing error:', e);
         document.getElementById('route-stats').textContent = 'Error de routing. Reintentar.';
@@ -229,15 +311,11 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         const diffMatch = filters.difficulty === 'all' || p.difficulty === filters.difficulty;
         const surfMatch = filters.surface === 'all' || p.surface === filters.surface;
         let distMatch = filters.distance === 'all';
-        
-        // Cálculo real con Turf.js
-        const line = turf.lineString(feature.geometry.coordinates);
-        const realDist = turf.length(line, {units: 'kilometers'});
-        
+        const line = turf.lineString(feature.geometry.coordinates.map(c => [c[0], c[1]]));
+        const realDist = turf.length(line, { units: 'kilometers' });
         if (filters.distance === 'short') distMatch = realDist < 50;
         if (filters.distance === 'medium') distMatch = realDist >= 50 && realDist <= 150;
         if (filters.distance === 'long') distMatch = realDist > 150;
-        
         if (diffMatch && surfMatch && distMatch) {
           L.geoJSON(feature, { style: { color: '#E8530E', weight: 4, opacity: 0.8 }, onEachFeature: (f, layer) => {
             const popup = L.DomUtil.create('div'); popup.style.padding = '8px';
@@ -256,19 +334,20 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       routeListEl.innerHTML = '';
       routeData.features.forEach(feature => {
         const p = feature.properties;
-        const line = turf.lineString(feature.geometry.coordinates);
-        const realDist = turf.length(line, {units: 'kilometers'});
+        const line = turf.lineString(feature.geometry.coordinates.map(c => [c[0], c[1]]));
+        const realDist = turf.length(line, { units: 'kilometers' });
         const item = document.createElement('div');
         item.className = 'p-3 rounded bg-emerald-950/40 border border-emerald-400/20 hover:bg-emerald-900/40 hover:border-emerald-400/60 transition-all cursor-pointer';
         const title = document.createElement('div'); title.className = 'font-mono text-emerald-300 text-sm font-bold mb-1'; title.textContent = p.name;
         const meta = document.createElement('div'); meta.className = 'text-emerald-100/70 text-xs'; meta.textContent = `${realDist.toFixed(1)} km · ${p.difficulty} · ${p.surface}`;
         item.appendChild(title); item.appendChild(meta);
-        item.addEventListener('click', () => { 
-          const bounds = L.geoJSON(feature).getBounds(); 
-          map.fitBounds(bounds, { padding: [50, 50] }); 
-          // Mostrar perfil de elevación de la ruta predefinida
-          const coordsWithEle = feature.geometry.coordinates.map(c => ({lat: c[1], lng: c[0], ele: c[2]}));
+        item.addEventListener('click', () => {
+          const bounds = L.geoJSON(feature).getBounds();
+          map.fitBounds(bounds, { padding: [50, 50] });
+          const coordsWithEle = feature.geometry.coordinates.map(c => ({ lat: c[1], lng: c[0], ele: c[2] || 0 }));
           updateElevationChart(coordsWithEle);
+          const { asc } = computeAscent(coordsWithEle);
+          document.getElementById('route-stats').textContent = `Distancia: ${realDist.toFixed(1)} km | Ascenso: ${asc} m`;
         });
         routeListEl.appendChild(item);
       });
@@ -293,17 +372,26 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     document.getElementById('clear-route').addEventListener('click', clearRoute);
     document.getElementById('calc-route').addEventListener('click', calculateRoute);
 
-    document.getElementById('from-input').addEventListener('change', async (e) => {
-      const q = e.target.value.trim(); if (!q) return;
-      try { const r = await geocode(q); origin = r; makeMarker(r, '#10b981', `Desde: ${r.name}`); map.setView([r.lat, r.lng], 12); }
-      catch (err) { alert('No se encontró el origen.'); }
-    });
-
-    document.getElementById('to-input').addEventListener('change', async (e) => {
-      const q = e.target.value.trim(); if (!q) return;
-      try { const r = await geocode(q); destination = r; makeMarker(r, '#ef4444', `Hasta: ${r.name}`); map.setView([r.lat, r.lng], 12); }
-      catch (err) { alert('No se encontró el destino.'); }
-    });
+    let debFrom, debTo;
+    const wireSearch = (inputId, sugId, kind) => {
+      const input = document.getElementById(inputId);
+      const sug = document.getElementById(sugId);
+      input.addEventListener('input', () => {
+        clearTimeout(debFrom); clearTimeout(debTo);
+        const t = setTimeout(async () => {
+          const q = input.value.trim();
+          if (q.length < 3) { sug.classList.add('hidden'); return; }
+          try {
+            const results = await geocodeSearch(q);
+            if (results.length) renderSuggestions(sug, results, (item) => confirmPlace(item, kind));
+            else sug.classList.add('hidden');
+          } catch (e) { sug.classList.add('hidden'); }
+        }, 400);
+        if (kind === 'from') debFrom = t; else debTo = t;
+      });
+    };
+    wireSearch('from-input', 'from-suggest', 'from');
+    wireSearch('to-input', 'to-suggest', 'to');
 
     map.on('click', (e) => {
       if (!isPlanningMode) return;
@@ -317,7 +405,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       if (plannedCoords.length > 0) { downloadGPX(geoJSONtoGPX(plannedCoords, 'SportDharma Plan'), `sportdharma-plan-${Date.now()}.gpx`); }
       else if (filteredFeatures.length > 0) {
         const coords = [];
-        filteredFeatures.forEach(f => { if (f.geometry.type === 'LineString') f.geometry.coordinates.forEach(([lng, lat]) => coords.push({ lat, lng })); });
+        filteredFeatures.forEach(f => { if (f.geometry.type === 'LineString') f.geometry.coordinates.forEach(([lng, lat, ele]) => coords.push({ lat, lng, ele: ele || 0 })); });
         downloadGPX(geoJSONtoGPX(coords, 'SportDharma Route'), `sportdharma-route-${Date.now()}.gpx`);
       } else { alert(ex.error); }
     });
@@ -326,7 +414,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       if (plannedCoords.length > 0) { shareGPX(geoJSONtoGPX(plannedCoords, 'SportDharma Plan'), `sportdharma-plan-${Date.now()}.gpx`); }
       else if (filteredFeatures.length > 0) {
         const coords = [];
-        filteredFeatures.forEach(f => { if (f.geometry.type === 'LineString') f.geometry.coordinates.forEach(([lng, lat]) => coords.push({ lat, lng })); });
+        filteredFeatures.forEach(f => { if (f.geometry.type === 'LineString') f.geometry.coordinates.forEach(([lng, lat, ele]) => coords.push({ lat, lng, ele: ele || 0 })); });
         shareGPX(geoJSONtoGPX(coords, 'SportDharma Route'), `sportdharma-route-${Date.now()}.gpx`);
       } else { alert(ex.error); }
     });
