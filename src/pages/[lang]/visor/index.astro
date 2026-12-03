@@ -28,7 +28,7 @@ const filterLabels = JSON.stringify({
 });
 
 const exportLabels = JSON.stringify({
-  export: e.export, export_desc: e.export_desc, share: e.share, share_desc: e.share_desc, success: e.success, error: e.error
+  'export': e['export'], export_desc: e.export_desc, share: e.share, share_desc: e.share_desc, success: e.success, error: e.error
 });
 ---
 
@@ -40,15 +40,7 @@ const exportLabels = JSON.stringify({
       <p class="text-emerald-200/70 text-base max-w-2xl">{t('home.visor.desc')}</p>
     </div>
     <div class="max-w-6xl mx-auto isolate" style="height: calc(100vh - 260px);">
-      <MapViewer 
-        lang={lang} 
-        layer_osm={t('home.visor.layer_osm')} 
-        layer_cycle={t('home.visor.layer_cycle')} 
-        layer_hike={t('home.visor.layer_hike')} 
-        layer_cyclosm={t('home.visor.layer_cyclosm')} 
-        filterLabels={filterLabels} 
-        exportLabels={exportLabels} 
-      />
+      <div class='p-4 text-emerald-300 font-mono text-center border border-emerald-400/50 rounded'>PRUEBA: MapViewer deshabilitado temporalmente</div>
     </div>
   </main>
 </Layout>
