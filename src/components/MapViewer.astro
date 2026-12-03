@@ -1,98 +1,77 @@
 ---
 import 'leaflet/dist/leaflet.css';
-const { lang, layer_osm = 'OpenStreetMap', layer_cycle = 'Ciclorutas', layer_hike = 'Senderos', layer_cyclosm = 'CyclOSM' } = Astro.props;
+const { lang, layer_osm = 'OpenStreetMap', layer_cycle = 'Ciclorutas', layer_hike = 'Senderos', layer_cyclosm = 'CyclOSM', filterLabels = '{}' } = Astro.props;
 const labels = JSON.stringify({ osm: layer_osm, cycle: layer_cycle, hike: layer_hike, cyclosm: layer_cyclosm });
+const fl = JSON.parse(filterLabels);
+const btn = 'filter-btn px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors';
+const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors';
 ---
-<div data-sde-visor data-labels={labels} class="relative h-[calc(100vh-80px)] w-full rounded-2xl border border-emerald-400/50 overflow-hidden shadow-[0_0_35px_rgba(16,185,129,0.4)]">
-  <!-- SIDEBAR FILTROS + LISTA -->
+<div data-sde-visor data-labels={labels} data-filters={filterLabels} class="relative h-[calc(100vh-80px)] w-full rounded-2xl border border-emerald-400/50 overflow-hidden shadow-[0_0_35px_rgba(16,185,129,0.4)]">
   <aside class="absolute top-0 left-0 bottom-0 w-80 bg-[#022c22]/95 backdrop-blur-md border-r border-emerald-400/30 z-[1000] overflow-y-auto">
     <div class="p-5 border-b border-emerald-400/30">
-      <h2 class="font-mono text-emerald-300 text-sm uppercase tracking-wider mb-4">Filtros</h2>
-      
+      <h2 class="font-mono text-emerald-300 text-sm uppercase tracking-wider mb-4">{fl.difficulty}</h2>
       <div class="mb-4">
-        <label class="font-mono text-emerald-400 text-xs uppercase tracking-wider block mb-2">Dificultad</label>
+        <label class="font-mono text-emerald-400 text-xs uppercase tracking-wider block mb-2">{fl.difficulty}</label>
         <div class="flex flex-wrap gap-1">
-          <button data-filter="difficulty" data-value="all" class="filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Todas</button>
-          <button data-filter="difficulty" data-value="easy" class="filter-btn px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Fácil</button>
-          <button data-filter="difficulty" data-value="medium" class="filter-btn px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Media</button>
-          <button data-filter="difficulty" data-value="hard" class="filter-btn px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Difícil</button>
+          <button data-filter="difficulty" data-value="all" class={btnActive}>{fl.all}</button>
+          <button data-filter="difficulty" data-value="easy" class={btn}>{fl.easy}</button>
+          <button data-filter="difficulty" data-value="medium" class={btn}>{fl.medium}</button>
+          <button data-filter="difficulty" data-value="hard" class={btn}>{fl.hard}</button>
         </div>
       </div>
-      
       <div class="mb-4">
-        <label class="font-mono text-emerald-400 text-xs uppercase tracking-wider block mb-2">Superficie</label>
+        <label class="font-mono text-emerald-400 text-xs uppercase tracking-wider block mb-2">{fl.surface}</label>
         <div class="flex flex-wrap gap-1">
-          <button data-filter="surface" data-value="all" class="filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Todas</button>
-          <button data-filter="surface" data-value="paved" class="filter-btn px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Asfalto</button>
-          <button data-filter="surface" data-value="unpaved" class="filter-btn px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Tierra</button>
-          <button data-filter="surface" data-value="mixed" class="filter-btn px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Mixta</button>
+          <button data-filter="surface" data-value="all" class={btnActive}>{fl.all}</button>
+          <button data-filter="surface" data-value="paved" class={btn}>{fl.paved}</button>
+          <button data-filter="surface" data-value="unpaved" class={btn}>{fl.unpaved}</button>
+          <button data-filter="surface" data-value="mixed" class={btn}>{fl.mixed}</button>
         </div>
       </div>
-      
       <div class="mb-4">
-        <label class="font-mono text-emerald-400 text-xs uppercase tracking-wider block mb-2">Distancia</label>
+        <label class="font-mono text-emerald-400 text-xs uppercase tracking-wider block mb-2">{fl.distance}</label>
         <div class="flex flex-wrap gap-1">
-          <button data-filter="distance" data-value="all" class="filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Todas</button>
-          <button data-filter="distance" data-value="short" class="filter-btn px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors">&lt; 50 km</button>
-          <button data-filter="distance" data-value="medium" class="filter-btn px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors">50-150 km</button>
-          <button data-filter="distance" data-value="long" class="filter-btn px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors">&gt; 150 km</button>
+          <button data-filter="distance" data-value="all" class={btnActive}>{fl.all}</button>
+          <button data-filter="distance" data-value="short" class={btn}>{fl.short}</button>
+          <button data-filter="distance" data-value="medium" class={btn}>{fl.medium_dist}</button>
+          <button data-filter="distance" data-value="long" class={btn}>{fl.long}</button>
         </div>
       </div>
-      
-      <button id="clear-filters" class="w-full px-3 py-2 rounded bg-emerald-400/10 border border-emerald-400/30 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Limpiar filtros</button>
+      <button id="clear-filters" class="w-full px-3 py-2 rounded bg-emerald-400/10 border border-emerald-400/30 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors">{fl.clear}</button>
     </div>
-    
     <div class="p-5">
-      <h3 class="font-mono text-emerald-300 text-sm uppercase tracking-wider mb-3">Rutas disponibles</h3>
+      <h3 class="font-mono text-emerald-300 text-sm uppercase tracking-wider mb-3">{fl.list_title}</h3>
       <div id="route-list" class="space-y-2"></div>
       <p id="route-count" class="font-mono text-emerald-400/60 text-xs mt-3"></p>
     </div>
   </aside>
-  
   <div id="map" class="absolute inset-0 left-80"></div>
 </div>
 
 <script>
   import L from 'leaflet';
-
   const initVisor = async (el) => {
     if (el.dataset.ready) return;
     el.dataset.ready = '1';
-    
     const labels = JSON.parse(el.dataset.labels);
-    
-    // Fetch GeoJSON desde public (no import)
+    const fl = JSON.parse(el.dataset.filters);
     const res = await fetch('/data/routes/la-lp-001.geojson');
     const routeData = await res.json();
-    
     const map = L.map('map', { scrollWheelZoom: true }).setView([19.8856, 102.1347], 10);
-    
-    const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19, attribution: '&copy; OpenStreetMap'
-    });
-    const cyclosm = L.tileLayer('https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png', {
-      maxZoom: 20, attribution: '&copy; CyclOSM'
-    });
+    const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' });
+    const cyclosm = L.tileLayer('https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png', { maxZoom: 20, attribution: '&copy; CyclOSM' });
     const wt = '&copy; Waymarked Trails';
     const cycleLayer = L.tileLayer('https://tile.waymarkedtrails.org/cycling/{z}/{x}/{y}.png', { maxZoom: 18, attribution: wt });
     const hikeLayer = L.tileLayer('https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png', { maxZoom: 18, attribution: wt });
-    
     osm.addTo(map);
-    
-    const baseLayers = { [labels.osm]: osm, [labels.cyclosm]: cyclosm };
-    const overlays = { [labels.cycle]: cycleLayer, [labels.hike]: hikeLayer };
-    L.control.layers(baseLayers, overlays, { position: 'topright' }).addTo(map);
-    
+    L.control.layers({ [labels.osm]: osm, [labels.cyclosm]: cyclosm }, { [labels.cycle]: cycleLayer, [labels.hike]: hikeLayer }, { position: 'topright' }).addTo(map);
     const routeLayer = L.geoJSON(null).addTo(map);
-    
     const filters = { difficulty: 'all', surface: 'all', distance: 'all' };
     const routeListEl = document.getElementById('route-list');
     const routeCountEl = document.getElementById('route-count');
-    
     const applyFilters = () => {
       routeLayer.clearLayers();
       let count = 0;
-      
       routeData.features.forEach(feature => {
         const p = feature.properties;
         const diffMatch = filters.difficulty === 'all' || p.difficulty === filters.difficulty;
@@ -101,89 +80,47 @@ const labels = JSON.stringify({ osm: layer_osm, cycle: layer_cycle, hike: layer_
         if (filters.distance === 'short') distMatch = p.distance_km < 50;
         if (filters.distance === 'medium') distMatch = p.distance_km >= 50 && p.distance_km <= 150;
         if (filters.distance === 'long') distMatch = p.distance_km > 150;
-        
         if (diffMatch && surfMatch && distMatch) {
-          L.geoJSON(feature, {
-            style: { color: '#E8530E', weight: 4, opacity: 0.8 },
-            onEachFeature: (f, layer) => {
-              const popup = L.DomUtil.create('div');
-              popup.style.padding = '8px';
-              const title = L.DomUtil.create('strong', '', popup);
-              title.textContent = f.properties.name;
-              const details = L.DomUtil.create('div', '', popup);
-              details.textContent = `${f.properties.distance_km} km · ${f.properties.ascent_m}m · ${f.properties.difficulty}`;
-              layer.bindPopup(popup);
-            }
-          }).addTo(routeLayer);
+          L.geoJSON(feature, { style: { color: '#E8530E', weight: 4, opacity: 0.8 }, onEachFeature: (f, layer) => {
+            const popup = L.DomUtil.create('div'); popup.style.padding = '8px';
+            const title = L.DomUtil.create('strong', '', popup); title.textContent = f.properties.name;
+            const details = L.DomUtil.create('div', '', popup); details.textContent = `${f.properties.distance_km} km · ${f.properties.ascent_m}m · ${f.properties.difficulty}`;
+            layer.bindPopup(popup);
+          }}).addTo(routeLayer);
           count++;
         }
       });
-      
-      routeCountEl.textContent = `${count} ruta(s)`;
+      routeCountEl.textContent = `${fl.showing} ${count} ${fl.routes}`;
     };
-    
     const renderRouteList = () => {
       routeListEl.innerHTML = '';
       routeData.features.forEach(feature => {
         const p = feature.properties;
         const item = document.createElement('div');
         item.className = 'p-3 rounded bg-emerald-950/40 border border-emerald-400/20 hover:bg-emerald-900/40 hover:border-emerald-400/60 transition-all cursor-pointer';
-        const title = document.createElement('div');
-        title.className = 'font-mono text-emerald-300 text-sm font-bold mb-1';
-        title.textContent = p.name;
-        const meta = document.createElement('div');
-        meta.className = 'text-emerald-100/70 text-xs';
-        meta.textContent = `${p.distance_km} km · ${p.difficulty} · ${p.surface}`;
-        item.appendChild(title);
-        item.appendChild(meta);
-        item.addEventListener('click', () => {
-          const bounds = L.geoJSON(feature).getBounds();
-          map.fitBounds(bounds, { padding: [50, 50] });
-        });
+        const title = document.createElement('div'); title.className = 'font-mono text-emerald-300 text-sm font-bold mb-1'; title.textContent = p.name;
+        const meta = document.createElement('div'); meta.className = 'text-emerald-100/70 text-xs'; meta.textContent = `${p.distance_km} km · ${p.difficulty} · ${p.surface}`;
+        item.appendChild(title); item.appendChild(meta);
+        item.addEventListener('click', () => { const bounds = L.geoJSON(feature).getBounds(); map.fitBounds(bounds, { padding: [50, 50] }); });
         routeListEl.appendChild(item);
       });
     };
-    
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-        const value = btn.dataset.value;
-        filters[filter] = value;
-        
-        document.querySelectorAll(`.filter-btn[data-filter="${filter}"]`).forEach(b => {
-          b.classList.remove('bg-emerald-400/20', 'border-emerald-400/40');
-          b.classList.add('bg-emerald-950/40', 'border-emerald-400/20');
-        });
-        btn.classList.remove('bg-emerald-950/40', 'border-emerald-400/20');
-        btn.classList.add('bg-emerald-400/20', 'border-emerald-400/40');
-        
+        const filter = btn.dataset.filter; const value = btn.dataset.value; filters[filter] = value;
+        document.querySelectorAll(`.filter-btn[data-filter="${filter}"]`).forEach(b => { b.classList.remove('bg-emerald-400/20','border-emerald-400/40'); b.classList.add('bg-emerald-950/40','border-emerald-400/20'); });
+        btn.classList.remove('bg-emerald-950/40','border-emerald-400/20'); btn.classList.add('bg-emerald-400/20','border-emerald-400/40');
         applyFilters();
       });
     });
-    
     document.getElementById('clear-filters').addEventListener('click', () => {
-      filters.difficulty = 'all';
-      filters.surface = 'all';
-      filters.distance = 'all';
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        if (btn.dataset.value === 'all') {
-          btn.classList.remove('bg-emerald-950/40', 'border-emerald-400/20');
-          btn.classList.add('bg-emerald-400/20', 'border-emerald-400/40');
-        } else {
-          btn.classList.remove('bg-emerald-400/20', 'border-emerald-400/40');
-          btn.classList.add('bg-emerald-950/40', 'border-emerald-400/20');
-        }
-      });
+      filters.difficulty = 'all'; filters.surface = 'all'; filters.distance = 'all';
+      document.querySelectorAll('.filter-btn').forEach(btn => { if (btn.dataset.value === 'all') { btn.classList.remove('bg-emerald-950/40','border-emerald-400/20'); btn.classList.add('bg-emerald-400/20','border-emerald-400/40'); } else { btn.classList.remove('bg-emerald-400/20','border-emerald-400/40'); btn.classList.add('bg-emerald-950/40','border-emerald-400/20'); } });
       applyFilters();
     });
-    
-    applyFilters();
-    renderRouteList();
+    applyFilters(); renderRouteList();
     setTimeout(() => map.invalidateSize(), 300);
   };
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { initVisor(e.target); io.unobserve(e.target); } });
-  }, { rootMargin: '200px' });
+  const io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) { initVisor(e.target); io.unobserve(e.target); } }); }, { rootMargin: '200px' });
   document.querySelectorAll('[data-sde-visor]').forEach((el) => io.observe(el));
 </script>

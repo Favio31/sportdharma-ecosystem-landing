@@ -12,17 +12,19 @@ export function getStaticPaths() {
     { params: { lang: 'it' } }
   ];
 }
-
 const { lang } = Astro.params;
 const t = useTranslations(lang);
+const f = t('home.visor.filters');
+const filterLabels = JSON.stringify({
+  difficulty: f.difficulty, surface: f.surface, distance: f.distance,
+  all: f.all, easy: f.easy, medium: f.medium, hard: f.hard,
+  paved: f.paved, unpaved: f.unpaved, mixed: f.mixed,
+  short: f.short, medium_dist: f.medium_dist, long: f.long,
+  clear: f.clear, list_title: f.list_title, showing: f.showing, routes: f.routes
+});
 ---
 <Layout lang={lang} title={t('home.visor.page_title')}>
-  <main class="min-h-screen py-16 px-4 md:px-8">
-    <div class="max-w-6xl mx-auto">
-      <p class="text-[#E8530E] dark:text-orange-500 font-semibold text-sm uppercase tracking-wider mb-2">{t('home.visor.label')}</p>
-      <h1 class="text-4xl md:text-5xl font-bold text-ink mb-3">{t('home.visor.title')}</h1>
-      <p class="text-ink-soft text-lg max-w-2xl mb-10">{t('home.visor.desc')}</p>
-      <MapViewer lang={lang} layer_osm={t('home.visor.layer_osm')} layer_cycle={t('home.visor.layer_cycle')} layer_hike={t('home.visor.layer_hike')} />
-    </div>
+  <main class="min-h-screen py-4 px-4 md:px-8 bg-[#022c22]">
+    <MapViewer lang={lang} layer_osm={t('home.visor.layer_osm')} layer_cycle={t('home.visor.layer_cycle')} layer_hike={t('home.visor.layer_hike')} layer_cyclosm={t('home.visor.layer_cyclosm')} filterLabels={filterLabels} />
   </main>
 </Layout>
