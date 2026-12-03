@@ -1,0 +1,294 @@
+---
+import 'leaflet/dist/leaflet.css';
+import 'leaflet-draw/dist/leaflet.draw.css';
+import 'leaflet-routing-machine/dist/leaflet-routing-machine.css';
+
+const { lang, layer_osm = 'OpenStreetMap', layer_cycle = 'Ciclorutas', layer_hike = 'Senderos', layer_cyclosm = 'CyclOSM', filterLabels = '{}', exportLabels = '{}' } = Astro.props;
+const labels = JSON.stringify({ osm: layer_osm, cycle: layer_cycle, hike: layer_hike, cyclosm: layer_cyclosm });
+const fl = JSON.parse(filterLabels);
+const ex = JSON.parse(exportLabels);
+const btn = 'filter-btn px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors';
+const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors';
+---
+
+<div data-sde-visor data-labels={labels} data-filters={filterLabels} data-export={exportLabels} class="relative h-full w-full rounded-2xl border border-emerald-400/50 overflow-hidden shadow-[0_0_35px_rgba(16,185,129,0.4)] isolate">
+  <aside class="absolute top-0 left-0 bottom-0 w-80 bg-[#022c22]/95 backdrop-blur-md border-r border-emerald-400/30 z-[1000] overflow-y-auto flex flex-col">
+    <div class="p-5 border-b border-emerald-400/30">
+      <button id="toggle-mode" class="w-full px-3 py-2 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-4">Activar Modo Planificación</button>
+      
+      <div id="explore-panel">
+        <div class="mb-4">
+          <label class="font-mono text-emerald-400 text-xs uppercase tracking-wider block mb-2">{fl.difficulty}</label>
+          <div class="flex flex-wrap gap-1">
+            <button data-filter="difficulty" data-value="all" class={btnActive}>{fl.all}</button>
+            <button data-filter="difficulty" data-value="easy" class={btn}>{fl.easy}</button>
+            <button data-filter="difficulty" data-value="medium" class={btn}>{fl.medium}</button>
+            <button data-filter="difficulty" data-value="hard" class={btn}>{fl.hard}</button>
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="font-mono text-emerald-400 text-xs uppercase tracking-wider block mb-2">{fl.surface}</label>
+          <div class="flex flex-wrap gap-1">
+            <button data-filter="surface" data-value="all" class={btnActive}>{fl.all}</button>
+            <button data-filter="surface" data-value="paved" class={btn}>{fl.paved}</button>
+            <button data-filter="surface" data-value="unpaved" class={btn}>{fl.unpaved}</button>
+            <button data-filter="surface" data-value="mixed" class={btn}>{fl.mixed}</button>
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="font-mono text-emerald-400 text-xs uppercase tracking-wider block mb-2">{fl.distance}</label>
+          <div class="flex flex-wrap gap-1">
+            <button data-filter="distance" data-value="all" class={btnActive}>{fl.all}</button>
+            <button data-filter="distance" data-value="short" class={btn}>{fl.short}</button>
+            <button data-filter="distance" data-value="medium" class={btn}>{fl.medium_dist}</button>
+            <button data-filter="distance" data-value="long" class={btn}>{fl.long}</button>
+          </div>
+        </div>
+        <button id="clear-filters" class="w-full px-3 py-2 rounded bg-emerald-400/10 border border-emerald-400/30 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-2">{fl.clear}</button>
+      </div>
+
+      <div id="planning-panel" class="hidden">
+        <p class="font-mono text-emerald-400/80 text-xs mb-3">Haz clic en el mapa para añadir puntos de ruta.</p>
+        <div id="route-stats" class="font-mono text-emerald-300 text-sm mb-3 p-2 bg-emerald-950/40 rounded border border-emerald-400/20">
+          Distancia: 0 km | Ascenso: 0 m
+        </div>
+        <button id="clear-route" class="w-full px-3 py-2 rounded bg-red-400/10 border border-red-400/30 text-red-300 font-mono text-xs uppercase tracking-wider hover:bg-red-400 hover:text-[#022c22] transition-colors mb-2">Limpiar Ruta</button>
+        <div class="h-32 mt-2"><canvas id="elevation-chart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="p-5 border-b border-emerald-400/30">
+      <button id="export-gpx" class="w-full px-3 py-2 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-2">
+        <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        {ex.export}
+      </button>
+      <button id="share-gpx" class="w-full px-3 py-2 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors">
+        <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+        {ex.share}
+      </button>
+    </div>
+
+    <div id="route-list-panel" class="p-5 flex-1 overflow-y-auto">
+      <h3 class="font-mono text-emerald-300 text-sm uppercase tracking-wider mb-3">{fl.list_title}</h3>
+      <div id="route-list" class="space-y-2"></div>
+      <p id="route-count" class="font-mono text-emerald-400/60 text-xs mt-3"></p>
+    </div>
+  </aside>
+  <div id="map" class="absolute inset-0 left-80"></div>
+</div>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet-draw';
+  import 'leaflet-routing-machine';
+  import Chart from 'chart.js/auto';
+
+  const initVisor = async (el) => {
+    if (el.dataset.ready) return;
+    el.dataset.ready = '1';
+    const labels = JSON.parse(el.dataset.labels);
+    const fl = JSON.parse(el.dataset.filters);
+    const ex = JSON.parse(el.dataset.export);
+    
+    const res = await fetch('/data/routes/la-lp-001.geojson');
+    const routeData = await res.json();
+    
+    const map = L.map('map', { scrollWheelZoom: true }).setView([19.8856, 102.1347], 10);
+    const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' });
+    const cyclosm = L.tileLayer('https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png', { maxZoom: 20, attribution: '&copy; CyclOSM' });
+    const wt = '&copy; Waymarked Trails';
+    const cycleLayer = L.tileLayer('https://tile.waymarkedtrails.org/cycling/{z}/{x}/{y}.png', { maxZoom: 18, attribution: wt });
+    const hikeLayer = L.tileLayer('https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png', { maxZoom: 18, attribution: wt });
+    osm.addTo(map);
+    L.control.layers({ [labels.osm]: osm, [labels.cyclosm]: cyclosm }, { [labels.cycle]: cycleLayer, [labels.hike]: hikeLayer }, { position: 'topright' }).addTo(map);
+
+    const routeLayer = L.geoJSON(null).addTo(map);
+    const filters = { difficulty: 'all', surface: 'all', distance: 'all' };
+    const routeListEl = document.getElementById('route-list');
+    const routeCountEl = document.getElementById('route-count');
+    let filteredFeatures = [];
+    let isPlanningMode = false;
+    let planningRouteControl = null;
+    let elevationChart = null;
+
+    const geoJSONtoGPX = (features, isPlanned = false, plannedCoords = null) => {
+      const gpx = ['<?xml version="1.0" encoding="UTF-8"?>', '<gpx version="1.1" creator="SportDharma Ecosystem" xmlns="http://www.topografix.com/GPX/1/1">'];
+      gpx.push('<trk><name>SportDharma Route</name><trkseg>');
+      if (isPlanned && plannedCoords) {
+        plannedCoords.forEach(c => gpx.push(String.fromCharCode(60) + 'trkpt lat="' + c.lat + '" lon="' + c.lng + '"' + String.fromCharCode(62) + String.fromCharCode(60) + '/trkpt' + String.fromCharCode(62)));
+      } else {
+        features.forEach(f => {
+          if (f.geometry.type === 'LineString') {
+            f.geometry.coordinates.forEach(([lng, lat]) => gpx.push(<trkpt lat="" lon=""></trkpt>));
+          }
+        });
+      }
+      gpx.push('</trkseg></trk></gpx>');
+      return gpx.join('\n');
+    };
+
+    const downloadGPX = (gpxContent, filename) => {
+      const blob = new Blob([gpxContent], { type: 'application/gpx+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    const shareGPX = async (gpxContent, filename) => {
+      const blob = new Blob([gpxContent], { type: 'application/gpx+xml' });
+      const file = new File([blob], filename, { type: 'application/gpx+xml' });
+      if (navigator.share && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: 'SportDharma Route', text: ex.share_desc }); }
+        catch (err) { console.error('Share failed:', err); }
+      } else { downloadGPX(gpxContent, filename); }
+    };
+
+    const fetchElevation = async (coords) => {
+      if (coords.length === 0) return [];
+      const locations = coords.map(c => {"lat":,"lng":}).join(',');
+      try {
+        const res = await fetch(https://api.open-elevation.com/api/v1/lookup?locations=);
+        const data = await res.json();
+        return data.results.map(r => r.elevation);
+      } catch (e) {
+        return coords.map(() => 300);
+      }
+    };
+
+    const updateElevationChart = async (coords) => {
+      const elevations = await fetchElevation(coords);
+      const ctx = document.getElementById('elevation-chart').getContext('2d');
+      if (elevationChart) elevationChart.destroy();
+      elevationChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: coords.map((_, i) => i),
+          datasets: [{ label: 'Elevación (m)', data: elevations, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.2)', fill: true, tension: 0.4, pointRadius: 0 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { display: false }, y: { beginAtZero: false, grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#6ee7b7', font: { size: 10 } } } } }
+      });
+    };
+
+    const toggleMode = () => {
+      isPlanningMode = !isPlanningMode;
+      document.getElementById('explore-panel').classList.toggle('hidden', isPlanningMode);
+      document.getElementById('planning-panel').classList.toggle('hidden', !isPlanningMode);
+      document.getElementById('route-list-panel').classList.toggle('hidden', isPlanningMode);
+      document.getElementById('toggle-mode').textContent = isPlanningMode ? 'Volver a Modo Explorar' : 'Activar Modo Planificación';
+      
+      if (isPlanningMode) {
+        routeLayer.clearLayers();
+        planningRouteControl = L.Routing.control({
+          waypoints: [],
+          routeWhileDragging: true,
+          show: false,
+          lineOptions: { styles: [{ color: '#E8530E', weight: 6, opacity: 0.8 }] }
+        }).addTo(map);
+        planningRouteControl.on('routesfound', async (e) => {
+          const route = e.routes[0];
+          const distKm = (route.summary.totalDistance / 1000).toFixed(1);
+          const coords = route.coordinates.map(c => ({ lat: c.lat, lng: c.lng }));
+          document.getElementById('route-stats').textContent = Distancia:  km;
+          await updateElevationChart(coords);
+        });
+        map.on('click', (e) => {
+          if (isPlanningMode) planningRouteControl.spliceWaypoints(planningRouteControl.getWaypoints().length, e.latlng);
+        });
+      } else {
+        if (planningRouteControl) { map.removeControl(planningRouteControl); planningRouteControl = null; }
+        applyFilters();
+      }
+    };
+
+    const applyFilters = () => {
+      routeLayer.clearLayers();
+      filteredFeatures = [];
+      let count = 0;
+      routeData.features.forEach(feature => {
+        const p = feature.properties;
+        const diffMatch = filters.difficulty === 'all' || p.difficulty === filters.difficulty;
+        const surfMatch = filters.surface === 'all' || p.surface === filters.surface;
+        let distMatch = filters.distance === 'all';
+        if (filters.distance === 'short') distMatch = p.distance_km < 50;
+        if (filters.distance === 'medium') distMatch = p.distance_km >= 50 && p.distance_km <= 150;
+        if (filters.distance === 'long') distMatch = p.distance_km > 150;
+        if (diffMatch && surfMatch && distMatch) {
+          L.geoJSON(feature, { style: { color: '#E8530E', weight: 4, opacity: 0.8 }, onEachFeature: (f, layer) => {
+            const popup = L.DomUtil.create('div'); popup.style.padding = '8px';
+            const title = L.DomUtil.create('strong', '', popup); title.textContent = f.properties.name;
+            const details = L.DomUtil.create('div', '', popup); details.textContent = ${f.properties.distance_km} km · m · ;
+            layer.bindPopup(popup);
+          }}).addTo(routeLayer);
+          filteredFeatures.push(feature);
+          count++;
+        }
+      });
+      routeCountEl.textContent = ${fl.showing}  ;
+    };
+
+    const renderRouteList = () => {
+      routeListEl.innerHTML = '';
+      routeData.features.forEach(feature => {
+        const p = feature.properties;
+        const item = document.createElement('div');
+        item.className = 'p-3 rounded bg-emerald-950/40 border border-emerald-400/20 hover:bg-emerald-900/40 hover:border-emerald-400/60 transition-all cursor-pointer';
+        const title = document.createElement('div'); title.className = 'font-mono text-emerald-300 text-sm font-bold mb-1'; title.textContent = p.name;
+        const meta = document.createElement('div'); meta.className = 'text-emerald-100/70 text-xs'; meta.textContent = ${p.distance_km} km ·  · ;
+        item.appendChild(title); item.appendChild(meta);
+        item.addEventListener('click', () => { const bounds = L.geoJSON(feature).getBounds(); map.fitBounds(bounds, { padding: [50, 50] }); });
+        routeListEl.appendChild(item);
+      });
+    };
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter; const value = btn.dataset.value; filters[filter] = value;
+        document.querySelectorAll(.filter-btn[data-filter=""]).forEach(b => { b.classList.remove('bg-emerald-400/20','border-emerald-400/40'); b.classList.add('bg-emerald-950/40','border-emerald-400/20'); });
+        btn.classList.remove('bg-emerald-950/40','border-emerald-400/20'); btn.classList.add('bg-emerald-400/20','border-emerald-400/40');
+        applyFilters();
+      });
+    });
+
+    document.getElementById('clear-filters').addEventListener('click', () => {
+      filters.difficulty = 'all'; filters.surface = 'all'; filters.distance = 'all';
+      document.querySelectorAll('.filter-btn').forEach(btn => { if (btn.dataset.value === 'all') { btn.classList.remove('bg-emerald-950/40','border-emerald-400/20'); btn.classList.add('bg-emerald-400/20','border-emerald-400/40'); } else { btn.classList.remove('bg-emerald-400/20','border-emerald-400/40'); btn.classList.add('bg-emerald-950/40','border-emerald-400/20'); } });
+      applyFilters();
+    });
+
+    document.getElementById('toggle-mode').addEventListener('click', toggleMode);
+    
+    document.getElementById('clear-route').addEventListener('click', () => {
+      if (planningRouteControl) planningRouteControl.setWaypoints([]);
+      document.getElementById('route-stats').textContent = 'Distancia: 0 km | Ascenso: 0 m';
+      if (elevationChart) elevationChart.destroy();
+    });
+
+    document.getElementById('export-gpx').addEventListener('click', () => {
+      if (isPlanningMode && planningRouteControl && planningRouteControl.getWaypoints().length > 0) {
+        const coords = planningRouteControl.getWaypoints().map(w => w.latLng);
+        const gpx = geoJSONtoGPX([], true, coords);
+        downloadGPX(gpx, sportdharma-plan-.gpx);
+      } else if (filteredFeatures.length > 0) {
+        const gpx = geoJSONtoGPX(filteredFeatures);
+        downloadGPX(gpx, sportdharma-route-.gpx);
+      } else { alert(ex.error); }
+    });
+
+    document.getElementById('share-gpx').addEventListener('click', () => {
+      if (isPlanningMode && planningRouteControl && planningRouteControl.getWaypoints().length > 0) {
+        const coords = planningRouteControl.getWaypoints().map(w => w.latLng);
+        const gpx = geoJSONtoGPX([], true, coords);
+        shareGPX(gpx, sportdharma-plan-.gpx);
+      } else if (filteredFeatures.length > 0) {
+        const gpx = geoJSONtoGPX(filteredFeatures);
+        shareGPX(gpx, sportdharma-route-.gpx);
+      } else { alert(ex.error); }
+    });
+
+    applyFilters(); renderRouteList();
+    setTimeout(() => map.invalidateSize(), 300);
+  };
+  const io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) { initVisor(e.target); io.unobserve(e.target); } }); }, { rootMargin: '200px' });
+  document.querySelectorAll('[data-sde-visor]').forEach((el) => io.observe(el));
+</script>

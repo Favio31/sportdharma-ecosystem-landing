@@ -4,7 +4,10 @@
     "mdm": {
       "type": "object",
       "properties": {
-        "fecha": {
+        "title": {
+          "type": "string"
+        },
+        "date": {
           "anyOf": [
             {
               "type": "string",
@@ -20,64 +23,16 @@
             }
           ]
         },
-        "autor": {
-          "type": "string",
-          "default": "Favio"
-        },
-        "temas": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "categoria": {
-                "type": "string"
-              },
-              "titulo": {
-                "type": "string"
-              },
-              "resumen": {
-                "type": "string"
-              },
-              "texto_canonico": {
-                "type": "string"
-              },
-              "foto": {
-                "type": "string"
-              },
-              "fuenteUrl": {
-                "type": "string",
-                "format": "uri"
-              },
-              "fuenteNombre": {
-                "type": "string"
-              },
-              "notaTransparencia": {
-                "type": "string"
-              },
-              "videoEmbed": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "categoria",
-              "titulo",
-              "resumen",
-              "texto_canonico",
-              "foto",
-              "fuenteUrl",
-              "fuenteNombre",
-              "notaTransparencia"
-            ],
-            "additionalProperties": false
-          }
+        "description": {
+          "type": "string"
         },
         "$schema": {
           "type": "string"
         }
       },
       "required": [
-        "fecha",
-        "temas"
+        "title",
+        "date"
       ],
       "additionalProperties": false
     }

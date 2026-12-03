@@ -164,9 +164,11 @@ declare module 'astro:content' {
 	type DataEntryMap = {
 		"articulos": Record<string, {
   id: string;
-  body?: string;
+  render(): Render[".md"];
+  slug: string;
+  body: string;
   collection: "articulos";
-  data: any;
+  data: InferEntrySchema<"articulos">;
   rendered?: RenderedContent;
   filePath?: string;
 }>;
@@ -212,6 +214,6 @@ declare module 'astro:content' {
 		LiveContentConfig['collections'][C]['loader']
 	>;
 
-	export type ContentConfig = typeof import("./../src/content/config.js");
+	export type ContentConfig = typeof import("./../src/content.config.js");
 	export type LiveContentConfig = never;
 }
