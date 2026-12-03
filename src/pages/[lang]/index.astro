@@ -191,30 +191,43 @@ const t = useTranslations(lang);
   <!-- VISOR SPORTDHARMA ECOSYSTEM -->
   <section class="relative overflow-hidden py-20 px-4 md:px-8 bg-gradient-to-br from-[#022c22] via-[#064e3b] to-[#030712]">
     <div class="absolute inset-0 pointer-events-none opacity-[0.12]" style="background-image:linear-gradient(rgba(52,211,153,0.6) 1px,transparent 1px),linear-gradient(90deg,rgba(52,211,153,0.6) 1px,transparent 1px);background-size:32px 32px;"></div>
-    <div class="absolute inset-0 pointer-events-none opacity-[0.08]" style="background-image:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(16,185,129,0.5) 3px,rgba(16,185,129,0.5) 4px);"></div>
+    <div class="absolute inset-0 pointer-events-none opacity-[0.07]" style="background-image:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(16,185,129,0.5) 3px,rgba(16,185,129,0.5) 4px);"></div>
+    <style is:inline>
+      @keyframes sde-scan{0%{top:-2%}100%{top:102%}}
+      .sde-scanline{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(52,211,153,0.9),transparent);box-shadow:0 0 12px rgba(16,185,129,0.8);animation:sde-scan 4.5s linear infinite;}
+      @keyframes sde-blink{0%,100%{opacity:1}50%{opacity:.3}}
+      .sde-blink{animation:sde-blink 1.4s ease-in-out infinite;}
+    </style>
     <div class="relative max-w-6xl mx-auto">
       <div class="text-center mb-12">
-        <p class="text-emerald-400 font-mono text-xs uppercase tracking-[0.3em] mb-3">▸ {t('home.visor.label')}</p>
+        <p class="text-emerald-400 font-mono text-xs uppercase tracking-[0.35em] mb-3">▸ {t('home.visor.label')}</p>
         <h2 class="text-4xl md:text-5xl font-bold text-white mb-3 tracking-tight">{t('home.visor.title')}</h2>
         <p class="text-emerald-200/70 text-lg max-w-2xl mx-auto">{t('home.visor.desc')}</p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-10 items-center">
-        <!-- COLUMNA IZQUIERDA: MAPA CON BORDE TECH -->
+        <!-- COLUMNA IZQUIERDA: MAPA HUD -->
         <div class="relative group cursor-pointer" onclick="window.location.href='/{lang}/visor/'">
-          <div class="rounded-2xl overflow-hidden border-2 border-emerald-400/60 shadow-[0_0_30px_rgba(16,185,129,0.45)] bg-black/40 backdrop-blur-sm">
+          <div class="relative rounded-2xl overflow-hidden border border-emerald-400/50 shadow-[0_0_35px_rgba(16,185,129,0.4)] bg-black/50 backdrop-blur-sm">
             <img src="/visor-preview.webp" alt="Mapa de ciclorrutas" loading="lazy" decoding="async" class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#022c22]/80 via-transparent to-transparent pointer-events-none"></div>
-            <div class="absolute top-4 left-4 flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 border border-emerald-400/40 backdrop-blur-sm">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <div class="sde-scanline"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#022c22]/85 via-transparent to-[#022c22]/30 pointer-events-none"></div>
+            <div class="absolute top-3 left-3 font-mono text-[10px] text-emerald-300/90 tracking-wider">19.8856°N · 102.1347°E</div>
+            <div class="absolute top-3 right-3 flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 border border-emerald-400/40 backdrop-blur-sm">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 sde-blink"></span>
               <span class="font-mono text-[10px] text-emerald-300 uppercase tracking-wider">GPS · Live</span>
             </div>
+            <div class="absolute bottom-3 left-3 font-mono text-[10px] text-emerald-300/90 tracking-wider">LUANG PRABANG · LAOS</div>
             <div class="absolute bottom-6 left-6 right-6 flex items-center justify-between">
               <span class="px-4 py-2 rounded-full bg-emerald-400 text-[#022c22] font-mono font-bold text-sm shadow-[0_0_20px_rgba(16,185,129,0.6)] group-hover:bg-emerald-300 transition-colors">
                 {t('home.visor.cta')}
               </span>
               <svg class="w-6 h-6 text-emerald-300 drop-shadow-lg group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
             </div>
+            <span class="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-emerald-300/80 rounded-tl-2xl"></span>
+            <span class="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-emerald-300/80 rounded-tr-2xl"></span>
+            <span class="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-emerald-300/80 rounded-bl-2xl"></span>
+            <span class="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-emerald-300/80 rounded-br-2xl"></span>
           </div>
         </div>
 
