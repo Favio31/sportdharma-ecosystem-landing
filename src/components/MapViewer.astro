@@ -53,6 +53,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         <label class="font-mono text-emerald-400 text-xs uppercase tracking-wider block mb-1">Hasta</label>
         <input id="to-input" type="text" class={inputCls} placeholder="Escribe el destino" autocomplete="off" />
         <div id="to-suggest" class="hidden mb-2 rounded border border-emerald-400/30 bg-[#022c22] max-h-32 overflow-y-auto"></div>
+        <div id="points-status" class="font-mono text-emerald-400/70 text-[10px] mb-2">Origen: — | Destino: —</div>
         <button id="calc-route" class="w-full px-3 py-2 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-2">Calcular Ruta</button>
         <div id="route-stats" class="font-mono text-emerald-300 text-sm mb-3 p-2 bg-emerald-950/40 rounded border border-emerald-400/20">Distancia: 0 km | Ascenso: 0 m</div>
         <button id="clear-route" class="w-full px-3 py-2 rounded bg-red-400/10 border border-red-400/30 text-red-300 font-mono text-xs uppercase tracking-wider hover:bg-red-400 hover:text-[#022c22] transition-colors mb-2">Limpiar Ruta</button>
@@ -119,7 +120,6 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     let plannedCoords = [];
     let markersLayer = L.layerGroup().addTo(map);
 
-    // ===== Elevación real vía terrain-RGB (terrarium, acceso abierto, sin API key) =====
     const tileCache = new Map();
     const TILE = 256;
     const llToTile = (lat, lng, z) => {
@@ -154,16 +154,22 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         return Math.round((d[0] * 256 + d[1] + d[2] / 256) - 32768);
       } catch (e) { return 0; }
     };
-    const sampleLine = (latlngs, maxPts = 120) => {
-      if (latlngs.length <= maxPts) return latlngs;
-      const step = Math.ceil(latlngs.length / maxPts);
-      return latlngs.filter((_, i) => i % step === 0);
+    const sampleLine = (pts, maxPts = 100) => {
+      if (pts.length <= maxPts) return pts;
+      const step = Math.ceil(pts.length / maxPts);
+      return pts.filter((_, i) => i % step === 0);
     };
 
     const makeMarker = (latlng, color, label) => {
       const m = L.circleMarker(latlng, { radius: 10, fillColor: color, color: '#fff', weight: 3, fillOpacity: 1 }).addTo(markersLayer);
       m.bindPopup(`<strong>${label}</strong><br>Lat: ${latlng.lat.toFixed(5)}<br>Lng: ${latlng.lng.toFixed(5)}`);
       return m;
+    };
+
+    const updateStatus = () => {
+      const o = origin ? origin.name : '—';
+      const d = destination ? destination.name : '—';
+      document.getElementById('points-status').textContent = `Origen: ${o} | Destino: ${d}`;
     };
 
     const geoJSONtoGPX = (coords, name) => {
@@ -197,36 +203,31 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       return await r.json();
     };
 
-    const renderSuggestions = (container, results, onPick) => {
+    const pickPlace = (item, kind) => {
+      const lat = parseFloat(item.lat), lng = parseFloat(item.lon);
+      const name = item.display_name.split(',')[0];
+      const place = { lat, lng, name };
+      if (kind === 'from') { origin = place; document.getElementById('from-input').value = name; } else { destination = place; document.getElementById('to-input').value = name; }
+      makeMarker({ lat, lng }, kind === 'from' ? '#10b981' : '#ef4444', name);
+      L.popup({ maxWidth: 280 }).setLatLng({ lat, lng }).setContent(
+        `<div style="font-family:monospace;font-size:12px;color:#022c22;max-width:260px">
+          <strong>${name}</strong><br>
+          <span style="color:#065f46">${item.display_name}</span><br>
+          <span style="color:#10b981;font-weight:bold">Confirmado como ${kind === 'from' ? 'origen' : 'destino'}</span>
+        </div>`
+      ).openOn(map);
+      updateStatus();
+    };
+
+    const renderSuggestions = (container, results, kind) => {
       container.innerHTML = '';
       container.classList.remove('hidden');
       results.forEach(item => {
         const div = document.createElement('div');
         div.className = 'px-3 py-2 text-emerald-200 font-mono text-xs cursor-pointer hover:bg-emerald-400/20 border-b border-emerald-400/10';
         div.textContent = item.display_name;
-        div.addEventListener('click', () => { container.classList.add('hidden'); onPick(item); });
+        div.addEventListener('click', () => { container.classList.add('hidden'); pickPlace(item, kind); });
         container.appendChild(div);
-      });
-    };
-
-    const confirmPlace = (item, kind) => {
-      const lat = parseFloat(item.lat), lng = parseFloat(item.lon);
-      const name = item.display_name.split(',')[0];
-      const marker = makeMarker({ lat, lng }, kind === 'from' ? '#10b981' : '#ef4444', name);
-      const popup = L.popup({ maxWidth: 260 }).setLatLng({ lat, lng }).setContent(
-        `<div style="font-family:monospace;font-size:12px;color:#022c22">
-          <strong>${name}</strong><br>
-          <span style="color:#065f46">${item.display_name}</span><br>
-          <button data-confirm="${kind}" style="margin-top:6px;padding:4px 10px;background:#10b981;color:#fff;border:0;border-radius:4px;cursor:pointer;font-family:monospace;font-size:11px">Confirmar ${kind === 'from' ? 'origen' : 'destino'}</button>
-        </div>`
-      ).openOn(map);
-      popup.on('popupopen', (e) => {
-        const btn = e.popup.getElement().querySelector('[data-confirm]');
-        if (btn) btn.addEventListener('click', () => {
-          const place = { lat, lng, name };
-          if (kind === 'from') origin = place; else destination = place;
-          map.closePopup();
-        });
       });
     };
 
@@ -247,16 +248,19 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     };
 
     const computeAscent = (coords) => {
-      let asc = 0, desc = 0;
-      for (let i = 1; i < coords.length; i++) {
-        const d = (coords[i].ele || 0) - (coords[i-1].ele || 0);
-        if (d > 0) asc += d; else desc -= d;
-      }
-      return { asc: Math.round(asc), desc: Math.round(desc) };
+      let asc = 0;
+      for (let i = 1; i < coords.length; i++) { const d = (coords[i].ele || 0) - (coords[i-1].ele || 0); if (d > 0) asc += d; }
+      return Math.round(asc);
+    };
+
+    const buildElevationProfile = async (latlngs) => {
+      const sampled = sampleLine(latlngs);
+      const withEle = await Promise.all(sampled.map(async (p) => { const ele = await elevationAt(p.lat, p.lng); return { lat: p.lat, lng: p.lng, ele }; }));
+      return withEle;
     };
 
     const calculateRoute = async () => {
-      if (!origin || !destination) { alert('Define origen y destino.'); return; }
+      if (!origin || !destination) { alert('Confirma origen y destino desde la lista de sugerencias.'); return; }
       const seq = [origin, ...waypoints, destination];
       const coordStr = seq.map(c => `${c.lng},${c.lat}`).join(';');
       const url = `https://routing.openstreetmap.de/routed-bike/route/v1/driving/${coordStr}?overview=full&geometries=geojson`;
@@ -270,17 +274,25 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         if (plannedLine) map.removeLayer(plannedLine);
         plannedLine = L.polyline(latlngs.map(p => [p.lat, p.lng]), { color: '#E8530E', weight: 6, opacity: 0.85 }).addTo(map);
         const distKm = (route.distance / 1000).toFixed(1);
-        const sampled = sampleLine(latlngs);
-        const withEle = [];
-        for (const p of sampled) { const ele = await elevationAt(p.lat, p.lng); withEle.push({ lat: p.lat, lng: p.lng, ele }); }
+        const withEle = await buildElevationProfile(latlngs);
         plannedCoords = withEle;
-        const { asc } = computeAscent(withEle);
+        const asc = computeAscent(withEle);
         document.getElementById('route-stats').textContent = `Distancia: ${distKm} km | Ascenso: ${asc} m | Tiempo: ${(route.duration / 3600).toFixed(1)} h`;
         map.fitBounds(plannedLine.getBounds(), { padding: [50, 50] });
         updateElevationChart(withEle);
       } catch (e) {
         console.error('Routing error:', e);
-        document.getElementById('route-stats').textContent = 'Error de routing. Reintentar.';
+        const latlngs = seq.map(c => ({ lat: c.lat, lng: c.lng }));
+        if (plannedLine) map.removeLayer(plannedLine);
+        plannedLine = L.polyline(latlngs.map(p => [p.lat, p.lng]), { color: '#E8530E', weight: 6, opacity: 0.85, dashArray: '6 6' }).addTo(map);
+        const line = turf.lineString(latlngs.map(p => [p.lng, p.lat]));
+        const distKm = turf.length(line, { units: 'kilometers' }).toFixed(1);
+        const withEle = await buildElevationProfile(latlngs);
+        plannedCoords = withEle;
+        const asc = computeAscent(withEle);
+        document.getElementById('route-stats').textContent = `Distancia recta: ${distKm} km | Ascenso: ${asc} m (OSRM no disponible)`;
+        map.fitBounds(plannedLine.getBounds(), { padding: [50, 50] });
+        updateElevationChart(withEle);
       }
     };
 
@@ -298,7 +310,10 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       if (plannedLine) { map.removeLayer(plannedLine); plannedLine = null; }
       plannedCoords = [];
       origin = null; destination = null; waypoints = [];
+      document.getElementById('from-input').value = '';
+      document.getElementById('to-input').value = '';
       document.getElementById('route-stats').textContent = 'Distancia: 0 km | Ascenso: 0 m';
+      updateStatus();
       if (elevationChart) { elevationChart.destroy(); elevationChart = null; }
     };
 
@@ -346,25 +361,24 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
           map.fitBounds(bounds, { padding: [50, 50] });
           const coordsWithEle = feature.geometry.coordinates.map(c => ({ lat: c[1], lng: c[0], ele: c[2] || 0 }));
           updateElevationChart(coordsWithEle);
-          const { asc } = computeAscent(coordsWithEle);
-          document.getElementById('route-stats').textContent = `Distancia: ${realDist.toFixed(1)} km | Ascenso: ${asc} m`;
+          document.getElementById('route-stats').textContent = `Distancia: ${realDist.toFixed(1)} km | Ascenso: ${p.ascent_m} m`;
         });
         routeListEl.appendChild(item);
       });
     };
 
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter; const value = btn.dataset.value; filters[filter] = value;
-        document.querySelectorAll(`.filter-btn[data-filter="${filter}"]`).forEach(b => { b.classList.remove('bg-emerald-400/20','border-emerald-400/40'); b.classList.add('bg-emerald-950/40','border-emerald-400/20'); });
-        btn.classList.remove('bg-emerald-950/40','border-emerald-400/20'); btn.classList.add('bg-emerald-400/20','border-emerald-400/40');
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        const filter = b.dataset.filter; const value = b.dataset.value; filters[filter] = value;
+        document.querySelectorAll(`.filter-btn[data-filter="${filter}"]`).forEach(x => { x.classList.remove('bg-emerald-400/20','border-emerald-400/40'); x.classList.add('bg-emerald-950/40','border-emerald-400/20'); });
+        b.classList.remove('bg-emerald-950/40','border-emerald-400/20'); b.classList.add('bg-emerald-400/20','border-emerald-400/40');
         applyFilters();
       });
     });
 
     document.getElementById('clear-filters').addEventListener('click', () => {
       filters.difficulty = 'all'; filters.surface = 'all'; filters.distance = 'all';
-      document.querySelectorAll('.filter-btn').forEach(btn => { if (btn.dataset.value === 'all') { btn.classList.remove('bg-emerald-950/40','border-emerald-400/20'); btn.classList.add('bg-emerald-400/20','border-emerald-400/40'); } else { btn.classList.remove('bg-emerald-400/20','border-emerald-400/40'); btn.classList.add('bg-emerald-950/40','border-emerald-400/20'); } });
+      document.querySelectorAll('.filter-btn').forEach(b => { if (b.dataset.value === 'all') { b.classList.remove('bg-emerald-950/40','border-emerald-400/20'); b.classList.add('bg-emerald-400/20','border-emerald-400/40'); } else { b.classList.remove('bg-emerald-400/20','border-emerald-400/40'); b.classList.add('bg-emerald-950/40','border-emerald-400/20'); } });
       applyFilters();
     });
 
@@ -377,13 +391,15 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       const input = document.getElementById(inputId);
       const sug = document.getElementById(sugId);
       input.addEventListener('input', () => {
-        clearTimeout(debFrom); clearTimeout(debTo);
+        if (kind === 'from') { origin = null; } else { destination = null; }
+        updateStatus();
+        clearTimeout(kind === 'from' ? debFrom : debTo);
         const t = setTimeout(async () => {
           const q = input.value.trim();
           if (q.length < 3) { sug.classList.add('hidden'); return; }
           try {
             const results = await geocodeSearch(q);
-            if (results.length) renderSuggestions(sug, results, (item) => confirmPlace(item, kind));
+            if (results.length) renderSuggestions(sug, results, kind);
             else sug.classList.add('hidden');
           } catch (e) { sug.classList.add('hidden'); }
         }, 400);
@@ -395,9 +411,9 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 
     map.on('click', (e) => {
       if (!isPlanningMode) return;
-      if (!origin) { origin = { lat: e.latlng.lat, lng: e.latlng.lng, name: 'Origen' }; makeMarker(e.latlng, '#10b981', 'Origen (clic)'); return; }
-      if (!destination) { destination = { lat: e.latlng.lat, lng: e.latlng.lng, name: 'Destino' }; makeMarker(e.latlng, '#ef4444', 'Destino (clic)'); return; }
-      waypoints.push({ lat: e.latlng.lat, lng: e.latlng.lng });
+      if (!origin) { origin = { lat: e.latlng.lat, lng: e.latlng.lng, name: 'Origen (clic)' }; makeMarker(e.latlng, '#10b981', 'Origen (clic)'); updateStatus(); return; }
+      if (!destination) { destination = { lat: e.latlng.lat, lng: e.latlng.lng, name: 'Destino (clic)' }; makeMarker(e.latlng, '#ef4444', 'Destino (clic)'); updateStatus(); return; }
+      waypoints.push({ lat: e.latlng.lat, lng: e.latlng.lng, name: `Punto ${waypoints.length + 1}` });
       makeMarker(e.latlng, '#E8530E', `Punto ${waypoints.length}`);
     });
 
@@ -419,7 +435,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       } else { alert(ex.error); }
     });
 
-    applyFilters(); renderRouteList();
+    applyFilters(); renderRouteList(); updateStatus();
     setTimeout(() => map.invalidateSize(), 300);
   };
   const io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) { initVisor(e.target); io.unobserve(e.target); } }); }, { rootMargin: '200px' });
