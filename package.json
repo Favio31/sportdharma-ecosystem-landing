@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.7",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^5.0.0",
     "astro-i18n": "^2.2.4",
