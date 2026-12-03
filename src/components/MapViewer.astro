@@ -174,10 +174,18 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
       });
     };
 
-    const addWaypointMarker = (latlng) => {
-      const marker = L.circleMarker(latlng, { radius: 8, fillColor: '#E8530E', color: '#fff', weight: 2, fillOpacity: 1 }).addTo(map);
-      marker.bindPopup(`Waypoint ${waypointMarkers.length + 1}`).openPopup();
+    const addWaypointMarker = (latlng, index) => {
+      const marker = L.circleMarker(latlng, { 
+        radius: 12, 
+        fillColor: '#E8530E', 
+        color: '#fff', 
+        weight: 3, 
+        fillOpacity: 1,
+        zIndexOffset: 1000
+      }).addTo(map);
+      marker.bindPopup(`Waypoint ${index + 1}<br>Lat: ${latlng.lat.toFixed(5)}<br>Lng: ${latlng.lng.toFixed(5)}`).openPopup();
       waypointMarkers.push(marker);
+      console.log('Waypoint added:', index + 1, latlng);
     };
 
     const toggleMode = () => {
@@ -186,6 +194,7 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
       document.getElementById('planning-panel').classList.toggle('hidden', !isPlanningMode);
       document.getElementById('route-list-panel').classList.toggle('hidden', isPlanningMode);
       document.getElementById('toggle-mode').textContent = isPlanningMode ? 'Volver a Modo Explorar' : 'Activar Modo Planificación';
+      console.log('Planning mode:', isPlanningMode);
       
       if (isPlanningMode) {
         routeLayer.clearLayers();
@@ -196,13 +205,23 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
           addWaypoints: true,
           draggableWaypoints: true,
           fitSelectedRoutes: true,
+          serviceUrl: 'https://routing.openstreetmap.de/routed-car/route/v1',
           lineOptions: { styles: [{ color: '#E8530E', weight: 6, opacity: 0.8 }] },
           createMarker: (i, wp) => {
-            return L.circleMarker(wp.latLng, { radius: 10, fillColor: '#E8530E', color: '#fff', weight: 3, fillOpacity: 1 });
+            console.log('Creating marker:', i, wp);
+            return L.circleMarker(wp.latLng, { 
+              radius: 12, 
+              fillColor: '#E8530E', 
+              color: '#fff', 
+              weight: 3, 
+              fillOpacity: 1,
+              zIndexOffset: 1000
+            });
           }
         }).addTo(map);
         
         planningRouteControl.on('routesfound', async (e) => {
+          console.log('Route found:', e.routes[0].summary);
           const route = e.routes[0];
           const distKm = (route.summary.totalDistance / 1000).toFixed(1);
           const coords = route.coordinates.map(c => ({ lat: c.lat, lng: c.lng }));
@@ -212,12 +231,13 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
 
         planningRouteControl.on('routingerror', (e) => {
           console.error('Routing error:', e.error);
-          document.getElementById('route-stats').textContent = 'Error de routing. Servidor OSRM no disponible.';
+          document.getElementById('route-stats').textContent = 'Error de routing. Intenta de nuevo.';
         });
 
         map.on('click', (e) => {
+          console.log('Map clicked:', e.latlng, 'Planning mode:', isPlanningMode);
           if (isPlanningMode) {
-            addWaypointMarker(e.latlng);
+            addWaypointMarker(e.latlng, waypointMarkers.length);
             planningRouteControl.spliceWaypoints(planningRouteControl.getWaypoints().length, e.latlng);
           }
         });
