@@ -156,6 +156,17 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         return Math.round((d[0] * 256 + d[1] + d[2] / 256) - 32768);
       } catch (e) { return 0; }
     };
+    const densify = (pts, n = 90) => {
+      if (pts.length < 2) return pts;
+      const ln = turf.lineString(pts.map(p => [p.lng, p.lat]));
+      const total = turf.length(ln, { units: 'kilometers' });
+      const out = [];
+      for (let i = 0; i <= n; i++) {
+        const pt = turf.along(ln, (total * i) / n, { units: 'kilometers' });
+        out.push({ lat: pt.geometry.coordinates[1], lng: pt.geometry.coordinates[0] });
+      }
+      return out;
+    };
     const sampleLine = (pts, maxPts = 100) => {
       if (pts.length <= maxPts) return pts;
       const step = Math.ceil(pts.length / maxPts);
@@ -291,7 +302,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         updateElevationChart(withEle);
       } catch (e) {
         console.error('Routing error:', e);
-        const latlngs = seq.map(c => ({ lat: c.lat, lng: c.lng }));
+        const latlngs = densify(seq.map(c => ({ lat: c.lat, lng: c.lng })));
         const line = turf.lineString(latlngs.map(p => [p.lng, p.lat]));
         const distKm = turf.length(line, { units: 'kilometers' }).toFixed(1);
         const withEle = await buildElevationProfile(latlngs);
@@ -310,7 +321,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       document.getElementById('planning-panel').classList.toggle('hidden', !isPlanningMode);
       document.getElementById('route-list-panel').classList.toggle('hidden', isPlanningMode);
       document.getElementById('toggle-mode').textContent = isPlanningMode ? 'Volver a Modo Explorar' : 'Activar Modo Planificación';
-      if (!isPlanningMode) { clearRoute(); applyFilters(); }
+      if (isPlanningMode) { routeLayer.clearLayers(); } else { clearRoute(); applyFilters(); }
     };
 
     const clearRoute = () => {
