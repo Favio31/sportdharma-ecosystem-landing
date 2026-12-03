@@ -340,13 +340,29 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       }
     };
 
+    const autoFillOriginFromLocation = () => {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude, lng = pos.coords.longitude;
+          origin = { lat, lng, name: 'Mi ubicación' };
+          document.getElementById('from-input').value = 'Mi ubicación';
+          makeMarker({ lat, lng }, '#10b981', 'Desde: Mi ubicación');
+          map.setView([lat, lng], 13);
+          updateStatus();
+        },
+        () => { document.getElementById('from-input').placeholder = 'Escribe y elige el origen'; },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    };
+
     const toggleMode = () => {
       isPlanningMode = !isPlanningMode;
       document.getElementById('explore-panel').classList.toggle('hidden', isPlanningMode);
       document.getElementById('planning-panel').classList.toggle('hidden', !isPlanningMode);
       document.getElementById('route-list-panel').classList.toggle('hidden', isPlanningMode);
       document.getElementById('toggle-mode').textContent = isPlanningMode ? 'Volver a Modo Explorar' : 'Activar Modo Planificación';
-      if (isPlanningMode) { routeLayer.clearLayers(); if (plannedLine) { map.removeLayer(plannedLine); plannedLine = null; } } else { clearRoute(); applyFilters(); }
+      if (isPlanningMode) { routeLayer.clearLayers(); if (plannedLine) { map.removeLayer(plannedLine); plannedLine = null; } autoFillOriginFromLocation(); } else { clearRoute(); applyFilters(); }
     };
 
     const clearRoute = () => {
