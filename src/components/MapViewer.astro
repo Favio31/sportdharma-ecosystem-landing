@@ -80,6 +80,9 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
   </aside>
 
   <div id="map" class="flex-1 h-[55vh] md:h-full w-full relative z-0"></div>
+  <button id="locate-btn" class="absolute bottom-4 right-4 z-[1000] w-10 h-10 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center justify-center" title="Mi ubicación">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+  </button>
 </div>
 
 <script>
@@ -321,7 +324,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       document.getElementById('planning-panel').classList.toggle('hidden', !isPlanningMode);
       document.getElementById('route-list-panel').classList.toggle('hidden', isPlanningMode);
       document.getElementById('toggle-mode').textContent = isPlanningMode ? 'Volver a Modo Explorar' : 'Activar Modo Planificación';
-      if (isPlanningMode) { routeLayer.clearLayers(); } else { clearRoute(); applyFilters(); }
+      if (isPlanningMode) { routeLayer.clearLayers(); if (plannedLine) { map.removeLayer(plannedLine); plannedLine = null; } } else { clearRoute(); applyFilters(); }
     };
 
     const clearRoute = () => {
@@ -436,6 +439,20 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       if (!destination) { destination = { lat: e.latlng.lat, lng: e.latlng.lng, name: 'Destino' }; makeMarker(e.latlng, '#ef4444', 'Destino (clic)'); updateStatus(); return; }
       waypoints.push({ lat: e.latlng.lat, lng: e.latlng.lng, name: `Punto ${waypoints.length + 1}` });
       makeMarker(e.latlng, '#E8530E', `Punto ${waypoints.length}`);
+    });
+
+        // Geolocalización
+    document.getElementById('locate-btn').addEventListener('click', () => {
+      if (!navigator.geolocation) { alert('Geolocalización no disponible'); return; }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          map.setView([latitude, longitude], 14);
+          L.circleMarker([latitude, longitude], { radius: 8, fillColor: '#3b82f6', color: '#fff', weight: 2, fillOpacity: 1 }).addTo(markersLayer).bindPopup('Tu ubicación').openPopup();
+        },
+        (err) => { alert('No se pudo obtener ubicación: ' + err.message); },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
     });
 
     document.getElementById('export-gpx').addEventListener('click', () => {
