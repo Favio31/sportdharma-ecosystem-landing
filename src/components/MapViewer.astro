@@ -53,7 +53,7 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
           Distancia: 0 km | Ascenso: 0 m
         </div>
         <button id="clear-route" class="w-full px-3 py-2 rounded bg-red-400/10 border border-red-400/30 text-red-300 font-mono text-xs uppercase tracking-wider hover:bg-red-400 hover:text-[#022c22] transition-colors mb-2">Limpiar Ruta</button>
-        <div class="h-32 mt-2"><canvas id="elevation-chart"></canvas></div>
+        <div class="h-32 mt-2 border border-emerald-400/20 rounded"><canvas id="elevation-chart"></canvas></div>
       </div>
     </div>
 
@@ -110,6 +110,7 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
     let isPlanningMode = false;
     let planningRouteControl = null;
     let elevationChart = null;
+    let waypointMarkers = [];
 
     const geoJSONtoGPX = (features, isPlanned = false, plannedCoords = null) => {
       const gpx = ['<?xml version="1.0" encoding="UTF-8"?>', '<gpx version="1.1" creator="SportDharma Ecosystem" xmlns="http://www.topografix.com/GPX/1/1">'];
@@ -148,26 +149,35 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
       if (coords.length === 0) return [];
       const locs = coords.map(c => `{"lat":${c.lat},"lng":${c.lng}}`).join(',');
       try {
-        const resp = await fetch(`https://api.open-elevation.com/api/v1/lookup?locations=${locs}`);
+        const resp = await fetch(`https://api.open-elevation.com/api/v1/lookup?locations=${locs}`, { signal: AbortSignal.timeout(5000) });
         const data = await resp.json();
         return data.results.map(r => r.elevation);
       } catch (e) {
+        console.warn('Open-Elevation fallback:', e);
         return coords.map(() => 300);
       }
     };
 
     const updateElevationChart = async (coords) => {
       const elevations = await fetchElevation(coords);
-      const ctx = document.getElementById('elevation-chart').getContext('2d');
+      const canvas = document.getElementById('elevation-chart');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
       if (elevationChart) elevationChart.destroy();
       elevationChart = new Chart(ctx, {
         type: 'line',
         data: {
           labels: coords.map((_, i) => i),
-          datasets: [{ label: 'Elevación (m)', data: elevations, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.2)', fill: true, tension: 0.4, pointRadius: 0 }]
+          datasets: [{ label: 'Elevación (m)', data: elevations, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.2)', fill: true, tension: 0.4, pointRadius: 3 }]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { display: false }, y: { beginAtZero: false, grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#6ee7b7', font: { size: 10 } } } } }
       });
+    };
+
+    const addWaypointMarker = (latlng) => {
+      const marker = L.circleMarker(latlng, { radius: 8, fillColor: '#E8530E', color: '#fff', weight: 2, fillOpacity: 1 }).addTo(map);
+      marker.bindPopup(`Waypoint ${waypointMarkers.length + 1}`).openPopup();
+      waypointMarkers.push(marker);
     };
 
     const toggleMode = () => {
@@ -183,8 +193,15 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
           waypoints: [],
           routeWhileDragging: true,
           show: false,
-          lineOptions: { styles: [{ color: '#E8530E', weight: 6, opacity: 0.8 }] }
+          addWaypoints: true,
+          draggableWaypoints: true,
+          fitSelectedRoutes: true,
+          lineOptions: { styles: [{ color: '#E8530E', weight: 6, opacity: 0.8 }] },
+          createMarker: (i, wp) => {
+            return L.circleMarker(wp.latLng, { radius: 10, fillColor: '#E8530E', color: '#fff', weight: 3, fillOpacity: 1 });
+          }
         }).addTo(map);
+        
         planningRouteControl.on('routesfound', async (e) => {
           const route = e.routes[0];
           const distKm = (route.summary.totalDistance / 1000).toFixed(1);
@@ -192,11 +209,23 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
           document.getElementById('route-stats').textContent = `Distancia: ${distKm} km`;
           await updateElevationChart(coords);
         });
+
+        planningRouteControl.on('routingerror', (e) => {
+          console.error('Routing error:', e.error);
+          document.getElementById('route-stats').textContent = 'Error de routing. Servidor OSRM no disponible.';
+        });
+
         map.on('click', (e) => {
-          if (isPlanningMode) planningRouteControl.spliceWaypoints(planningRouteControl.getWaypoints().length, e.latlng);
+          if (isPlanningMode) {
+            addWaypointMarker(e.latlng);
+            planningRouteControl.spliceWaypoints(planningRouteControl.getWaypoints().length, e.latlng);
+          }
         });
       } else {
         if (planningRouteControl) { map.removeControl(planningRouteControl); planningRouteControl = null; }
+        waypointMarkers.forEach(m => map.removeLayer(m));
+        waypointMarkers = [];
+        if (elevationChart) { elevationChart.destroy(); elevationChart = null; }
         applyFilters();
       }
     };
@@ -260,8 +289,10 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
     
     document.getElementById('clear-route').addEventListener('click', () => {
       if (planningRouteControl) planningRouteControl.setWaypoints([]);
+      waypointMarkers.forEach(m => map.removeLayer(m));
+      waypointMarkers = [];
       document.getElementById('route-stats').textContent = 'Distancia: 0 km | Ascenso: 0 m';
-      if (elevationChart) elevationChart.destroy();
+      if (elevationChart) { elevationChart.destroy(); elevationChart = null; }
     });
 
     document.getElementById('export-gpx').addEventListener('click', () => {
