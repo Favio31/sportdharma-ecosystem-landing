@@ -10,17 +10,19 @@ export default defineConfig({
   },
   site: 'https://sportdharmaecosystem.com',
   output: 'static',
+  integrations: [
+    sitemap({
+      i18n: {
+        defaultLocale: 'es',
+        locales: { es: 'es', en: 'en', fr: 'fr', pt: 'pt', de: 'de', it: 'it' }
+      }
+    })
+  ],
   vite: {
     build: {
       chunkSizeWarningLimit: 5000,
     },
     plugins: [
-      sitemap({
-        i18n: {
-          defaultLocale: 'es',
-          locales: { es: 'es', en: 'en', fr: 'fr', pt: 'pt', de: 'de', it: 'it' }
-        }
-      }),
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
@@ -42,7 +44,7 @@ export default defineConfig({
           globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg}'],
           globIgnores: ['**/push-handler.js'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-          cacheId: 'sportdharma-v112',
+          cacheId: 'sportdharma-v113',
           skipWaiting: true,
           clientsClaim: true,
           cleanupOutdatedCaches: true,
