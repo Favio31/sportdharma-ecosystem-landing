@@ -319,51 +319,54 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     let travelMode = 'bike';
     const MODE_NAMES = { car: 'coche', foot: 'a pie', bike: 'bici', moto: 'moto' };
     
+    const decodePolyline6 = (str) => {
+      let i = 0, lat = 0, lng = 0, out = [];
+      const next = () => { let shift = 0, result = 0, byte; do { byte = str.charCodeAt(i++) - 63; result |= (byte & 0x1f) << shift; shift += 5; } while (byte >= 0x20); return (result & 1) ? ~(result >> 1) : (result >> 1); };
+      while (i < str.length) { lat += next(); lng += next(); out.push({ lat: lat / 1e6, lng: lng / 1e6 }); }
+      return out;
+    };
+
     const fetchRoute = async (coordinates, mode = 'bike') => {
       const signal = AbortSignal.timeout(15000);
-      const endpoint = WORKER_URL
-        ? WORKER_URL
-        : mode === 'moto'
-          ? `https://valhalla1.openstreetmap.de/route?json=${encodeURIComponent(JSON.stringify({ locations: coordinates.map(([lon, lat]) => ({ lat, lon })), costing: 'motorcycle', units: 'kilometers' }))}`
-          : `https://routing.openstreetmap.de/routed-${mode}/route/v1/${mode === 'foot' ? 'foot' : 'driving'}/${coordinates.map(p => p.join(',')).join(';')}?overview=full&geometries=geojson`;
       
-      const r = WORKER_URL
-        ? await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ coordinates, instructions: false, elevation: true, profile: `cycling-${mode}` }), signal })
-        : await fetch(endpoint, { signal });
-      
-      const body = await r.text();
-      if (!r.ok) throw new Error(`HTTP ${r.status}: ${body.slice(0, 200)}`);
-      const d = JSON.parse(body);
-      
-      let route, latlngs, meters, seconds, src;
-      if (WORKER_URL) {
-        route = d.features?.[0];
-        if (!route) throw new Error(`Sin ruta: ${body.slice(0, 200)}`);
-        latlngs = route.geometry.coordinates.map(([lng, lat, ele]) => ({ lat, lng, ele }));
-        meters = route.properties.summary.distance;
-        seconds = route.properties.summary.duration;
-        src = 'openrouteservice';
-      } else if (mode === 'moto') {
+      // Moto: siempre Valhalla
+      if (mode === 'moto') {
+        const query = { locations: coordinates.map(([lon, lat]) => ({ lat, lon })), costing: 'motorcycle', units: 'kilometers' };
+        const url = `https://valhalla1.openstreetmap.de/route?json=${encodeURIComponent(JSON.stringify(query))}`;
+        const r = await fetch(url, { signal });
+        const body = await r.text();
+        if (!r.ok) throw new Error(`HTTP ${r.status}: ${body.slice(0, 200)}`);
+        const d = JSON.parse(body);
         if (!d.trip?.legs) throw new Error(`Sin ruta Valhalla: ${body.slice(0, 200)}`);
-        const decodePolyline6 = (str) => {
-          let i = 0, lat = 0, lng = 0, out = [];
-          const next = () => { let shift = 0, result = 0, byte; do { byte = str.charCodeAt(i++) - 63; result |= (byte & 0x1f) << shift; shift += 5; } while (byte >= 0x20); return (result & 1) ? ~(result >> 1) : (result >> 1); };
-          while (i < str.length) { lat += next(); lng += next(); out.push({ lat: lat / 1e6, lng: lng / 1e6 }); }
-          return out;
-        };
-        latlngs = d.trip.legs.flatMap(leg => decodePolyline6(leg.shape));
-        meters = d.trip.summary.length * 1000;
-        seconds = d.trip.summary.time;
-        src = 'Valhalla';
-      } else {
-        route = d.routes?.[0];
-        if (!route) throw new Error(`NoRoute`);
-        latlngs = route.geometry.coordinates.map(([lng, lat]) => ({ lat, lng }));
-        meters = route.distance;
-        seconds = route.duration;
-        src = 'OSRM FOSSGIS';
+        const latlngs = d.trip.legs.flatMap(leg => decodePolyline6(leg.shape));
+        return { latlngs, meters: d.trip.summary.length * 1000, seconds: d.trip.summary.time, src: 'Valhalla (moto)' };
       }
-      return { latlngs, meters, seconds, src };
+      
+      // Coche, bici, pie: OSRM FOSSGIS con fallback a coche
+      const osrmEndpoint = (m) => `https://routing.openstreetmap.de/routed-${m}/route/v1/driving/${coordinates.map(p => p.join(',')).join(';')}?overview=full&geometries=geojson`;
+      
+      const tryOsrm = async (m) => {
+        const r = await fetch(osrmEndpoint(m), { signal });
+        const body = await r.text();
+        if (!r.ok) throw new Error(`HTTP ${r.status}: ${body.slice(0, 200)}`);
+        const d = JSON.parse(body);
+        const route = d.routes?.[0];
+        if (!route) throw new Error('NoRoute');
+        const latlngs = route.geometry.coordinates.map(([lng, lat]) => ({ lat, lng }));
+        return { latlngs, meters: route.distance, seconds: route.duration };
+      };
+      
+      try {
+        const result = await tryOsrm(mode);
+        return { ...result, src: `OSRM FOSSGIS (${mode})` };
+      } catch (e) {
+        // Si es bici o pie y falló, reintentar con coche
+        if ((mode === 'bike' || mode === 'foot') && /NoRoute|HTTP 4/.test(e.message)) {
+          const result = await tryOsrm('car');
+          return { ...result, src: `OSRM FOSSGIS (alternativa coche para ${mode})` };
+        }
+        throw e;
+      }
     };
 
     const calculateRoute = async () => {
