@@ -1,0 +1,14 @@
+# Dependencias
+/node_modules/
+
+# Estado local de Wrangler (cache, KV, sqlite)
+/.wrangler/
+
+# Infraestructura Cloudflare local (la ORS_KEY viaja solo por wrangler secret)
+/wrangler.toml
+/worker.js
+
+# Sistema y logs
+.DS_Store
+*.log
+npm-debug.log*
