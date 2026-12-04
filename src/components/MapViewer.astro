@@ -568,6 +568,15 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         if (kind === 'from') debFrom = t; else debTo = t;
       });
     };
+    document.getElementById('hide-panel').addEventListener('click', () => {
+      const panel = document.getElementById('side-panel');
+      const btn = document.getElementById('hide-panel');
+      const isHidden = panel.classList.toggle('panel-hidden');
+      btn.classList.toggle('panel-moved', isHidden);
+      btn.innerHTML = isHidden
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>';
+    });
     wireSearch('from-input', 'from-suggest', 'from');
     wireSearch('to-input', 'to-suggest', 'to');
 
@@ -622,3 +631,16 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
   const io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) { initVisor(e.target); io.unobserve(e.target); } }); }, { rootMargin: '200px' });
   document.querySelectorAll('[data-sde-visor]').forEach((el) => io.observe(el));
 </script>
+
+<style>
+  #side-panel.panel-hidden {
+    transform: translateX(-100%);
+  }
+  #hide-panel {
+    transition: left 0.3s ease;
+  }
+  #side-panel.panel-hidden ~ #hide-panel,
+  #hide-panel.panel-moved {
+    left: 0 !important;
+  }
+</style>
