@@ -305,37 +305,66 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       }
     };
 
+    const decodePolyline6 = (str) => {
+      let lat = 0, lng = 0, i = 0, out = [];
+      while (i < str.length) {
+        let shift = 0, result = 0, byte;
+        do { byte = str.charCodeAt(i++) - 63; result |= (byte & 0x1f) << shift; shift += 5; } while (byte >= 0x20);
+        const deltaLat = ((result & 1) ? ~(result >> 1) : (result >> 1)); lat += deltaLat;
+        shift = 0; result = 0;
+        do { byte = str.charCodeAt(i++) - 63; result |= (byte & 0x1f) << shift; shift += 5; } while (byte >= 0x20);
+        const deltaLng = ((result & 1) ? ~(result >> 1) : (result >> 1)); lng += deltaLng;
+        out.push({ lat: lat / 1e6, lng: lng / 1e6 });
+      }
+      return out;
+    };
+
     const calculateRoute = async () => {
       if (!origin || !destination) { alert('Elige origen y destino de la lista.'); return; }
       const seq = [origin, ...waypoints, destination];
       document.getElementById('route-stats').textContent = 'Calculando ruta...';
       let latlngs = null, distKm = null, durH = null, src = '';
+      const coordStr = seq.map(c => `${c.lng},${c.lat}`).join(';');
       try {
-        const body = { locations: seq.map(c => ({ lat: c.lat, lon: c.lng })), costing: 'bicycle', units: 'kilometers', shape_format: 'geojson' };
-        const r = await fetch('https://valhalla1.openstreetmap.de/route', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-        const data = await r.json();
-        const leg = data.trip.legs[0];
-        latlngs = leg.shape.geometry.coordinates.map(([lng, lat]) => ({ lat, lng }));
-        distKm = data.trip.summary.total_distance.toFixed(1);
-        durH = (data.trip.summary.total_time / 3600).toFixed(1);
-        src = 'Valhalla';
+        const r = await fetch(`https://router.project-osrm.org/route/v1/cycling/${coordStr}?overview=full&geometries=geojson`);
+        if (!r.ok) throw new Error(`OSRM status ${r.status}`);
+        const d = await r.json();
+        if (d.code !== 'Ok' || !d.routes?.length) throw new Error(`OSRM code=${d.code}`);
+        const route = d.routes[0];
+        latlngs = route.geometry.coordinates.map(([lng, lat]) => ({ lat, lng }));
+        distKm = (route.distance / 1000).toFixed(1);
+        durH = (route.duration / 3600).toFixed(1);
+        src = 'OSRM';
+        console.log('Ruta OSRM OK:', distKm, 'km');
       } catch (e) {
-        console.warn('Valhalla falló, probando OSRM:', e);
+        console.warn('OSRM oficial falló:', e);
         try {
-          const coordStr = seq.map(c => `${c.lng},${c.lat}`).join(';');
           const r2 = await fetch(`https://routing.openstreetmap.de/routed-bike/route/v1/driving/${coordStr}?overview=full&geometries=geojson`);
           const d2 = await r2.json();
           const route = d2.routes[0];
           latlngs = route.geometry.coordinates.map(([lng, lat]) => ({ lat, lng }));
           distKm = (route.distance / 1000).toFixed(1);
           durH = (route.duration / 3600).toFixed(1);
-          src = 'OSRM';
+          src = 'OSRM-DE';
+          console.log('Ruta OSRM-DE OK:', distKm, 'km');
         } catch (e2) {
-          console.warn('OSRM falló, línea recta:', e2);
-          latlngs = densify(seq.map(c => ({ lat: c.lat, lng: c.lng })));
-          distKm = turf.length(turf.lineString(latlngs.map(p => [p.lng, p.lat])), { units: 'kilometers' }).toFixed(1);
-          durH = (distKm / 15).toFixed(1);
-          src = 'recta';
+          console.warn('OSRM-DE falló, probando Valhalla:', e2);
+          try {
+            const body = { locations: seq.map(c => ({ lat: c.lat, lon: c.lng })), costing: 'bicycle', units: 'kilometers' };
+            const r3 = await fetch('https://valhalla1.openstreetmap.de/route', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+            const d3 = await r3.json();
+            latlngs = decodePolyline6(d3.trip.legs[0].shape);
+            distKm = d3.trip.summary.length.toFixed(1);
+            durH = (d3.trip.summary.time / 3600).toFixed(1);
+            src = 'Valhalla';
+            console.log('Ruta Valhalla OK:', distKm, 'km');
+          } catch (e3) {
+            console.warn('Valhalla falló, línea recta:', e3);
+            latlngs = densify(seq.map(c => ({ lat: c.lat, lng: c.lng })));
+            distKm = turf.length(turf.lineString(latlngs.map(p => [p.lng, p.lat])), { units: 'kilometers' }).toFixed(1);
+            durH = (distKm / 15).toFixed(1);
+            src = 'recta';
+          }
         }
       }
       const withEle = await buildElevationProfile(latlngs);
