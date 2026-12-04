@@ -1,0 +1,46 @@
+---
+import LanguageSelector from '../components/LanguageSelector.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils.js';
+import '../styles/global.css';
+import SWRegister from '../components/SWRegister.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const canonical = new URL(Astro.url.pathname, Astro.site ? Astro.site.href : 'https://sportdharmaecosystem.com');
+
+interface Props { 
+  title: string;
+  description?: string;
+}
+
+const props = Astro.props as Props;
+const title = props.title;
+const description = props.description || t("meta.description");
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" type="image/jpeg" href="/logo.jpg?v=2" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="canonical" href={canonical.href} />
+    <meta name="description" content={description} />
+    <script is:inline>
+      (function () {
+        var theme = localStorage.getItem('theme') || 'system';
+        var dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+  </head>
+  <body class="bg-[#022c22] text-slate-100 flex flex-col h-screen overflow-hidden">
+    <div class="absolute top-2 right-2 z-50">
+      <LanguageSelector {lang} />
+    </div>
+    <slot />
+    <SWRegister />
+  </body>
+</html>

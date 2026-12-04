@@ -1,5 +1,5 @@
 ---
-import Layout from '../../../layouts/Layout.astro';
+import VisorLayout from '../../../layouts/VisorLayout.astro';
 import MapViewer from '../../../components/MapViewer.astro';
 import { useTranslations } from '../../../i18n/utils.js';
 
@@ -32,23 +32,16 @@ const exportLabels = JSON.stringify({
 });
 ---
 
-<Layout lang={lang} title={t('home.visor.page_title')}>
-  <main class="py-6 px-4 md:px-8 bg-[#022c22]">
-    <div class="max-w-6xl mx-auto mb-6">
-      <p class="text-emerald-400 font-mono text-xs uppercase tracking-[0.35em] mb-2">&#9654; {t('home.visor.label')}</p>
-      <h1 class="text-3xl md:text-4xl font-bold text-white mb-2 tracking-tight">{t('home.visor.title')}</h1>
-      <p class="text-emerald-200/70 text-base max-w-2xl">{t('home.visor.desc')}</p>
-    </div>
-    <div class="max-w-6xl mx-auto isolate" style="height: calc(100vh - 260px);">
-      <MapViewer 
-        lang={lang} 
-        layer_osm={t('home.visor.layer_osm')} 
-        layer_cycle={t('home.visor.layer_cycle')} 
-        layer_hike={t('home.visor.layer_hike')} 
-        layer_cyclosm={t('home.visor.layer_cyclosm')} 
-        filterLabels={filterLabels} 
-        exportLabels={exportLabels} 
-      />
-    </div>
-  </main>
-</Layout>
+<VisorLayout lang={lang} title={t('home.visor.page_title')}>
+  <div class="relative w-full h-screen">
+    <MapViewer 
+      lang={lang} 
+      layer_osm={t('home.visor.layer_osm')} 
+      layer_cycle={t('home.visor.layer_cycle')} 
+      layer_hike={t('home.visor.layer_hike')} 
+      layer_cyclosm={t('home.visor.layer_cyclosm')} 
+      filterLabels={filterLabels} 
+      exportLabels={exportLabels} 
+    />
+  </div>
+</VisorLayout>
