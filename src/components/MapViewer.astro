@@ -11,7 +11,10 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 ---
 
 <div data-sde-visor data-labels={labels} data-filters={filterLabels} data-export={exportLabels} class="relative w-full h-full">
-  <aside class="absolute left-0 top-0 bottom-0 w-80 bg-[#022c22]/95 backdrop-blur-md border-r border-emerald-400/30 z-20 flex flex-col overflow-y-auto">
+  <aside id="side-panel" class="absolute left-0 top-0 bottom-0 w-80 bg-[#022c22]/95 backdrop-blur-md border-r border-emerald-400/30 z-20 flex flex-col overflow-y-auto transition-transform duration-300">
+        <button id="hide-panel" class="absolute top-2 right-2 w-7 h-7 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center justify-center" title="Ocultar panel">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 4h6v6h-6z"/><path d="M14 4h6v6h-6z"/><path d="M4 14h6v6h-6z"/><path d="M17 14v6"/><path d="M14 17h6"/></svg>
+        </button>
     <div class="p-3 border-b border-emerald-400/30">
       <button id="toggle-mode" class="w-full px-3 py-2 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-2">Activar Modo Planificación</button>
 
@@ -48,16 +51,16 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 
       <div id="planning-panel" class="hidden">
         <div class="flex gap-1 mb-2">
-          <button type="button" data-mode="car" class="mode-btn flex-1 p-1.5 rounded bg-emerald-950/40 border border-emerald-400/20 text-slate-400 hover:text-slate-300 transition-colors" title="Coche">
+          <button type="button" data-mode="car" class="mode-btn flex-1 p-1.5 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 hover:text-emerald-300 transition-colors" title="Coche">
             <svg class="w-5 h-5 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/></svg>
           </button>
-          <button type="button" data-mode="foot" class="mode-btn flex-1 p-1.5 rounded bg-emerald-950/40 border border-emerald-400/20 text-slate-400 hover:text-slate-300 transition-colors" title="A pie">
+          <button type="button" data-mode="foot" class="mode-btn flex-1 p-1.5 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 hover:text-emerald-300 transition-colors" title="A pie">
             <svg class="w-5 h-5 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M11 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M7 21l3 -4"/><path d="M16 21l-2 -4l-3 -3l1 -6"/><path d="M6 12l2 -3l4 -1l3 3l3 1"/></svg>
           </button>
-          <button type="button" data-mode="bike" class="mode-btn flex-1 p-1.5 rounded bg-emerald-400/20 border border-emerald-400/40 text-slate-400 ring-2 ring-emerald-400 hover:text-slate-300 transition-colors" title="Bicicleta">
+          <button type="button" data-mode="bike" class="mode-btn flex-1 p-1.5 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-400 ring-2 ring-emerald-400 hover:text-emerald-300 transition-colors" title="Bicicleta">
             <svg class="w-5 h-5 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 18a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M16 18a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M12 19v-4l-3 -3l5 -4l2 3h3"/><path d="M13.007 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg>
           </button>
-          <button type="button" data-mode="moto" class="mode-btn flex-1 p-1.5 rounded bg-emerald-950/40 border border-emerald-400/20 text-slate-400 hover:text-slate-300 transition-colors" title="Moto">
+          <button type="button" data-mode="moto" class="mode-btn flex-1 p-1.5 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 hover:text-emerald-300 transition-colors" title="Moto">
             <svg class="w-5 h-5 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M16 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M7.5 14h5l4 -4h-10.5m1.5 4l4 -4"/><path d="M13 6h2l1.5 3l2 4"/></svg>
           </button>
         </div>
@@ -377,6 +380,39 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       }
     };
 
+        const loadFixedRoutes = async () => {
+      const routeFiles = [
+        'la-lp-001.geojson', 'la-lp-002.geojson', 'la-vte-001.geojson',
+        'bo-che-001.geojson', 'bo-lp-001.geojson', 'eu-ev6-001.geojson',
+        'es-cs-001.geojson', 'ar-r40-001.geojson', 'cl-ca-001.geojson',
+        'vn-hcm-001.geojson', 'vn-md-001.geojson'
+      ];
+      
+      const routes = [];
+      for (const file of routeFiles) {
+        try {
+          const r = await fetch(`/rutas/${file}`);
+          if (r.ok) {
+            const data = await r.json();
+            const line = data.features.find(f => f.geometry.type === 'LineString');
+            if (line) {
+              routes.push({
+                id: file.replace('.geojson', ''),
+                name: line.properties.name || file,
+                distance: line.properties.distance_km || 0,
+                difficulty: line.properties.difficulty || 'medium',
+                surface: line.properties.surface || 'mixed',
+                geometry: line.geometry
+              });
+            }
+          }
+        } catch (e) {
+          console.warn(`No se pudo cargar ${file}:`, e);
+        }
+      }
+      
+      return routes;
+    };
     const calculateRoute = async () => {
       if (!origin || !destination) { alert('Elige origen y destino de la lista.'); return; }
       const stats = document.getElementById('route-stats');
