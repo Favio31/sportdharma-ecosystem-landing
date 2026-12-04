@@ -1,7 +1,5 @@
 ---
 import 'leaflet/dist/leaflet.css';
-import 'leaflet-draw/dist/leaflet.draw.css';
-import 'leaflet-routing-machine/dist/leaflet-routing-machine.css';
 
 const { lang, layer_osm = 'OpenStreetMap', layer_cycle = 'Ciclorutas', layer_hike = 'Senderos', layer_cyclosm = 'CyclOSM', filterLabels = '{}', exportLabels = '{}' } = Astro.props;
 const labels = JSON.stringify({ osm: layer_osm, cycle: layer_cycle, hike: layer_hike, cyclosm: layer_cyclosm });
@@ -9,13 +7,14 @@ const fl = JSON.parse(filterLabels);
 const ex = JSON.parse(exportLabels);
 const btn = 'filter-btn px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors';
 const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs hover:bg-emerald-400 hover:text-[#022c22] transition-colors';
+const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emerald-400/30 text-emerald-200 font-mono text-xs mb-1 placeholder:text-emerald-400/40 focus:outline-none focus:border-emerald-400';
 ---
 
-<div data-sde-visor data-labels={labels} data-filters={filterLabels} data-export={exportLabels} class="relative h-full w-full rounded-2xl border border-emerald-400/50 overflow-hidden shadow-[0_0_35px_rgba(16,185,129,0.4)] isolate">
-  <aside class="absolute top-0 left-0 bottom-0 w-80 bg-[#022c22]/95 backdrop-blur-md border-r border-emerald-400/30 z-[1000] overflow-y-auto flex flex-col">
+<div data-sde-visor data-labels={labels} data-filters={filterLabels} data-export={exportLabels} class="relative h-full w-full rounded-2xl border border-emerald-400/50 overflow-hidden shadow-[0_0_35px_rgba(16,185,129,0.4)] isolate flex flex-col md:flex-row bg-[#022c22]">
+  <aside class="w-full md:w-80 max-h-[45vh] md:max-h-none overflow-y-auto bg-[#022c22]/95 backdrop-blur-md border-b md:border-b-0 md:border-r border-emerald-400/30 z-10 flex flex-col">
     <div class="p-5 border-b border-emerald-400/30">
       <button id="toggle-mode" class="w-full px-3 py-2 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-4">Activar Modo Planificación</button>
-      
+
       <div id="explore-panel">
         <div class="mb-4">
           <label class="font-mono text-emerald-400 text-xs uppercase tracking-wider block mb-2">{fl.difficulty}</label>
@@ -48,12 +47,17 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
       </div>
 
       <div id="planning-panel" class="hidden">
-        <p class="font-mono text-emerald-400/80 text-xs mb-3">Haz clic en el mapa para añadir puntos de ruta.</p>
-        <div id="route-stats" class="font-mono text-emerald-300 text-sm mb-3 p-2 bg-emerald-950/40 rounded border border-emerald-400/20">
-          Distancia: 0 km | Ascenso: 0 m
-        </div>
+        <label class="font-mono text-emerald-400 text-xs uppercase tracking-wider block mb-1">Desde</label>
+        <input id="from-input" type="text" class={inputCls} placeholder="Escribe y elige el origen" autocomplete="off" />
+        <div id="from-suggest" class="hidden mb-2 rounded border border-emerald-400/30 bg-[#022c22] max-h-32 overflow-y-auto"></div>
+        <label class="font-mono text-emerald-400 text-xs uppercase tracking-wider block mb-1">Hasta</label>
+        <input id="to-input" type="text" class={inputCls} placeholder="Escribe y elige el destino" autocomplete="off" />
+        <div id="to-suggest" class="hidden mb-2 rounded border border-emerald-400/30 bg-[#022c22] max-h-32 overflow-y-auto"></div>
+        <div id="points-status" class="font-mono text-emerald-400/70 text-[10px] mb-2">Origen: — | Destino: —</div>
+        <button id="calc-route" class="w-full px-3 py-2 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-2">Calcular Ruta</button>
+        <div id="route-stats" class="font-mono text-emerald-300 text-sm mb-3 p-2 bg-emerald-950/40 rounded border border-emerald-400/20">Distancia: 0 km | Ascenso: 0 m</div>
         <button id="clear-route" class="w-full px-3 py-2 rounded bg-red-400/10 border border-red-400/30 text-red-300 font-mono text-xs uppercase tracking-wider hover:bg-red-400 hover:text-[#022c22] transition-colors mb-2">Limpiar Ruta</button>
-        <div class="h-32 mt-2"><canvas id="elevation-chart"></canvas></div>
+        <div class="h-32 mt-2 border border-emerald-400/20 rounded"><canvas id="elevation-chart"></canvas></div>
       </div>
     </div>
 
@@ -74,14 +78,17 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
       <p id="route-count" class="font-mono text-emerald-400/60 text-xs mt-3"></p>
     </div>
   </aside>
-  <div id="map" class="absolute inset-0 left-80"></div>
-</div>
+
+  <div id="map" class="flex-1 h-[55vh] md:h-full w-full relative z-0">
+    
+  </div>
 
 <script>
   import L from 'leaflet';
-  import 'leaflet-draw';
-  import 'leaflet-routing-machine';
+  import hotline from 'leaflet-hotline';
+  import * as turf from '@turf/turf';
   import Chart from 'chart.js/auto';
+  hotline(L);
 
   const initVisor = async (el) => {
     if (el.dataset.ready) return;
@@ -89,10 +96,10 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
     const labels = JSON.parse(el.dataset.labels);
     const fl = JSON.parse(el.dataset.filters);
     const ex = JSON.parse(el.dataset.export);
-    
+
     const res = await fetch('/data/routes/la-lp-001.geojson');
     const routeData = await res.json();
-    
+
     const map = L.map('map', { scrollWheelZoom: true }).setView([19.8856, 102.1347], 10);
     const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' });
     const cyclosm = L.tileLayer('https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png', { maxZoom: 20, attribution: '&copy; CyclOSM' });
@@ -101,6 +108,30 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
     const hikeLayer = L.tileLayer('https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png', { maxZoom: 18, attribution: wt });
     osm.addTo(map);
     L.control.layers({ [labels.osm]: osm, [labels.cyclosm]: cyclosm }, { [labels.cycle]: cycleLayer, [labels.hike]: hikeLayer }, { position: 'topright' }).addTo(map);
+    const LocateControl = L.Control.extend({
+      options: { position: 'bottomright' },
+      onAdd: () => {
+        const btn = L.DomUtil.create('button', 'leaflet-control-locate');
+        btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
+        btn.style.cssText = 'width:36px;height:36px;background:#fff;border:2px solid #10b981;border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;';
+        btn.title = 'Mi ubicación';
+        btn.addEventListener('click', () => {
+          if (!navigator.geolocation) { alert('Geolocalización no disponible'); return; }
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              const { latitude, longitude } = pos.coords;
+              map.setView([latitude, longitude], 14);
+              L.circleMarker([latitude, longitude], { radius: 8, fillColor: '#3b82f6', color: '#fff', weight: 2, fillOpacity: 1 }).addTo(markersLayer).bindPopup('Tu ubicación').openPopup();
+            },
+            (err) => { alert('No se pudo obtener ubicación: ' + err.message); },
+            { enableHighAccuracy: true, timeout: 10000 }
+          );
+        });
+        L.DomEvent.disableClickPropagation(btn);
+        return btn;
+      }
+    });
+    map.addControl(new LocateControl());
 
     const routeLayer = L.geoJSON(null).addTo(map);
     const filters = { difficulty: 'all', surface: 'all', distance: 'all' };
@@ -108,21 +139,81 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
     const routeCountEl = document.getElementById('route-count');
     let filteredFeatures = [];
     let isPlanningMode = false;
-    let planningRouteControl = null;
     let elevationChart = null;
+    let origin = null;
+    let destination = null;
+    let waypoints = [];
+    let plannedLine = null;
+    let plannedCoords = [];
+    let markersLayer = L.layerGroup().addTo(map);
 
-    const geoJSONtoGPX = (features, isPlanned = false, plannedCoords = null) => {
-      const gpx = ['<?xml version="1.0" encoding="UTF-8"?>', '<gpx version="1.1" creator="SportDharma Ecosystem" xmlns="http://www.topografix.com/GPX/1/1">'];
-      gpx.push('<trk><name>SportDharma Route</name><trkseg>');
-      if (isPlanned && plannedCoords) {
-        plannedCoords.forEach(c => gpx.push(String.fromCharCode(60) + 'trkpt lat="' + c.lat + '" lon="' + c.lng + '"' + String.fromCharCode(62) + String.fromCharCode(60) + '/trkpt' + String.fromCharCode(62)));
-      } else {
-        features.forEach(f => {
-          if (f.geometry.type === 'LineString') {
-            f.geometry.coordinates.forEach(([lng, lat]) => gpx.push(<trkpt lat="" lon=""></trkpt>));
-          }
-        });
+    const tileCache = new Map();
+    const TILE = 256;
+    const llToTile = (lat, lng, z) => {
+      const n = Math.pow(2, z);
+      const x = Math.floor((lng + 180) / 360 * n);
+      const latRad = lat * Math.PI / 180;
+      const y = Math.floor((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * n);
+      return { x, y, z };
+    };
+    const getTileCanvas = async (z, x, y) => {
+      const key = `${z}/${x}/${y}`;
+      if (tileCache.has(key)) return tileCache.get(key);
+      const r = await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`);
+      const blob = await r.blob();
+      const bmp = await createImageBitmap(blob);
+      const c = document.createElement('canvas'); c.width = TILE; c.height = TILE;
+      c.getContext('2d').drawImage(bmp, 0, 0);
+      tileCache.set(key, c);
+      return c;
+    };
+    const elevationAt = async (lat, lng, z = 11) => {
+      const { x, y } = llToTile(lat, lng, z);
+      const n = Math.pow(2, z);
+      const fracX = ((lng + 180) / 360 * n) - x;
+      const latRad = lat * Math.PI / 180;
+      const fracY = ((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * n) - y;
+      const px = Math.min(TILE - 1, Math.floor(fracX * TILE));
+      const py = Math.min(TILE - 1, Math.floor(fracY * TILE));
+      try {
+        const c = await getTileCanvas(z, x, y);
+        const d = c.getContext('2d').getImageData(px, py, 1, 1).data;
+        return Math.round((d[0] * 256 + d[1] + d[2] / 256) - 32768);
+      } catch (e) { return 0; }
+    };
+    const densify = (pts, n = 90) => {
+      if (pts.length < 2) return pts;
+      const ln = turf.lineString(pts.map(p => [p.lng, p.lat]));
+      const total = turf.length(ln, { units: 'kilometers' });
+      const out = [];
+      for (let i = 0; i <= n; i++) {
+        const pt = turf.along(ln, (total * i) / n, { units: 'kilometers' });
+        out.push({ lat: pt.geometry.coordinates[1], lng: pt.geometry.coordinates[0] });
       }
+      return out;
+    };
+    const sampleLine = (pts, maxPts = 100) => {
+      if (pts.length <= maxPts) return pts;
+      const step = Math.ceil(pts.length / maxPts);
+      return pts.filter((_, i) => i % step === 0);
+    };
+
+    const makeMarker = (latlng, color, label) => {
+      const m = L.circleMarker(latlng, { radius: 10, fillColor: color, color: '#fff', weight: 3, fillOpacity: 1 }).addTo(markersLayer);
+      m.bindPopup(`<strong>${label}</strong>`);
+      return m;
+    };
+
+    const updateStatus = () => {
+      const o = origin ? origin.name : '—';
+      const d = destination ? destination.name : '—';
+      document.getElementById('points-status').textContent = `Origen: ${o} | Destino: ${d}`;
+    };
+
+    const geoJSONtoGPX = (coords, name) => {
+      const gpx = ['<?xml version="1.0" encoding="UTF-8"?>', '<gpx version="1.1" creator="SportDharma Ecosystem" xmlns="http://www.topografix.com/GPX/1/1">'];
+      gpx.push(`<trk><name>${name}</name><trkseg>`);
+      coords.forEach(c => gpx.push(`<trkpt lat="${c.lat}" lon="${c.lng}"><ele>${c.ele || 0}</ele></trkpt>`));
       gpx.push('</trkseg></trk></gpx>');
       return gpx.join('\n');
     };
@@ -144,30 +235,160 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
       } else { downloadGPX(gpxContent, filename); }
     };
 
-    const fetchElevation = async (coords) => {
-      if (coords.length === 0) return [];
-      const locations = coords.map(c => {"lat":,"lng":}).join(',');
-      try {
-        const res = await fetch(https://api.open-elevation.com/api/v1/lookup?locations=);
-        const data = await res.json();
-        return data.results.map(r => r.elevation);
-      } catch (e) {
-        return coords.map(() => 300);
-      }
+    const geocodeSearch = async (query) => {
+      const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&addressdetails=1&q=${encodeURIComponent(query)}`;
+      const r = await fetch(url, { headers: { 'Accept-Language': 'es,en' } });
+      return await r.json();
     };
 
-    const updateElevationChart = async (coords) => {
-      const elevations = await fetchElevation(coords);
-      const ctx = document.getElementById('elevation-chart').getContext('2d');
+    // Una sola confirmación: elegir la sugerencia asigna el punto y ya está.
+    const pickPlace = (item, kind) => {
+      const lat = parseFloat(item.lat), lng = parseFloat(item.lon);
+      const name = item.display_name.split(',')[0];
+      const place = { lat, lng, name };
+      if (kind === 'from') { origin = place; document.getElementById('from-input').value = name; makeMarker({ lat, lng }, '#10b981', `Desde: ${name}`); }
+      else { destination = place; document.getElementById('to-input').value = name; makeMarker({ lat, lng }, '#ef4444', `Hasta: ${name}`); }
+      updateStatus();
+    };
+
+    const renderSuggestions = (container, results, kind) => {
+      container.innerHTML = '';
+      container.classList.remove('hidden');
+      results.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'px-3 py-2 text-emerald-200 font-mono text-xs cursor-pointer hover:bg-emerald-400/20 border-b border-emerald-400/10';
+        div.textContent = item.display_name;
+        div.addEventListener('click', () => { container.classList.add('hidden'); pickPlace(item, kind); });
+        container.appendChild(div);
+      });
+    };
+
+    const updateElevationChart = (coords) => {
+      const elevations = coords.map(c => c.ele || 0);
+      const canvas = document.getElementById('elevation-chart');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
       if (elevationChart) elevationChart.destroy();
       elevationChart = new Chart(ctx, {
         type: 'line',
         data: {
           labels: coords.map((_, i) => i),
-          datasets: [{ label: 'Elevación (m)', data: elevations, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.2)', fill: true, tension: 0.4, pointRadius: 0 }]
+          datasets: [{ label: 'Elevación (m)', data: elevations, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.2)', fill: true, tension: 0.3, pointRadius: 0 }]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { display: false }, y: { beginAtZero: false, grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#6ee7b7', font: { size: 10 } } } } }
       });
+    };
+
+    const computeAscent = (coords) => {
+      let asc = 0;
+      for (let i = 1; i < coords.length; i++) { const d = (coords[i].ele || 0) - (coords[i-1].ele || 0); if (d > 0) asc += d; }
+      return Math.round(asc);
+    };
+
+    const buildElevationProfile = async (latlngs) => {
+      const sampled = sampleLine(latlngs);
+      return await Promise.all(sampled.map(async (p) => { const ele = await elevationAt(p.lat, p.lng); return { lat: p.lat, lng: p.lng, ele }; }));
+    };
+
+    // Línea coloreada por elevación con Leaflet.hotline (BSD-2).
+    const drawHotline = (withEle, dashed) => {
+      if (plannedLine) map.removeLayer(plannedLine);
+      const eles = withEle.map(c => c.ele);
+      const min = Math.min(...eles), max = Math.max(...eles);
+      if (max > min) {
+        plannedLine = L.hotline(withEle.map(c => [c.lat, c.lng, c.ele]), {
+          min, max, weight: 7, outlineColor: '#022c22', outlineWidth: 1,
+          palette: { 0.0: '#10b981', 0.5: '#f59e0b', 1.0: '#ef4444' }
+        }).addTo(map);
+      } else {
+        plannedLine = L.polyline(withEle.map(c => [c.lat, c.lng]), { color: '#E8530E', weight: 6, opacity: 0.85, dashArray: dashed ? '6 6' : null }).addTo(map);
+      }
+    };
+
+    const decodePolyline6 = (str) => {
+      let lat = 0, lng = 0, i = 0, out = [];
+      while (i < str.length) {
+        let shift = 0, result = 0, byte;
+        do { byte = str.charCodeAt(i++) - 63; result |= (byte & 0x1f) << shift; shift += 5; } while (byte >= 0x20);
+        const deltaLat = ((result & 1) ? ~(result >> 1) : (result >> 1)); lat += deltaLat;
+        shift = 0; result = 0;
+        do { byte = str.charCodeAt(i++) - 63; result |= (byte & 0x1f) << shift; shift += 5; } while (byte >= 0x20);
+        const deltaLng = ((result & 1) ? ~(result >> 1) : (result >> 1)); lng += deltaLng;
+        out.push({ lat: lat / 1e6, lng: lng / 1e6 });
+      }
+      return out;
+    };
+
+    const calculateRoute = async () => {
+      if (!origin || !destination) { alert('Elige origen y destino de la lista.'); return; }
+      const seq = [origin, ...waypoints, destination];
+      document.getElementById('route-stats').textContent = 'Calculando ruta...';
+      let latlngs = null, distKm = null, durH = null, src = '';
+      const coordStr = seq.map(c => `${c.lng},${c.lat}`).join(';');
+      try {
+        const r = await fetch(`https://router.project-osrm.org/route/v1/cycling/${coordStr}?overview=full&geometries=geojson`);
+        if (!r.ok) throw new Error(`OSRM status ${r.status}`);
+        const d = await r.json();
+        if (d.code !== 'Ok' || !d.routes?.length) throw new Error(`OSRM code=${d.code}`);
+        const route = d.routes[0];
+        latlngs = route.geometry.coordinates.map(([lng, lat]) => ({ lat, lng }));
+        distKm = (route.distance / 1000).toFixed(1);
+        durH = (route.duration / 3600).toFixed(1);
+        src = 'OSRM';
+        console.log('Ruta OSRM OK:', distKm, 'km');
+      } catch (e) {
+        console.warn('OSRM oficial falló:', e);
+        try {
+          const r2 = await fetch(`https://routing.openstreetmap.de/routed-bike/route/v1/driving/${coordStr}?overview=full&geometries=geojson`);
+          const d2 = await r2.json();
+          const route = d2.routes[0];
+          latlngs = route.geometry.coordinates.map(([lng, lat]) => ({ lat, lng }));
+          distKm = (route.distance / 1000).toFixed(1);
+          durH = (route.duration / 3600).toFixed(1);
+          src = 'OSRM-DE';
+          console.log('Ruta OSRM-DE OK:', distKm, 'km');
+        } catch (e2) {
+          console.warn('OSRM-DE falló, probando Valhalla:', e2);
+          try {
+            const body = { locations: seq.map(c => ({ lat: c.lat, lon: c.lng })), costing: 'bicycle', units: 'kilometers' };
+            const r3 = await fetch('https://valhalla1.openstreetmap.de/route', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+            const d3 = await r3.json();
+            latlngs = decodePolyline6(d3.trip.legs[0].shape);
+            distKm = d3.trip.summary.length.toFixed(1);
+            durH = (d3.trip.summary.time / 3600).toFixed(1);
+            src = 'Valhalla';
+            console.log('Ruta Valhalla OK:', distKm, 'km');
+          } catch (e3) {
+            console.warn('Valhalla falló, línea recta:', e3);
+            latlngs = densify(seq.map(c => ({ lat: c.lat, lng: c.lng })));
+            distKm = turf.length(turf.lineString(latlngs.map(p => [p.lng, p.lat])), { units: 'kilometers' }).toFixed(1);
+            durH = (distKm / 15).toFixed(1);
+            src = 'recta';
+          }
+        }
+      }
+      const withEle = await buildElevationProfile(latlngs);
+      plannedCoords = withEle;
+      drawHotline(withEle, src === 'recta');
+      const asc = computeAscent(withEle);
+      document.getElementById('route-stats').textContent = `Distancia: ${distKm} km | Ascenso: ${asc} m | Tiempo: ${durH} h (${src})`;
+      map.fitBounds(L.latLngBounds(withEle.map(c => [c.lat, c.lng])), { padding: [50, 50] });
+      updateElevationChart(withEle);
+    };
+    const autoFillOriginFromLocation = () => {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude, lng = pos.coords.longitude;
+          origin = { lat, lng, name: 'Mi ubicación' };
+          document.getElementById('from-input').value = 'Mi ubicación';
+          makeMarker({ lat, lng }, '#10b981', 'Desde: Mi ubicación');
+          map.setView([lat, lng], 13);
+          updateStatus();
+        },
+        () => { document.getElementById('from-input').placeholder = 'Escribe y elige el origen'; },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
     };
 
     const toggleMode = () => {
@@ -176,29 +397,19 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
       document.getElementById('planning-panel').classList.toggle('hidden', !isPlanningMode);
       document.getElementById('route-list-panel').classList.toggle('hidden', isPlanningMode);
       document.getElementById('toggle-mode').textContent = isPlanningMode ? 'Volver a Modo Explorar' : 'Activar Modo Planificación';
-      
-      if (isPlanningMode) {
-        routeLayer.clearLayers();
-        planningRouteControl = L.Routing.control({
-          waypoints: [],
-          routeWhileDragging: true,
-          show: false,
-          lineOptions: { styles: [{ color: '#E8530E', weight: 6, opacity: 0.8 }] }
-        }).addTo(map);
-        planningRouteControl.on('routesfound', async (e) => {
-          const route = e.routes[0];
-          const distKm = (route.summary.totalDistance / 1000).toFixed(1);
-          const coords = route.coordinates.map(c => ({ lat: c.lat, lng: c.lng }));
-          document.getElementById('route-stats').textContent = Distancia:  km;
-          await updateElevationChart(coords);
-        });
-        map.on('click', (e) => {
-          if (isPlanningMode) planningRouteControl.spliceWaypoints(planningRouteControl.getWaypoints().length, e.latlng);
-        });
-      } else {
-        if (planningRouteControl) { map.removeControl(planningRouteControl); planningRouteControl = null; }
-        applyFilters();
-      }
+      if (isPlanningMode) { routeLayer.clearLayers(); if (plannedLine) { map.removeLayer(plannedLine); plannedLine = null; } autoFillOriginFromLocation(); } else { clearRoute(); applyFilters(); }
+    };
+
+    const clearRoute = () => {
+      markersLayer.clearLayers();
+      if (plannedLine) { map.removeLayer(plannedLine); plannedLine = null; }
+      plannedCoords = [];
+      origin = null; destination = null; waypoints = [];
+      document.getElementById('from-input').value = '';
+      document.getElementById('to-input').value = '';
+      document.getElementById('route-stats').textContent = 'Distancia: 0 km | Ascenso: 0 m';
+      updateStatus();
+      if (elevationChart) { elevationChart.destroy(); elevationChart = null; }
     };
 
     const applyFilters = () => {
@@ -210,83 +421,118 @@ const btnActive = 'filter-btn px-2 py-1 rounded bg-emerald-400/20 border border-
         const diffMatch = filters.difficulty === 'all' || p.difficulty === filters.difficulty;
         const surfMatch = filters.surface === 'all' || p.surface === filters.surface;
         let distMatch = filters.distance === 'all';
-        if (filters.distance === 'short') distMatch = p.distance_km < 50;
-        if (filters.distance === 'medium') distMatch = p.distance_km >= 50 && p.distance_km <= 150;
-        if (filters.distance === 'long') distMatch = p.distance_km > 150;
+        const line = turf.lineString(feature.geometry.coordinates.map(c => [c[0], c[1]]));
+        const realDist = turf.length(line, { units: 'kilometers' });
+        if (filters.distance === 'short') distMatch = realDist < 50;
+        if (filters.distance === 'medium') distMatch = realDist >= 50 && realDist <= 150;
+        if (filters.distance === 'long') distMatch = realDist > 150;
         if (diffMatch && surfMatch && distMatch) {
           L.geoJSON(feature, { style: { color: '#E8530E', weight: 4, opacity: 0.8 }, onEachFeature: (f, layer) => {
             const popup = L.DomUtil.create('div'); popup.style.padding = '8px';
             const title = L.DomUtil.create('strong', '', popup); title.textContent = f.properties.name;
-            const details = L.DomUtil.create('div', '', popup); details.textContent = ${f.properties.distance_km} km · m · ;
+            const details = L.DomUtil.create('div', '', popup); details.textContent = `${realDist.toFixed(1)} km · ${f.properties.ascent_m}m · ${f.properties.difficulty}`;
             layer.bindPopup(popup);
           }}).addTo(routeLayer);
           filteredFeatures.push(feature);
           count++;
         }
       });
-      routeCountEl.textContent = ${fl.showing}  ;
+      routeCountEl.textContent = `${fl.showing} ${count} ${fl.routes}`;
     };
 
     const renderRouteList = () => {
       routeListEl.innerHTML = '';
       routeData.features.forEach(feature => {
         const p = feature.properties;
+        const line = turf.lineString(feature.geometry.coordinates.map(c => [c[0], c[1]]));
+        const realDist = turf.length(line, { units: 'kilometers' });
         const item = document.createElement('div');
         item.className = 'p-3 rounded bg-emerald-950/40 border border-emerald-400/20 hover:bg-emerald-900/40 hover:border-emerald-400/60 transition-all cursor-pointer';
         const title = document.createElement('div'); title.className = 'font-mono text-emerald-300 text-sm font-bold mb-1'; title.textContent = p.name;
-        const meta = document.createElement('div'); meta.className = 'text-emerald-100/70 text-xs'; meta.textContent = ${p.distance_km} km ·  · ;
+        const meta = document.createElement('div'); meta.className = 'text-emerald-100/70 text-xs'; meta.textContent = `${realDist.toFixed(1)} km · ${p.difficulty} · ${p.surface}`;
         item.appendChild(title); item.appendChild(meta);
-        item.addEventListener('click', () => { const bounds = L.geoJSON(feature).getBounds(); map.fitBounds(bounds, { padding: [50, 50] }); });
+        item.addEventListener('click', () => {
+          const bounds = L.geoJSON(feature).getBounds();
+          map.fitBounds(bounds, { padding: [50, 50] });
+          const coordsWithEle = feature.geometry.coordinates.map(c => ({ lat: c[1], lng: c[0], ele: c[2] || 0 }));
+          if (plannedLine) map.removeLayer(plannedLine);
+          plannedLine = L.hotline(coordsWithEle.map(c => [c.lat, c.lng, c.ele]), { min: Math.min(...coordsWithEle.map(c=>c.ele)), max: Math.max(...coordsWithEle.map(c=>c.ele)), weight: 7, outlineColor: '#022c22', palette: { 0.0: '#10b981', 0.5: '#f59e0b', 1.0: '#ef4444' } }).addTo(map);
+          updateElevationChart(coordsWithEle);
+          document.getElementById('route-stats').textContent = `Distancia: ${realDist.toFixed(1)} km | Ascenso: ${p.ascent_m} m`;
+        });
         routeListEl.appendChild(item);
       });
     };
 
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter; const value = btn.dataset.value; filters[filter] = value;
-        document.querySelectorAll(.filter-btn[data-filter=""]).forEach(b => { b.classList.remove('bg-emerald-400/20','border-emerald-400/40'); b.classList.add('bg-emerald-950/40','border-emerald-400/20'); });
-        btn.classList.remove('bg-emerald-950/40','border-emerald-400/20'); btn.classList.add('bg-emerald-400/20','border-emerald-400/40');
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        const filter = b.dataset.filter; const value = b.dataset.value; filters[filter] = value;
+        document.querySelectorAll(`.filter-btn[data-filter="${filter}"]`).forEach(x => { x.classList.remove('bg-emerald-400/20','border-emerald-400/40'); x.classList.add('bg-emerald-950/40','border-emerald-400/20'); });
+        b.classList.remove('bg-emerald-950/40','border-emerald-400/20'); b.classList.add('bg-emerald-400/20','border-emerald-400/40');
         applyFilters();
       });
     });
 
     document.getElementById('clear-filters').addEventListener('click', () => {
       filters.difficulty = 'all'; filters.surface = 'all'; filters.distance = 'all';
-      document.querySelectorAll('.filter-btn').forEach(btn => { if (btn.dataset.value === 'all') { btn.classList.remove('bg-emerald-950/40','border-emerald-400/20'); btn.classList.add('bg-emerald-400/20','border-emerald-400/40'); } else { btn.classList.remove('bg-emerald-400/20','border-emerald-400/40'); btn.classList.add('bg-emerald-950/40','border-emerald-400/20'); } });
+      document.querySelectorAll('.filter-btn').forEach(b => { if (b.dataset.value === 'all') { b.classList.remove('bg-emerald-950/40','border-emerald-400/20'); b.classList.add('bg-emerald-400/20','border-emerald-400/40'); } else { b.classList.remove('bg-emerald-400/20','border-emerald-400/40'); b.classList.add('bg-emerald-950/40','border-emerald-400/20'); } });
       applyFilters();
     });
 
     document.getElementById('toggle-mode').addEventListener('click', toggleMode);
-    
-    document.getElementById('clear-route').addEventListener('click', () => {
-      if (planningRouteControl) planningRouteControl.setWaypoints([]);
-      document.getElementById('route-stats').textContent = 'Distancia: 0 km | Ascenso: 0 m';
-      if (elevationChart) elevationChart.destroy();
+    document.getElementById('clear-route').addEventListener('click', clearRoute);
+    document.getElementById('calc-route').addEventListener('click', calculateRoute);
+
+    let debFrom, debTo;
+    const wireSearch = (inputId, sugId, kind) => {
+      const input = document.getElementById(inputId);
+      const sug = document.getElementById(sugId);
+      input.addEventListener('input', () => {
+        if (kind === 'from') origin = null; else destination = null;
+        updateStatus();
+        clearTimeout(kind === 'from' ? debFrom : debTo);
+        const t = setTimeout(async () => {
+          const q = input.value.trim();
+          if (q.length < 3) { sug.classList.add('hidden'); return; }
+          try {
+            const results = await geocodeSearch(q);
+            if (results.length) renderSuggestions(sug, results, kind);
+            else sug.classList.add('hidden');
+          } catch (e) { sug.classList.add('hidden'); }
+        }, 400);
+        if (kind === 'from') debFrom = t; else debTo = t;
+      });
+    };
+    wireSearch('from-input', 'from-suggest', 'from');
+    wireSearch('to-input', 'to-suggest', 'to');
+
+    map.on('click', (e) => {
+      if (!isPlanningMode) return;
+      if (!origin) { origin = { lat: e.latlng.lat, lng: e.latlng.lng, name: 'Origen' }; makeMarker(e.latlng, '#10b981', 'Origen (clic)'); updateStatus(); return; }
+      if (!destination) { destination = { lat: e.latlng.lat, lng: e.latlng.lng, name: 'Destino' }; makeMarker(e.latlng, '#ef4444', 'Destino (clic)'); updateStatus(); return; }
+      waypoints.push({ lat: e.latlng.lat, lng: e.latlng.lng, name: `Punto ${waypoints.length + 1}` });
+      makeMarker(e.latlng, '#E8530E', `Punto ${waypoints.length}`);
     });
 
-    document.getElementById('export-gpx').addEventListener('click', () => {
-      if (isPlanningMode && planningRouteControl && planningRouteControl.getWaypoints().length > 0) {
-        const coords = planningRouteControl.getWaypoints().map(w => w.latLng);
-        const gpx = geoJSONtoGPX([], true, coords);
-        downloadGPX(gpx, sportdharma-plan-.gpx);
-      } else if (filteredFeatures.length > 0) {
-        const gpx = geoJSONtoGPX(filteredFeatures);
-        downloadGPX(gpx, sportdharma-route-.gpx);
+        document.getElementById('export-gpx').addEventListener('click', () => {
+      if (plannedCoords.length > 0) { downloadGPX(geoJSONtoGPX(plannedCoords, 'SportDharma Plan'), `sportdharma-plan-${Date.now()}.gpx`); }
+      else if (filteredFeatures.length > 0) {
+        const coords = [];
+        filteredFeatures.forEach(f => { if (f.geometry.type === 'LineString') f.geometry.coordinates.forEach(([lng, lat, ele]) => coords.push({ lat, lng, ele: ele || 0 })); });
+        downloadGPX(geoJSONtoGPX(coords, 'SportDharma Route'), `sportdharma-route-${Date.now()}.gpx`);
       } else { alert(ex.error); }
     });
 
     document.getElementById('share-gpx').addEventListener('click', () => {
-      if (isPlanningMode && planningRouteControl && planningRouteControl.getWaypoints().length > 0) {
-        const coords = planningRouteControl.getWaypoints().map(w => w.latLng);
-        const gpx = geoJSONtoGPX([], true, coords);
-        shareGPX(gpx, sportdharma-plan-.gpx);
-      } else if (filteredFeatures.length > 0) {
-        const gpx = geoJSONtoGPX(filteredFeatures);
-        shareGPX(gpx, sportdharma-route-.gpx);
+      if (plannedCoords.length > 0) { shareGPX(geoJSONtoGPX(plannedCoords, 'SportDharma Plan'), `sportdharma-plan-${Date.now()}.gpx`); }
+      else if (filteredFeatures.length > 0) {
+        const coords = [];
+        filteredFeatures.forEach(f => { if (f.geometry.type === 'LineString') f.geometry.coordinates.forEach(([lng, lat, ele]) => coords.push({ lat, lng, ele: ele || 0 })); });
+        shareGPX(geoJSONtoGPX(coords, 'SportDharma Route'), `sportdharma-route-${Date.now()}.gpx`);
       } else { alert(ex.error); }
     });
 
-    applyFilters(); renderRouteList();
+    renderRouteList(); updateStatus();
     setTimeout(() => map.invalidateSize(), 300);
   };
   const io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) { initVisor(e.target); io.unobserve(e.target); } }); }, { rootMargin: '200px' });
