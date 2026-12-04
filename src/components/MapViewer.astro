@@ -11,12 +11,8 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 ---
 
 <div data-sde-visor data-labels={labels} data-filters={filterLabels} data-export={exportLabels} class="relative w-full h-full">
-  <aside id="side-panel" class="absolute left-0 top-0 bottom-0 w-80 bg-[#022c22]/95 backdrop-blur-md border-r border-emerald-400/30 z-20 flex flex-col overflow-y-auto overflow-x-hidden transition-transform duration-300">
-        <button id="hide-panel" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-full w-6 h-10 bg-[#022c22]/95 border border-l-0 border-emerald-400/30 rounded-r-md text-emerald-300 hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center justify-center shadow-lg" title="Ocultar panel">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        
-    <div class="p-3 border-b border-emerald-400/30">
+  <aside id="side-panel" class="absolute left-0 top-0 bottom-0 w-80 bg-[#022c22]/95 backdrop-blur-md border-r border-emerald-400/30 z-20 flex flex-col overflow-y-auto transition-transform duration-300">
+        <div class="p-3 border-b border-emerald-400/30">
       <button id="toggle-mode" class="w-full px-3 py-2 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-2">Modo Explorar</button>
 
       <div id="explore-panel" class="hidden">
@@ -96,6 +92,9 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       <p id="route-count" class="font-mono text-emerald-400/60 text-[10px] mt-2"></p>
     </div>
   </aside>
+    <button id="hide-panel" class="absolute left-80 top-1/2 -translate-y-1/2 z-30 w-6 h-10 rounded-r-md bg-[#022c22]/95 border border-l-0 border-emerald-400/30 text-emerald-400 hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center justify-center shadow-lg" title="Ocultar panel">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
 
   <div id="map" class="flex-1 h-[55vh] md:h-full w-full relative z-0">
     
