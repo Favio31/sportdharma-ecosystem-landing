@@ -129,6 +129,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 </div>
 
 <script>
+  import { WMO_CODES, fetchRouteWeather } from './open-meteo.js';
   import L from 'leaflet';
   import hotline from 'leaflet-hotline';
   import * as turf from '@turf/turf';
@@ -191,6 +192,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     let waypoints = [];
     let plannedLine = null;
     let plannedCoords = [];
+  let lastRouteWeather = null;
     let markersLayer = L.layerGroup().addTo(map);
 
     const tileCache = new Map();
@@ -463,6 +465,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         stats.textContent = `Distancia: ${(route.meters / 1000).toFixed(1)} km | Ascenso: ${computeAscent(withEle)} m | Tiempo: ${(route.seconds / 3600).toFixed(1)} h (${route.src})`;
         map.fitBounds(L.latLngBounds(withEle.map(p => [p.lat, p.lng])), { padding: [50, 50] });
         updateElevationChart(withEle);
+        lastRouteWeather = await fetchRouteWeather(withEle);
       } catch (e) {
         console.error('Routing falló:', e);
         stats.textContent = `No se pudo calcular la ruta. ${e.message}`;
