@@ -510,7 +510,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
           count++;
         }
       });
-      const badge = document.getElementById('routes-count-badge'); if (badge) badge.textContent = \(\)\;
+      const badge = document.getElementById('routes-count-badge'); if (badge) badge.textContent = $('(' + filteredFeatures.length + ')');
     routeCountEl.textContent = `${fl.showing} ${count} ${fl.routes}`;
     };
 
@@ -539,7 +539,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     
     // Actualizar badge del contador
     const badge = document.getElementById('routes-count-badge');
-    if (badge) badge.textContent = \(\)\;
+    if (badge) badge.textContent = '(' + routeData.features.length + ')';
   };
 
     document.querySelectorAll('.filter-btn').forEach(b => {
