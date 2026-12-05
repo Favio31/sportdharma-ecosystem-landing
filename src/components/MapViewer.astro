@@ -510,7 +510,8 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
           count++;
         }
       });
-      routeCountEl.textContent = `${fl.showing} ${count} ${fl.routes}`;
+      const badge = document.getElementById('routes-count-badge'); if (badge) badge.textContent = \(\)\;
+    routeCountEl.textContent = `${fl.showing} ${count} ${fl.routes}`;
     };
 
     const renderRouteList = () => {
@@ -535,7 +536,11 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         });
         routeListEl.appendChild(item);
       });
-    };
+    
+    // Actualizar badge del contador
+    const badge = document.getElementById('routes-count-badge');
+    if (badge) badge.textContent = \(\)\;
+  };
 
     document.querySelectorAll('.filter-btn').forEach(b => {
       b.addEventListener('click', () => {
