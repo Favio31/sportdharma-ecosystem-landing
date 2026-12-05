@@ -108,6 +108,10 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         <span id="routes-count-badge" class="font-mono text-emerald-400/70 text-[10px]">(0)</span>
         <svg class="w-3 h-3 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
       </button>
+      <button id="toggle-route-details" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-2 hidden">
+        <span>Detalles</span>
+        <svg class="w-3 h-3 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </button>
     </div>
 
     <!-- Drawer de rutas -->
@@ -123,6 +127,23 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         <div class="p-4">
           <div id="route-list-drawer" class="space-y-2"></div>
           <p id="route-count-drawer" class="font-mono text-emerald-400/60 text-xs mt-4"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer de detalles de ruta (clima por tramo) -->
+    <div id="route-details-drawer" class="fixed inset-0 z-50 hidden">
+      <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" id="route-details-backdrop"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-96 bg-[#022c22]/95 backdrop-blur-md border-l border-emerald-400/30 overflow-y-auto">
+        <div class="p-4 border-b border-emerald-400/30 flex items-center justify-between">
+          <h3 class="font-mono text-emerald-300 text-sm uppercase tracking-wider">Detalles de Ruta</h3>
+          <button id="close-route-details" class="text-emerald-400 hover:text-emerald-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="p-4">
+          <div id="route-details-content" class="space-y-3"></div>
+          <p id="route-details-empty" class="font-mono text-emerald-400/60 text-xs mt-4 hidden">Sin datos de clima</p>
         </div>
       </div>
     </div>
@@ -482,12 +503,36 @@ const fetchRouteWeather = async (coords) => {
     const r = await fetch(url);
     const data = await r.json();
     const list = Array.isArray(data) ? data : [data];
-    return list[Math.floor(list.length / 2)];
+    return list;
   } catch (e) {
     console.error('Open-Meteo falló:', e);
     return null;
   }
 };
+
+    const renderRouteDetails = () => {
+      const container = document.getElementById('route-details-content');
+      const emptyMsg = document.getElementById('route-details-empty');
+      if (!container) return;
+      container.innerHTML = '';
+      if (!Array.isArray(lastRouteWeather) || lastRouteWeather.length === 0) {
+        if (emptyMsg) emptyMsg.classList.remove('hidden');
+        return;
+      }
+      if (emptyMsg) emptyMsg.classList.add('hidden');
+      const n = lastRouteWeather.length;
+      const labels = ['Inicio', '25%', 'Mitad', '75%', 'Final'];
+      lastRouteWeather.forEach((point, idx) => {
+        const cur = point.current;
+        if (!cur) return;
+        const wmo = WMO_CODES[cur.weather_code] || { icon: '❓', label: 'Desconocido' };
+        const label = n === 1 ? 'Punto único' : (labels[idx] || 'Punto ' + (idx+1));
+        const card = document.createElement('div');
+        card.className = 'p-3 bg-emerald-950/40 rounded border border-emerald-400/20';
+        card.innerHTML = '<div class="flex items-center justify-between mb-2"><span class="font-mono text-emerald-300 text-xs uppercase">' + label + '</span><span class="text-lg">' + wmo.icon + '</span></div><div class="grid grid-cols-3 gap-2 text-xs font-mono text-emerald-400/80"><div>🌡️ ' + cur.temperature_2m + '°C</div><div>💧 ' + (cur.precipitation_probability ?? 0) + '%</div><div>💨 ' + cur.wind_speed_10m + ' km/h</div></div><div class="text-[10px] text-emerald-400/50 mt-1">' + wmo.label + '</div>';
+        container.appendChild(card);
+      });
+    };
 
     const calculateRoute = async () => {
       if (!origin || !destination) { alert('Elige origen y destino de la lista.'); return; }
@@ -514,12 +559,17 @@ const fetchRouteWeather = async (coords) => {
         const ascM = computeAscent(withEle);
         const timeH = (route.seconds / 3600).toFixed(1);
         let weatherStr = '';
-        if (lastRouteWeather && lastRouteWeather.current) {
-          const cur = lastRouteWeather.current;
-          const wmo = WMO_CODES[cur.weather_code] || { icon: '❓', label: 'Desconocido' };
-          weatherStr = ' | ' + wmo.icon + ' ' + cur.temperature_2m + '°C | 💧 ' + cur.precipitation_probability + '% | 💨 ' + cur.wind_speed_10m + ' km/h';
+        if (Array.isArray(lastRouteWeather) && lastRouteWeather.length > 0) {
+          const cur = lastRouteWeather[Math.floor(lastRouteWeather.length / 2)].current;
+          if (cur) {
+            const wmo = WMO_CODES[cur.weather_code] || { icon: '❓', label: 'Desconocido' };
+            weatherStr = ' | ' + wmo.icon + ' ' + cur.temperature_2m + '°C | 💧 ' + cur.precipitation_probability + '% | 💨 ' + cur.wind_speed_10m + ' km/h';
+          }
         }
         stats.textContent = 'Distancia: ' + distKm + ' km | Ascenso: ' + ascM + ' m | Tiempo: ' + timeH + ' h (' + route.src + ')' + weatherStr;
+        renderRouteDetails();
+        const detailsBtn = document.getElementById('toggle-route-details');
+        if (detailsBtn) detailsBtn.classList.remove('hidden');
         map.fitBounds(L.latLngBounds(withEle.map(p => [p.lat, p.lng])), { padding: [50, 50] });
         updateElevationChart(withEle);
       } catch (e) {
@@ -771,7 +821,25 @@ const fetchRouteWeather = async (coords) => {
         routesDrawer.classList.add('hidden');
       });
     }
-  const io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) { initVisor(e.target); io.unobserve(e.target); } }); }, { rootMargin: '200px' });
+
+    // Drawer de detalles de ruta
+    const routeDetailsDrawer = document.getElementById('route-details-drawer');
+    const routeDetailsBackdrop = document.getElementById('route-details-backdrop');
+    const closeRouteDetails = document.getElementById('close-route-details');
+
+    if (routeDetailsDrawer) {
+      document.getElementById('toggle-route-details').addEventListener('click', () => {
+        routeDetailsDrawer.classList.remove('hidden');
+      });
+
+      routeDetailsBackdrop.addEventListener('click', () => {
+        routeDetailsDrawer.classList.add('hidden');
+      });
+
+      closeRouteDetails.addEventListener('click', () => {
+        routeDetailsDrawer.classList.add('hidden');
+      });
+    }  const io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) { initVisor(e.target); io.unobserve(e.target); } }); }, { rootMargin: '200px' });
   document.querySelectorAll('[data-sde-visor]').forEach((el) => io.observe(el));
 </script>
 
