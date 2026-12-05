@@ -694,25 +694,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     setTimeout(() => map.invalidateSize(), 300);
   };
 
-    // Toggle de Rutas Disponibles con persistencia
-    const routesContent = document.getElementById('routes-content');
-    const routesChevron = document.getElementById('routes-chevron');
-    const toggleRoutesBtn = document.getElementById('toggle-routes');
-    const routesState = localStorage.getItem('sde-routes-expanded') !== 'false';
     
-    if (!routesState) {
-      routesContent.classList.add('collapsed');
-      routesChevron.classList.add('rotated');
-    } else {
-      routesContent.classList.add('expanded');
-    }
-    
-    toggleRoutesBtn.addEventListener('click', () => {
-      const isExpanded = routesContent.classList.toggle('expanded');
-      routesContent.classList.toggle('collapsed', !isExpanded);
-      routesChevron.classList.toggle('rotated', !isExpanded);
-      localStorage.setItem('sde-routes-expanded', isExpanded);
-    });
 
     // Drawer de rutas
     const routesDrawer = document.getElementById('routes-drawer');
