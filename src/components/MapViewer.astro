@@ -147,6 +147,26 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         </div>
       </div>
     </div>
+
+
+
+    <!-- Panel derecho: Clima en ruta (desktop) -->
+    <div id="weather-panel" class="fixed z-40 bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 rounded-lg shadow-[0_0_35px_rgba(16,185,129,0.2)] transition-all duration-300 hidden md:block" style="right: 60px; top: 60px; width: 280px;">
+      <div class="flex items-center justify-between p-2 border-b border-emerald-400/30">
+        <h3 class="font-mono text-emerald-300 text-xs uppercase tracking-wider">Clima en ruta</h3>
+        <button id="weather-panel-toggle" class="text-emerald-400 hover:text-emerald-300 transition-transform duration-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div id="weather-panel-content" class="p-1 max-h-[calc(100vh-200px)] overflow-y-auto">
+        <div id="weather-panel-loading" class="text-emerald-400/60 text-xs font-mono text-center py-4">Cargando clima...</div>
+        <div id="weather-panel-viewport" class="hidden"></div>
+        <div id="weather-panel-route" class="hidden"></div>
+      </div>
+      <div id="weather-panel-cta" class="px-2 pb-2 pt-1 border-t border-emerald-400/20">
+        <p class="text-emerald-400/60 text-[10px] font-mono">Calculá tu ruta para ver el clima por tramos →</p>
+      </div>
+    </div>
 </div>
 
 <script>
@@ -170,6 +190,9 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 
     const map = L.map('map', { scrollWheelZoom: true, zoomControl: false }).setView([19.8856, 102.1347], 10);
     const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' });
+
+  // Clima inicial del viewport
+  setTimeout(() => { if (typeof updateWeatherPanel === 'function') updateWeatherPanel(); }, 1500);
     const cyclosm = L.tileLayer('https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png', { maxZoom: 20, attribution: '&copy; CyclOSM' });
     const wt = '&copy; Waymarked Trails';
     const cycleLayer = L.tileLayer('https://tile.waymarkedtrails.org/cycling/{z}/{x}/{y}.png', { maxZoom: 18, attribution: wt });
@@ -509,6 +532,42 @@ const fetchRouteWeather = async (coords) => {
     return null;
   }
 };
+    const updateWeatherPanel = async () => {
+      const viewportDiv = document.getElementById('weather-panel-viewport');
+      const routeDiv = document.getElementById('weather-panel-route');
+      const loading = document.getElementById('weather-panel-loading');
+      const cta = document.getElementById('weather-panel-cta');
+      if (!viewportDiv || !routeDiv) return;
+      if (Array.isArray(lastRouteWeather) && lastRouteWeather.length > 0) {
+        viewportDiv.classList.add('hidden');
+        routeDiv.classList.remove('hidden');
+        loading.classList.add('hidden');
+        cta.innerHTML = '<p class="text-emerald-400/40 text-[10px] font-mono">Clima actualizado</p>';
+        renderRouteDetails();
+        const src = document.getElementById('route-details-content');
+        const dst = document.getElementById('weather-panel-route');
+        if (src && dst) dst.innerHTML = src.innerHTML;
+        return;
+      }
+      routeDiv.classList.add('hidden');
+      routeDiv.innerHTML = '';
+      loading.classList.remove('hidden');
+      cta.innerHTML = '<p class="text-emerald-400/60 text-[10px] font-mono">Calculá tu ruta para ver el clima por tramos →</p>';
+      try {
+        const center = map.getCenter();
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + center.lat.toFixed(4) + '&longitude=' + center.lng.toFixed(4) + '&current=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m&timezone=auto';
+        const r = await fetch(url);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const data = await r.json();
+        const cur = data.current;
+        if (!cur) throw new Error('Sin datos');
+        const wmo = WMO_CODES[cur.weather_code] || { icon: '❓', label: 'Desconocido' };
+        viewportDiv.innerHTML = '<div class="weather-card"><div class="flex items-center justify-between"><span class="weather-card-label">Zona visible</span><span class="text-lg">' + wmo.icon + '</span></div><div class="weather-card-stats"><div>🌡️ ' + cur.temperature_2m + '°C</div><div>💧 ' + (cur.precipitation_probability ?? 0) + '%</div><div>💨 ' + cur.wind_speed_10m + ' km/h</div></div><div class="weather-card-desc">' + wmo.label + '</div></div>';
+        viewportDiv.classList.remove('hidden');
+        loading.classList.add('hidden');
+      } catch (e) { console.warn('Clima viewport falló:', e); loading.textContent = 'Clima no disponible'; }
+    };
+
 
     const renderRouteDetails = () => {
       const container = document.getElementById('route-details-content');
@@ -570,6 +629,7 @@ const fetchRouteWeather = async (coords) => {
         renderRouteDetails();
         const detailsBtn = document.getElementById('toggle-route-details');
         if (detailsBtn) detailsBtn.classList.remove('hidden');
+        updateWeatherPanel();
         map.fitBounds(L.latLngBounds(withEle.map(p => [p.lat, p.lng])), { padding: [50, 50] });
         updateElevationChart(withEle);
       } catch (e) {
@@ -839,6 +899,17 @@ const fetchRouteWeather = async (coords) => {
       closeRouteDetails.addEventListener('click', () => {
         routeDetailsDrawer.classList.add('hidden');
       });
+    }
+
+
+
+    // Colapso del panel de clima
+    const weatherPanel = document.getElementById('weather-panel');
+    const weatherPanelToggle = document.getElementById('weather-panel-toggle');
+    if (weatherPanel && weatherPanelToggle) {
+      weatherPanelToggle.addEventListener('click', () => {
+        weatherPanel.classList.toggle('collapsed');
+      });
     }  const io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) { initVisor(e.target); io.unobserve(e.target); } }); }, { rootMargin: '200px' });
   document.querySelectorAll('[data-sde-visor]').forEach((el) => io.observe(el));
 </script>
@@ -867,4 +938,16 @@ const fetchRouteWeather = async (coords) => {
   #routes-chevron.rotated {
     transform: rotate(180deg);
   }
+  #weather-panel.collapsed { width: 40px !important; overflow: hidden; }
+  #weather-panel.collapsed #weather-panel-content,
+  #weather-panel.collapsed #weather-panel-cta,
+  #weather-panel.collapsed h3 { display: none; }
+  #weather-panel.collapsed #weather-panel-toggle { transform: rotate(180deg); }
+  #weather-panel-toggle { transition: transform 0.3s ease; }
+  .weather-card { padding: 4px; background: rgba(6, 78, 59, 0.3); border: 1px solid rgba(52, 211, 153, 0.2); border-radius: 6px; }
+  .weather-card-label { font-family: ui-monospace, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: rgb(110, 231, 183); margin-bottom: 2px; }
+  .weather-card-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; font-family: ui-monospace, monospace; font-size: 10px; color: rgba(167, 243, 208, 0.8); }
+  .weather-card-desc { font-size: 9px; color: rgba(167, 243, 208, 0.5); margin-top: 0px; }
+  #weather-panel-content::-webkit-scrollbar { width: 0px; background: transparent; }
+  #weather-panel-content { scrollbar-width: none; }
 </style>
