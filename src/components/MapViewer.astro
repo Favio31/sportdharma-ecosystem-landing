@@ -11,7 +11,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 ---
 
 <div data-sde-visor data-labels={labels} data-filters={filterLabels} data-export={exportLabels} class="relative w-full h-full">
-  <aside id="side-panel" class="absolute left-0 top-0 bottom-0 w-80 bg-[#022c22]/95 backdrop-blur-md border-r border-emerald-400/30 z-20 flex flex-col overflow-hidden transition-transform duration-300"><div class="flex-1 overflow-hidden">
+  <aside id="side-panel" class="absolute left-0 top-0 bottom-0 w-80 bg-[#022c22]/95 backdrop-blur-md border-r border-emerald-400/30 z-20 flex flex-col overflow-hidden transition-transform duration-300"><div class="flex-1 overflow-y-auto">
 
         <div class="p-3 border-b border-emerald-400/30">
             <div id="explore-panel">
@@ -68,12 +68,12 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
             <button type="button" data-bike-profile="cycling-electric" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">E-bike</button>
           </div>
         </div>
-        <label class="font-mono text-emerald-400 text-[10px] uppercase tracking-wider block mb-0.5">Desde</label>
+        <div class="relative"><label class="font-mono text-emerald-400 text-[10px] uppercase tracking-wider block mb-0.5">Desde</label>
         <input id="from-input" type="text" class={inputCls} placeholder="Escribe y pulsa Enter" autocomplete="off" />
-        <div id="from-suggest" class="hidden mb-1 rounded border border-emerald-400/30 bg-[#022c22] max-h-24 overflow-y-auto"></div>
+        <div id="from-suggest" class="hidden absolute left-0 right-0 mt-1 rounded border border-emerald-400/30 bg-[#022c22] max-h-24 overflow-y-auto z-10"></div>
         <label class="font-mono text-emerald-400 text-[10px] uppercase tracking-wider block mb-0.5">Hasta</label>
         <input id="to-input" type="text" class={inputCls} placeholder="Escribe y pulsa Enter" autocomplete="off" />
-        <div id="to-suggest" class="hidden mb-1 rounded border border-emerald-400/30 bg-[#022c22] max-h-24 overflow-y-auto"></div>
+        <div id="to-suggest" class="hidden absolute left-0 right-0 mt-1 rounded border border-emerald-400/30 bg-[#022c22] max-h-24 overflow-y-auto z-10"></div></div>
         <div id="points-status" class="font-mono text-emerald-400/70 text-[10px] mb-1">Origen: — | Destino: —</div>
         <button id="calc-route" class="w-full px-3 py-1.5 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-1">Calcular Ruta</button>
         <div id="route-stats" class="font-mono text-emerald-300 text-xs mb-1 p-1.5 bg-emerald-950/40 rounded border border-emerald-400/20">Distancia: 0 km | Ascenso: 0 m</div>
