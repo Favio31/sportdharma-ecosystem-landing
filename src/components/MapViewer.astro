@@ -58,6 +58,17 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
             <svg class="w-5 h-5 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 18a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M16 18a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M12 19v-4l-3 -3l5 -4l2 3h3"/><path d="M13.007 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg>
           </button>
           </div>
+        <!-- Sub-panel de perfiles de bici -->
+        <div id="bike-profiles" class="hidden mb-2 p-2 rounded bg-emerald-950/20 border border-emerald-400/20">
+          <p class="font-mono text-emerald-400 text-[10px] uppercase tracking-wider mb-1">Perfil de bicicleta</p>
+          <div class="flex flex-wrap gap-1">
+            <button type="button" data-bike-profile="cycling-regular" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Regular</button>
+            <button type="button" data-bike-profile="cycling-road" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Ruta</button>
+            <button type="button" data-bike-profile="cycling-mountain" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Montaña</button>
+            <button type="button" data-bike-profile="cycling-tour" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Touring</button>
+            <button type="button" data-bike-profile="cycling-electric" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">E-bike</button>
+          </div>
+        </div>
         <label class="font-mono text-emerald-400 text-[10px] uppercase tracking-wider block mb-0.5">Desde</label>
         <input id="from-input" type="text" class={inputCls} placeholder="Escribe y pulsa Enter" autocomplete="off" />
         <div id="from-suggest" class="hidden mb-1 rounded border border-emerald-400/30 bg-[#022c22] max-h-24 overflow-y-auto"></div>
@@ -332,7 +343,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     // Vacío = servidor público FOSSGIS (solo pruebas, no comercial).
     // Con tu Worker desplegado, pega aquí su URL.
 
-    let travelMode = 'bike';
+    let travelMode = 'cycling-regular';
     const MODE_NAMES = { car: 'coche', foot: 'a pie', bike: 'bici', moto: 'moto' };
     
     const decodePolyline6 = (str) => {
@@ -342,10 +353,10 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       return out;
     };
 
-    const fetchRoute = async (coordinates, mode = 'bike') => {
+    const fetchRoute = async (coordinates, mode = 'cycling-regular') => {
       const signal = AbortSignal.timeout(15000);
-      const profileMap = { car: 'driving-car', foot: 'foot-walking', bike: 'cycling-regular' };
-      const profile = profileMap[mode] || 'cycling-regular';
+      const profileMap = { car: 'driving-car', foot: 'foot-walking' };
+      const profile = profileMap[mode] || mode;
       
       // Intentar HeiGIT primero
       if (WORKER_URL) {
@@ -594,10 +605,47 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     wireSearch('to-input', 'to-suggest', 'to');
 
     // Handler de modos de transporte
+    
+    // Handler de perfiles de bici
+    const bikeProfilesPanel = document.getElementById('bike-profiles');
+    const bikeProfileBtns = document.querySelectorAll('.bike-profile-btn');
+    const savedBikeProfile = localStorage.getItem('sde-bike-profile') || 'cycling-regular';
+    
+    // Aplicar perfil guardado
+    travelMode = savedBikeProfile;
+    bikeProfileBtns.forEach(btn => {
+      if (btn.dataset.bikeProfile === savedBikeProfile) {
+        btn.classList.remove('bg-emerald-950/40', 'border-emerald-400/20', 'text-emerald-400');
+        btn.classList.add('bg-emerald-400/20', 'border-emerald-400/40', 'text-emerald-300');
+      }
+    });
+    
+    bikeProfileBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        bikeProfileBtns.forEach(b => {
+          b.classList.remove('bg-emerald-400/20', 'border-emerald-400/40', 'text-emerald-300');
+          b.classList.add('bg-emerald-950/40', 'border-emerald-400/20', 'text-emerald-400');
+        });
+        btn.classList.remove('bg-emerald-950/40', 'border-emerald-400/20', 'text-emerald-400');
+        btn.classList.add('bg-emerald-400/20', 'border-emerald-400/40', 'text-emerald-300');
+        travelMode = btn.dataset.bikeProfile;
+        localStorage.setItem('sde-bike-profile', travelMode);
+        if (origin && destination) calculateRoute();
+      });
+    });
     document.querySelectorAll('.mode-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         if (btn.dataset.mode === travelMode) return;
         travelMode = btn.dataset.mode;
+        
+        // Mostrar/ocultar sub-panel de perfiles de bici
+        if (bikeProfilesPanel) {
+          if (btn.dataset.mode === 'bike') {
+            bikeProfilesPanel.classList.remove('hidden');
+          } else {
+            bikeProfilesPanel.classList.add('hidden');
+          }
+        }
         document.querySelectorAll('.mode-btn').forEach(b => {
           b.classList.remove('bg-emerald-400/20', 'border-emerald-400/40', 'ring-2', 'ring-emerald-400');
           b.classList.add('bg-emerald-950/40', 'border-emerald-400/20');
