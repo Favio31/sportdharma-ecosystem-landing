@@ -13,9 +13,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 <div data-sde-visor data-labels={labels} data-filters={filterLabels} data-export={exportLabels} class="relative w-full h-full">
   <aside id="side-panel" class="absolute left-0 top-0 bottom-0 w-80 bg-[#022c22]/95 backdrop-blur-md border-r border-emerald-400/30 z-20 flex flex-col overflow-y-auto transition-transform duration-300">
         <div class="p-3 border-b border-emerald-400/30">
-      <button id="toggle-mode" class="w-full px-3 py-2 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-2">Modo Explorar</button>
-
-      <div id="explore-panel" class="hidden">
+            <div id="explore-panel">
         <div class="mb-2">
           <label class="font-mono text-emerald-400 text-[10px] uppercase tracking-wider block mb-1">{fl.difficulty}</label>
           <div class="flex flex-wrap gap-1">
@@ -173,8 +171,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     const routeListEl = document.getElementById('route-list');
     const routeCountEl = document.getElementById('route-count');
     let filteredFeatures = [];
-    let isPlanningMode = true;
-    let elevationChart = null;
+        let elevationChart = null;
     let origin = null;
     let destination = null;
     let waypoints = [];
@@ -475,16 +472,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       );
     };
 
-    const toggleMode = () => {
-      isPlanningMode = !isPlanningMode;
-      document.getElementById('explore-panel').classList.toggle('hidden', isPlanningMode);
-      document.getElementById('planning-panel').classList.toggle('hidden', !isPlanningMode);
-      document.getElementById('route-list-panel').classList.toggle('hidden', isPlanningMode);
-      document.getElementById('toggle-mode').textContent = isPlanningMode ? 'Volver a Modo Explorar' : 'Activar Modo Planificación';
-      if (isPlanningMode) { routeLayer.clearLayers(); if (plannedLine) { map.removeLayer(plannedLine); plannedLine = null; } autoFillOriginFromLocation(); } else { clearRoute(); applyFilters(); }
-    };
-
-    const clearRoute = () => {
+        const clearRoute = () => {
       markersLayer.clearLayers();
       if (plannedLine) { map.removeLayer(plannedLine); plannedLine = null; }
       plannedCoords = [];
@@ -568,8 +556,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       applyFilters();
     });
 
-    document.getElementById('toggle-mode').addEventListener('click', toggleMode);
-    document.getElementById('clear-route').addEventListener('click', clearRoute);
+        document.getElementById('clear-route').addEventListener('click', clearRoute);
     document.getElementById('calc-route').addEventListener('click', calculateRoute);
 
     let debFrom, debTo;
