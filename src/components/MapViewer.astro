@@ -146,7 +146,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     const res = await fetch('/data/routes/la-lp-001.geojson');
     const routeData = await res.json();
 
-    const map = L.map('map', { scrollWheelZoom: true }).setView([19.8856, 102.1347], 10);
+    const map = L.map('map', { scrollWheelZoom: true, zoomControl: false }).setView([19.8856, 102.1347], 10);
     const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' });
     const cyclosm = L.tileLayer('https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png', { maxZoom: 20, attribution: '&copy; CyclOSM' });
     const wt = '&copy; Waymarked Trails';
@@ -154,6 +154,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     const hikeLayer = L.tileLayer('https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png', { maxZoom: 18, attribution: wt });
     osm.addTo(map);
     L.control.layers({ [labels.osm]: osm, [labels.cyclosm]: cyclosm }, { [labels.cycle]: cycleLayer, [labels.hike]: hikeLayer }, { position: 'bottomright' }).addTo(map);
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
     const LocateControl = L.Control.extend({
       options: { position: 'bottomright' },
       onAdd: () => {
