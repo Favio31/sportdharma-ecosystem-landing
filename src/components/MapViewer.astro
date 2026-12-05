@@ -11,9 +11,10 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 ---
 
 <div data-sde-visor data-labels={labels} data-filters={filterLabels} data-export={exportLabels} class="relative w-full h-full">
-  <aside id="side-panel" class="absolute left-0 top-0 bottom-0 w-80 bg-[#022c22]/95 backdrop-blur-md border-r border-emerald-400/30 z-20 flex flex-col overflow-y-auto transition-transform duration-300">
+  <aside id="side-panel" class="absolute left-0 top-0 bottom-0 w-80 bg-[#022c22]/95 backdrop-blur-md border-r border-emerald-400/30 z-20 flex flex-col overflow-hidden transition-transform duration-300">
         <div class="p-3 border-b border-emerald-400/30">
-            <div id="explore-panel">
+            <div class="flex-1 overflow-y-auto p-3">
+<div id="explore-panel">
         <div class="mb-2">
           <label class="font-mono text-emerald-400 text-[10px] uppercase tracking-wider block mb-1">{fl.difficulty}</label>
           <div class="flex flex-wrap gap-1">
@@ -21,7 +22,23 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
             <button data-filter="difficulty" data-value="easy" class={btn}>{fl.easy}</button>
             <button data-filter="difficulty" data-value="medium" class={btn}>{fl.medium}</button>
             <button data-filter="difficulty" data-value="hard" class={btn}>{fl.hard}</button>
-          </div>
+          
+    <!-- Drawer de rutas (overlay) -->
+    <div id="routes-drawer" class="fixed inset-0 z-50 hidden">
+      <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" id="routes-drawer-backdrop"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-96 bg-[#022c22]/95 backdrop-blur-md border-l border-emerald-400/30 overflow-y-auto">
+        <div class="p-4 border-b border-emerald-400/30 flex items-center justify-between">
+          <h3 class="font-mono text-emerald-300 text-sm uppercase tracking-wider">Rutas Disponibles</h3>
+          <button id="close-routes-drawer" class="text-emerald-400 hover:text-emerald-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="p-4">
+          <div id="route-list-drawer" class="space-y-2"></div>
+          <p id="route-count-drawer" class="font-mono text-emerald-400/60 text-xs mt-4"></p>
+        </div>
+      </div>
+    </div></div>
         </div>
         <div class="mb-2">
           <label class="font-mono text-emerald-400 text-[10px] uppercase tracking-wider block mb-1">{fl.surface}</label>
@@ -81,28 +98,26 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       </div>
     </div>
 
-    <div class="p-3 border-b border-emerald-400/30 shrink-0">
-      <button id="export-gpx" class="w-full px-3 py-1.5 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-1">
-        <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-        {ex.export}
-      </button>
-      <button id="share-gpx" class="w-full px-3 py-1.5 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors">
-        <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-        {ex.share}
-      </button>
     </div>
-
-    <div id="route-list-panel" class="p-3 flex-1 overflow-y-auto">
-      <button id="toggle-routes" class="w-full flex items-center justify-between px-2 py-1.5 rounded bg-emerald-950/40 border border-emerald-400/20 hover:bg-emerald-900/40 hover:border-emerald-400/40 transition-colors mb-2">
-        <span id="routes-title" class="font-mono text-emerald-300 text-xs uppercase tracking-wider">{fl.list_title}</span>
-        <span class="flex items-center gap-2">
-          <span id="routes-count-badge" class="font-mono text-emerald-400/70 text-[10px]">(0)</span>
-          <svg id="routes-chevron" class="w-3 h-3 text-emerald-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </span>
-      </button>
-      <div id="routes-content" class="overflow-hidden transition-all duration-300">
-        <div id="route-list" class="space-y-1"></div>
-        <p id="route-count" class="font-mono text-emerald-400/60 text-[10px] mt-2"></p>
+<div class="flex-shrink-0 border-t border-emerald-400/30 bg-[#022c22]/95 backdrop-blur-md">
+      <div class="p-3 flex gap-2">
+        <button id="export-gpx" class="flex-1 px-3 py-1.5 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors">
+          <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          {ex.export}
+        </button>
+        <button id="share-gpx" class="flex-1 px-3 py-1.5 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors">
+          <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+          {ex.share}
+        </button>
+      </div>
+      <div class="px-3 pb-3">
+        <button id="toggle-routes" class="w-full flex items-center justify-between px-2 py-1.5 rounded bg-emerald-950/40 border border-emerald-400/20 hover:bg-emerald-900/40 hover:border-emerald-400/40 transition-colors">
+          <span id="routes-title" class="font-mono text-emerald-300 text-xs uppercase tracking-wider">{fl.list_title}</span>
+          <span class="flex items-center gap-2">
+            <span id="routes-count-badge" class="font-mono text-emerald-400/70 text-[10px]">(0)</span>
+            <svg id="routes-chevron" class="w-3 h-3 text-emerald-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </span>
+        </button>
       </div>
     </div>
   </aside>
@@ -578,7 +593,11 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         }, 400);
         if (kind === 'from') debFrom = t; else debTo = t;
       });
-    };
+    
+    // Duplicar en drawer
+    const routeListDrawer = document.getElementById('route-list-drawer');
+    if (routeListDrawer) routeListDrawer.innerHTML = routeListEl.innerHTML;
+  };
     document.getElementById('hide-panel').addEventListener('click', () => {
       const panel = document.getElementById('side-panel');
       const btn = document.getElementById('hide-panel');
@@ -695,6 +714,23 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       routesContent.classList.toggle('collapsed', !isExpanded);
       routesChevron.classList.toggle('rotated', !isExpanded);
       localStorage.setItem('sde-routes-expanded', isExpanded);
+    });
+
+    // Drawer de rutas
+    const routesDrawer = document.getElementById('routes-drawer');
+    const routesDrawerBackdrop = document.getElementById('routes-drawer-backdrop');
+    const closeRoutesDrawer = document.getElementById('close-routes-drawer');
+    
+    document.getElementById('toggle-routes').addEventListener('click', () => {
+      routesDrawer.classList.remove('hidden');
+    });
+    
+    routesDrawerBackdrop.addEventListener('click', () => {
+      routesDrawer.classList.add('hidden');
+    });
+    
+    closeRoutesDrawer.addEventListener('click', () => {
+      routesDrawer.classList.add('hidden');
     });
   const io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) { initVisor(e.target); io.unobserve(e.target); } }); }, { rootMargin: '200px' });
   document.querySelectorAll('[data-sde-visor]').forEach((el) => io.observe(el));
