@@ -481,7 +481,8 @@ const fetchRouteWeather = async (coords) => {
   try {
     const r = await fetch(url);
     const data = await r.json();
-    return data;
+    const list = Array.isArray(data) ? data : [data];
+    return list[Math.floor(list.length / 2)];
   } catch (e) {
     console.error('Open-Meteo falló:', e);
     return null;
