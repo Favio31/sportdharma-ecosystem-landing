@@ -462,7 +462,16 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         }
         plannedCoords = withEle;
         drawHotline(withEle, false);
-        stats.textContent = `Distancia: ${(route.meters / 1000).toFixed(1)} km | Ascenso: ${computeAscent(withEle)} m | Tiempo: ${(route.seconds / 3600).toFixed(1)} h (${route.src})`;
+        const distKm = (route.meters / 1000).toFixed(1);
+        const ascM = computeAscent(withEle);
+        const timeH = (route.seconds / 3600).toFixed(1);
+        let weatherStr = '';
+        if (lastRouteWeather && lastRouteWeather.current) {
+          const cur = lastRouteWeather.current;
+          const wmo = WMO_CODES[cur.weather_code] || { icon: '❓', label: 'Desconocido' };
+          weatherStr = ' | ' + wmo.icon + ' ' + cur.temperature_2m + '°C | 💧 ' + cur.precipitation_probability + '% | 💨 ' + cur.wind_speed_10m + ' km/h';
+        }
+        stats.textContent = 'Distancia: ' + distKm + ' km | Ascenso: ' + ascM + ' m | Tiempo: ' + timeH + ' h (' + route.src + ')' + weatherStr;
         map.fitBounds(L.latLngBounds(withEle.map(p => [p.lat, p.lng])), { padding: [50, 50] });
         updateElevationChart(withEle);
         lastRouteWeather = await fetchRouteWeather(withEle);
