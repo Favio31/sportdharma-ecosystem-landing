@@ -1,4 +1,4 @@
-﻿---
+---
 import { locales, defaultLocale } from '../i18n/index.js';
 const { lang = defaultLocale } = Astro.props;
 
@@ -29,7 +29,7 @@ const langNames = {
         class={`px-2 py-1 text-xs sm:text-sm rounded-md transition-all font-medium border ${
           isActive 
             ? 'bg-[#E8530E] text-white border-[#E8530E] shadow-sm' 
-            : 'bg-transparent text-ink-soft border-transparent hover:text-[#E8530E] hover:border-[#E8530E]/30'
+            : 'bg-white/90 text-gray-800 border-gray-300 hover:text-[#E8530E] hover:border-[#E8530E]/30 hover:bg-white shadow-sm'
         }`}
         lang={l}
         aria-current={isActive ? 'page' : undefined}
