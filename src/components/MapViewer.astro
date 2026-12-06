@@ -329,7 +329,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 
     const geocodeSearch = async (query) => {
       const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&addressdetails=1&q=${encodeURIComponent(query)}`;
-      const r = await fetch(url, { headers: { 'Accept-Language': 'es,en' } });
+      const r = await fetch(url, { headers: { 'Accept-Language': 'es,en', 'User-Agent': 'SportDharmaEcosystem/1.0 (contact@sportdharmaecosystem.com)' } });
       return await r.json();
     };
 
@@ -758,7 +758,7 @@ const fetchRouteWeather = async (coords) => {
             if (results.length) renderSuggestions(sug, results, kind);
             else sug.classList.add('hidden');
           } catch (e) { sug.classList.add('hidden'); }
-        }, 400);
+        }, 1000);
         if (kind === 'from') debFrom = t; else debTo = t;
       });
   };
