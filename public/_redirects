@@ -1,3 +1,4 @@
+/  /es/  301
 # Redirigir index.html a la URL limpia con barra final
 /es/*/index.html  /es/*/  301
 /en/*/index.html  /en/*/  301
