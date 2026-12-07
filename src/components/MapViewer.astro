@@ -486,6 +486,24 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       
       return routes;
     };
+const calcBearing = (p1, p2) => {
+  const toRad = (d) => d * Math.PI / 180;
+  const toDeg = (r) => r * 180 / Math.PI;
+  const lat1 = toRad(p1.lat), lat2 = toRad(p2.lat);
+  const dLng = toRad(p2.lng - p1.lng);
+  const y = Math.sin(dLng) * Math.cos(lat2);
+  const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
+  return (toDeg(Math.atan2(y, x)) + 360) % 360;
+};
+
+const calcHeadwind = (routeBearing, windDirection) => {
+  const angle = Math.abs(routeBearing - windDirection) % 360;
+  const relAngle = angle > 180 ? 360 - angle : angle;
+  if (relAngle < 45 || relAngle > 315) return { icon: '⬆️', label: 'Viento en contra' };
+  if (relAngle >= 135 && relAngle <= 225) return { icon: '⬇️', label: 'Viento a favor' };
+  return { icon: '➡️', label: 'Viento lateral' };
+};
+
 const WMO_CODES = {
   0: { icon: '☀️', label: 'Despejado' },
   1: { icon: '🌤️', label: 'Mayormente despejado' },
@@ -521,7 +539,7 @@ const fetchRouteWeather = async (coords) => {
   }
   const lats = points.map(p => p.lat.toFixed(4)).join(',');
   const lons = points.map(p => p.lng.toFixed(4)).join(',');
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,wind_direction_10m&timezone=auto`;
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,wind_direction_10m,uv_index&timezone=auto`;
   try {
     const r = await fetch(url);
     const data = await r.json();
@@ -570,6 +588,7 @@ const fetchRouteWeather = async (coords) => {
 
 
     const renderRouteDetails = () => {
+      const routeBearing = (plannedCoords && plannedCoords.length > 0) ? calcBearing(plannedCoords[0], plannedCoords[plannedCoords.length - 1]) : null;
       const container = document.getElementById('route-details-content');
       const emptyMsg = document.getElementById('route-details-empty');
       if (!container) return;
@@ -588,7 +607,7 @@ const fetchRouteWeather = async (coords) => {
         const label = n === 1 ? 'Punto único' : (labels[idx] || 'Punto ' + (idx+1));
         const card = document.createElement('div');
         card.className = 'p-3 bg-emerald-950/40 rounded border border-emerald-400/20';
-        card.innerHTML = '<div class="flex items-center justify-between mb-2"><span class="font-mono text-emerald-300 text-xs uppercase">' + label + '</span><span class="text-lg">' + wmo.icon + '</span></div><div class="grid grid-cols-3 gap-2 text-xs font-mono text-emerald-400/80"><div>🌡️ ' + cur.temperature_2m + '°C</div><div>💧 ' + (cur.precipitation_probability ?? 0) + '%</div><div>💨 ' + cur.wind_speed_10m + ' km/h</div></div><div class="text-[10px] text-emerald-400/50 mt-1">' + wmo.label + '</div>';
+        card.innerHTML = '<div class="flex items-center justify-between mb-2"><span class="font-mono text-emerald-300 text-xs uppercase">' + label + '</span><span class="text-lg">' + wmo.icon + '</span></div><div class="grid grid-cols-4 gap-2 text-xs font-mono text-emerald-400/80"><div>🌡️ ' + cur.temperature_2m + '°C</div><div>🌞 UV ' + (cur.uv_index != null ? Number(cur.uv_index).toFixed(1) : '–') + '</div><div>💧 ' + (cur.precipitation_probability ?? 0) + '%</div><div>' + (routeBearing !== null ? calcHeadwind(routeBearing, cur.wind_direction_10m).icon : '💨') + ' ' + cur.wind_speed_10m + ' km/h</div></div><div class="text-[10px] text-emerald-400/50 mt-1">' + wmo.label + (routeBearing !== null ? ' · ' + calcHeadwind(routeBearing, cur.wind_direction_10m).label : '') + '</div>';
         container.appendChild(card);
       });
     };
