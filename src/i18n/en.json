@@ -126,6 +126,11 @@
           "icon": "layers",
           "title": "Specialized layers",
           "desc": "CyclOSM, Waymarked Trails and community data in one sovereign viewer."
+        },
+        {
+          "icon": "code",
+          "title": "Open-Source Stack",
+          "desc": "Leaflet, OpenStreetMap, HeiGIT and Nominatim power the viewer with open data and full privacy."
         }
       ],
       "layer_osm": "OpenStreetMap",
@@ -137,34 +142,34 @@
         "title": "Share your route",
         "btn": "Contribute"
       },
-                  "filters":  {
-                      "difficulty":  "Difficulty",
-                      "surface":  "Surface",
-                      "distance":  "Distance",
-                      "all":  "All",
-                      "easy":  "Easy",
-                      "medium":  "Medium",
-                      "hard":  "Hard",
-                      "paved":  "Paved",
-                      "unpaved":  "Unpaved",
-                      "mixed":  "Mixed",
-                      "short":  "< 50 km",
-                      "medium_dist":  "50-150 km",
-                      "long":  "> 150 km",
-                      "showing":  "Showing",
-                      "routes":  "routes",
-                      "no_routes":  "No routes",
-                      "clear":  "Clear filters",
-                      "list_title":  "Available routes"
-                  },
-                  "export":  {
-                      "export":  "Export GPX",
-                      "export_desc":  "Download filtered route in GPX format for offline navigation",
-                      "share":  "Share",
-                      "share_desc":  "Send route to Organic Maps or other apps",
-                      "success":  "Route exported successfully",
-                      "error":  "Error exporting route"
-                  }
+      "filters": {
+        "difficulty": "Difficulty",
+        "surface": "Surface",
+        "distance": "Distance",
+        "all": "All",
+        "easy": "Easy",
+        "medium": "Medium",
+        "hard": "Hard",
+        "paved": "Paved",
+        "unpaved": "Unpaved",
+        "mixed": "Mixed",
+        "short": "< 50 km",
+        "medium_dist": "50-150 km",
+        "long": "> 150 km",
+        "showing": "Showing",
+        "routes": "routes",
+        "no_routes": "No routes",
+        "clear": "Clear filters",
+        "list_title": "Available routes"
+      },
+      "export": {
+        "export": "Export GPX",
+        "export_desc": "Download filtered route in GPX format for offline navigation",
+        "share": "Share",
+        "share_desc": "Send route to Organic Maps or other apps",
+        "success": "Route exported successfully",
+        "error": "Error exporting route"
+      }
     },
     "friendly_pages": {
       "title": "Friendly Pages",

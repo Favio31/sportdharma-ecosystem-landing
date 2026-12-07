@@ -126,6 +126,11 @@
           "icon": "layers",
           "title": "Capas especializadas",
           "desc": "CyclOSM, Waymarked Trails y datos comunitarios en un solo visor soberano."
+        },
+        {
+          "icon": "code",
+          "title": "Stack de Código Abierto",
+          "desc": "Leaflet, OpenStreetMap, HeiGIT y Nominatim sostienen el visor con datos abiertos y privacidad total."
         }
       ],
       "layer_osm": "OpenStreetMap",
@@ -137,34 +142,34 @@
         "title": "Sumá tu ruta",
         "btn": "Contribuir"
       },
-                  "filters":  {
-                      "difficulty":  "Dificultad",
-                      "surface":  "Superficie",
-                      "distance":  "Distancia",
-                      "all":  "Todas",
-                      "easy":  "Fácil",
-                      "medium":  "Media",
-                      "hard":  "Difícil",
-                      "paved":  "Asfalto",
-                      "unpaved":  "Tierra",
-                      "mixed":  "Mixta",
-                      "short":  "< 50 km",
-                      "medium_dist":  "50-150 km",
-                      "long":  "> 150 km",
-                      "showing":  "Mostrando",
-                      "routes":  "rutas",
-                      "no_routes":  "Sin rutas",
-                      "clear":  "Limpiar filtros",
-                      "list_title":  "Rutas disponibles"
-                  },
-                  "export":  {
-                      "export":  "Exportar GPX",
-                      "export_desc":  "Descarga la ruta filtrada en formato GPX para navegación offline",
-                      "share":  "Compartir",
-                      "share_desc":  "Envía la ruta a Organic Maps u otras apps",
-                      "success":  "Ruta exportada correctamente",
-                      "error":  "Error al exportar la ruta"
-                  }
+      "filters": {
+        "difficulty": "Dificultad",
+        "surface": "Superficie",
+        "distance": "Distancia",
+        "all": "Todas",
+        "easy": "Fácil",
+        "medium": "Media",
+        "hard": "Difícil",
+        "paved": "Asfalto",
+        "unpaved": "Tierra",
+        "mixed": "Mixta",
+        "short": "< 50 km",
+        "medium_dist": "50-150 km",
+        "long": "> 150 km",
+        "showing": "Mostrando",
+        "routes": "rutas",
+        "no_routes": "Sin rutas",
+        "clear": "Limpiar filtros",
+        "list_title": "Rutas disponibles"
+      },
+      "export": {
+        "export": "Exportar GPX",
+        "export_desc": "Descarga la ruta filtrada en formato GPX para navegación offline",
+        "share": "Compartir",
+        "share_desc": "Envía la ruta a Organic Maps u otras apps",
+        "success": "Ruta exportada correctamente",
+        "error": "Error al exportar la ruta"
+      }
     },
     "friendly_pages": {
       "title": "Páginas Amigas",

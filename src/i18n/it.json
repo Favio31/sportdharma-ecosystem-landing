@@ -126,6 +126,11 @@
           "icon": "layers",
           "title": "Layer specializzati",
           "desc": "CyclOSM, Waymarked Trails e dati comunitari in un visualizzatore sovrano."
+        },
+        {
+          "icon": "code",
+          "title": "Stack Open Source",
+          "desc": "Leaflet, OpenStreetMap, HeiGIT e Nominatim sostengono il visore con dati aperti e privacy totale."
         }
       ],
       "layer_osm": "OpenStreetMap",
@@ -137,34 +142,34 @@
         "title": "Condividi il tuo percorso",
         "btn": "Contribuire"
       },
-                  "filters":  {
-                      "difficulty":  "Difficoltà",
-                      "surface":  "Superficie",
-                      "distance":  "Distanza",
-                      "all":  "Tutti",
-                      "easy":  "Facile",
-                      "medium":  "Media",
-                      "hard":  "Difficile",
-                      "paved":  "Asfalto",
-                      "unpaved":  "Terra",
-                      "mixed":  "Misto",
-                      "short":  "< 50 km",
-                      "medium_dist":  "50-150 km",
-                      "long":  "> 150 km",
-                      "showing":  "Mostrando",
-                      "routes":  "percorsi",
-                      "no_routes":  "Nessun percorso",
-                      "clear":  "Cancella filtri",
-                      "list_title":  "Percorsi disponibili"
-                  },
-                  "export":  {
-                      "export":  "Esporta GPX",
-                      "export_desc":  "Scarica il percorso filtrato in formato GPX per la navigazione offline",
-                      "share":  "Condividi",
-                      "share_desc":  "Invia il percorso a Organic Maps o altre app",
-                      "success":  "Percorso esportato con successo",
-                      "error":  "Errore durante l'esportazione"
-                  }
+      "filters": {
+        "difficulty": "Difficoltà",
+        "surface": "Superficie",
+        "distance": "Distanza",
+        "all": "Tutti",
+        "easy": "Facile",
+        "medium": "Media",
+        "hard": "Difficile",
+        "paved": "Asfalto",
+        "unpaved": "Terra",
+        "mixed": "Misto",
+        "short": "< 50 km",
+        "medium_dist": "50-150 km",
+        "long": "> 150 km",
+        "showing": "Mostrando",
+        "routes": "percorsi",
+        "no_routes": "Nessun percorso",
+        "clear": "Cancella filtri",
+        "list_title": "Percorsi disponibili"
+      },
+      "export": {
+        "export": "Esporta GPX",
+        "export_desc": "Scarica il percorso filtrato in formato GPX per la navigazione offline",
+        "share": "Condividi",
+        "share_desc": "Invia il percorso a Organic Maps o altre app",
+        "success": "Percorso esportato con successo",
+        "error": "Errore durante l'esportazione"
+      }
     },
     "friendly_pages": {
       "title": "Pagine Amiche",

@@ -126,6 +126,11 @@
           "icon": "layers",
           "title": "Couches spécialisées",
           "desc": "CyclOSM, Waymarked Trails et données communautaires dans un visualiseur souverain."
+        },
+        {
+          "icon": "code",
+          "title": "Pile Open Source",
+          "desc": "Leaflet, OpenStreetMap, HeiGIT et Nominatim alimentent le visualiseur avec des données ouvertes et une confidentialité totale."
         }
       ],
       "layer_osm": "OpenStreetMap",
@@ -137,34 +142,34 @@
         "title": "Partagez votre itinéraire",
         "btn": "Contribuer"
       },
-                  "filters":  {
-                      "difficulty":  "Difficulté",
-                      "surface":  "Surface",
-                      "distance":  "Distance",
-                      "all":  "Toutes",
-                      "easy":  "Facile",
-                      "medium":  "Moyenne",
-                      "hard":  "Difficile",
-                      "paved":  "Goudron",
-                      "unpaved":  "Terre",
-                      "mixed":  "Mixte",
-                      "short":  "< 50 km",
-                      "medium_dist":  "50-150 km",
-                      "long":  "> 150 km",
-                      "showing":  "Affichage",
-                      "routes":  "itinéraires",
-                      "no_routes":  "Aucun itinéraire",
-                      "clear":  "Effacer filtres",
-                      "list_title":  "Itinéraires disponibles"
-                  },
-                  "export":  {
-                      "export":  "Exporter GPX",
-                      "export_desc":  "Téléchargez l'itinéraire filtré au format GPX pour la navigation hors ligne",
-                      "share":  "Partager",
-                      "share_desc":  "Envoyez l'itinéraire à Organic Maps ou autres apps",
-                      "success":  "Itinéraire exporté avec succès",
-                      "error":  "Erreur lors de l'exportation"
-                  }
+      "filters": {
+        "difficulty": "Difficulté",
+        "surface": "Surface",
+        "distance": "Distance",
+        "all": "Toutes",
+        "easy": "Facile",
+        "medium": "Moyenne",
+        "hard": "Difficile",
+        "paved": "Goudron",
+        "unpaved": "Terre",
+        "mixed": "Mixte",
+        "short": "< 50 km",
+        "medium_dist": "50-150 km",
+        "long": "> 150 km",
+        "showing": "Affichage",
+        "routes": "itinéraires",
+        "no_routes": "Aucun itinéraire",
+        "clear": "Effacer filtres",
+        "list_title": "Itinéraires disponibles"
+      },
+      "export": {
+        "export": "Exporter GPX",
+        "export_desc": "Téléchargez l'itinéraire filtré au format GPX pour la navigation hors ligne",
+        "share": "Partager",
+        "share_desc": "Envoyez l'itinéraire à Organic Maps ou autres apps",
+        "success": "Itinéraire exporté avec succès",
+        "error": "Erreur lors de l'exportation"
+      }
     },
     "friendly_pages": {
       "title": "Pages Amies",
