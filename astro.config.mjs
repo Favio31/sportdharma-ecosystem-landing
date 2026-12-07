@@ -53,7 +53,8 @@ export default defineConfig({
             urlPattern: ({ url }) => url.hostname.endsWith('workers.dev'),
             handler: 'NetworkOnly',
           }],
-        }
+        },
+        filter: (page) => page !== 'https://sportdharmaecosystem.com/'
       })
     ]
   }
