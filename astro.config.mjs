@@ -15,7 +15,8 @@ export default defineConfig({
       i18n: {
         defaultLocale: 'es',
         locales: { es: 'es', en: 'en', fr: 'fr', pt: 'pt', de: 'de', it: 'it' }
-      }
+      },
+      filter: (page) => page !== 'https://sportdharmaecosystem.com/'
     })
   ],
   vite: {
@@ -53,8 +54,7 @@ export default defineConfig({
             urlPattern: ({ url }) => url.hostname.endsWith('workers.dev'),
             handler: 'NetworkOnly',
           }],
-        },
-        filter: (page) => page !== 'https://sportdharmaecosystem.com/'
+        }
       })
     ]
   }
