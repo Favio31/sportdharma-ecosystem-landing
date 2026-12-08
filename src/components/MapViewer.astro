@@ -1041,14 +1041,17 @@ const fetchRouteWeather = async (coords) => {
     if (routesDrawer) {
       document.getElementById('toggle-routes').addEventListener('click', () => {
         routesDrawer.classList.remove('hidden');
+      document.body.classList.add('drawer-open');
       });
       
       routesDrawerBackdrop.addEventListener('click', () => {
         routesDrawer.classList.add('hidden');
+      document.body.classList.remove('drawer-open');
       });
       
       closeRoutesDrawer.addEventListener('click', () => {
         routesDrawer.classList.add('hidden');
+      document.body.classList.remove('drawer-open');
       });
     }
 

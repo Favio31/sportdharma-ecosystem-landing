@@ -48,3 +48,8 @@
 
 /* Ocultar control de minZoomIndicator de Leaflet */
 .leaflet-control-minZoomIndicator { display: none !important; }
+
+/* Ocultar LanguageSelector cuando el drawer de rutas está abierto */
+body.drawer-open .drawer-lang-selector {
+  display: none !important;
+}
