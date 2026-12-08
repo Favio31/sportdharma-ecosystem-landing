@@ -175,6 +175,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
   import hotline from 'leaflet-hotline';
   import * as turf from '@turf/turf';
   import Chart from 'chart.js/auto';
+  import 'leaflet-overpass-layer';
   const WORKER_URL = 'https://sportdharma-ors-proxy.faviosuenosapedal.workers.dev';
   hotline(L);
 
@@ -200,6 +201,22 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     osm.addTo(map);
     const poiLayer = L.layerGroup().addTo(map);
     const routePoiLayer = L.layerGroup().addTo(map);
+
+    // POIs con Overpass API (viewport)
+    const overpassViewport = new L.OverPassLayer({
+      query: '(nwr["amenity"="drinking_water"]({{bbox}});nwr["shop"="bicycle"]({{bbox}});nwr["amenity"="fuel"]({{bbox}});nwr["shop"="supermarket"]({{bbox}}););out center;',
+      minZoom: 13,
+      endPoint: 'https://overpass-api.de/api/',
+    });
+    map.addLayer(overpassViewport);
+
+    // POIs de ruta (se añaden cuando hay ruta planificada)
+    const overpassRoute = new L.OverPassLayer({
+      query: '(nwr["amenity"="drinking_water"]({{bbox}});nwr["shop"="bicycle"]({{bbox}});nwr["amenity"="fuel"]({{bbox}});nwr["shop"="supermarket"]({{bbox}}););out center;',
+      minZoom: 13,
+      endPoint: 'https://overpass-api.de/api/',
+    });
+
     L.control.layers({ [labels.osm]: osm, [labels.cyclosm]: cyclosm }, { [labels.cycle]: cycleLayer, [labels.hike]: hikeLayer }, { position: 'bottomright' }).addTo(map);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
     const LocateControl = L.Control.extend({
@@ -945,95 +962,7 @@ const fetchRouteWeather = async (coords) => {
       weatherPanelToggle.addEventListener('click', () => {
         weatherPanel.classList.toggle('collapsed');
       });
-    // === POIs con Overpass API (OPEX Mínimo, cache localStorage) ===
-const POI_CATEGORIES = {
-  hotel: { label: 'Alojamiento', tags: 'tourism=hotel,tourism=guest_house,tourism=hostel' },
-  camping: { label: 'Camping', tags: 'tourism=camp_site' },
-  supermarket: { label: 'Supermercado', tags: 'shop=supermarket' },
-  restaurant: { label: 'Restaurante', tags: 'amenity=restaurant,amenity=cafe,amenity=fast_food' },
-  fuel: { label: 'Combustible', tags: 'amenity=fuel' },
-  water: { label: 'Agua potable', tags: 'amenity=drinking_water' },
-  bicycle_repair: { label: 'Taller bicicletas', tags: 'shop=bicycle' },
-};
 
-function renderPOIs(pois, layer) {
-  layer.clearLayers();
-  pois.forEach(p => {
-    const marker = L.circleMarker([p.lat, p.lng], {
-      radius: 6,
-      fillColor: '#10b981',
-      color: '#fff',
-      weight: 1,
-      opacity: 1,
-      fillOpacity: 0.8
-    });
-    marker.bindPopup('<div style="font-family:monospace;font-size:12px;"><strong>' + p.name + '</strong><br/>' + p.category + '</div>');
-    layer.addLayer(marker);
-  });
-}
-
-async function updatePOIs() {
-  const bounds = map.getBounds();
-  const bbox = [bounds.getSouth(), bounds.getWest(), bounds.getNorth(), bounds.getEast()].join(',');
-  const cacheKey = 'poi_' + bbox;
-  const cached = localStorage.getItem(cacheKey);
-  if (cached) { renderPOIs(JSON.parse(cached), poiLayer); return; }
-  
-  const queries = Object.values(POI_CATEGORIES).flatMap(c => c.tags.split(',').map(p => { const kv = p.split('='); return 'nwr["' + kv[0] + '"="' + kv[1] + '"];'; })).join('');
-  const overpassUrl = 'https://overpass-api.de/api/interpreter?data=' + encodeURIComponent('[out:json][timeout:25];(' + queries + ');out body center;');
-  
-  try {
-    const r = await fetch(overpassUrl);
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const data = await r.json();
-    const pois = data.elements.map(e => ({
-      lat: e.center?.lat || e.lat,
-      lng: e.center?.lng || e.lon,
-      name: e.tags?.name || e.tags?.['name:es'] || e.tags?.['name:en'] || 'Sin nombre',
-      category: Object.entries(POI_CATEGORIES).find(([_, c]) => c.tags.split(',').some(t => e.tags && Object.keys(e.tags).some(k => t.includes(k))))?.[1]?.label || 'POI'
-    })).filter(p => p.lat && p.lng);
-    
-    localStorage.setItem(cacheKey, JSON.stringify(pois));
-    renderPOIs(pois, poiLayer);
-  } catch (e) { console.error('POIs error:', e); }
-}
-
-async function updateRoutePOIs() {
-  if (!plannedLine) { routePoiLayer.clearLayers(); return; }
-  const bounds = plannedLine.getBounds();
-  const bbox = [bounds.getSouth(), bounds.getWest(), bounds.getNorth(), bounds.getEast()].join(',');
-  const cacheKey = 'route_poi_' + bbox;
-  const cached = localStorage.getItem(cacheKey);
-  if (cached) { renderPOIs(JSON.parse(cached), routePoiLayer); return; }
-  
-  const categories = ['water', 'bicycle_repair', 'fuel', 'supermarket'];
-  const queries = categories.flatMap(c => POI_CATEGORIES[c].tags.split(',').map(p => { const kv = p.split('='); return 'nwr["' + kv[0] + '"="' + kv[1] + '"];'; })).join('');
-  const overpassUrl = 'https://overpass-api.de/api/interpreter?data=' + encodeURIComponent('[out:json][timeout:25];(' + queries + ');out body center;');
-  
-  try {
-    const r = await fetch(overpassUrl);
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const data = await r.json();
-    const pois = data.elements.map(e => ({
-      lat: e.center?.lat || e.lat,
-      lng: e.center?.lng || e.lon,
-      name: e.tags?.name || e.tags?.['name:es'] || e.tags?.['name:en'] || 'Sin nombre',
-      category: Object.entries(POI_CATEGORIES).find(([_, c]) => c.tags.split(',').some(t => e.tags && Object.keys(e.tags).some(k => t.includes(k))))?.[1]?.label || 'POI'
-    })).filter(p => p.lat && p.lng);
-    
-    localStorage.setItem(cacheKey, JSON.stringify(pois));
-    renderPOIs(pois, routePoiLayer);
-  } catch (e) { console.error('Route POIs error:', e); }
-}
-
-let poiDebounce;
-map.on('moveend', () => {
-  clearTimeout(poiDebounce);
-  poiDebounce = setTimeout(updatePOIs, 1000);
-});
-
-
-updatePOIs();
 
     }  const io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) { initVisor(e.target); io.unobserve(e.target); } }); }, { rootMargin: '200px' });
   document.querySelectorAll('[data-sde-visor]').forEach((el) => io.observe(el));
