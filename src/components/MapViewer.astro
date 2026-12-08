@@ -151,14 +151,14 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 
 
     <!-- Panel derecho: Clima en ruta (desktop) -->
-    <div id="weather-panel" class="fixed z-40 bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 rounded-lg shadow-[0_0_35px_rgba(16,185,129,0.2)] transition-all duration-300 hidden md:block" style="right: 60px; top: 60px; width: 280px;">
+    <div id="weather-panel" class="fixed z-40 bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 rounded-lg shadow-[0_0_35px_rgba(16,185,129,0.2)] transition-all duration-300 hidden md:block" style="right: 100px; top: 60px; width: 300px;">
       <div class="flex items-center justify-between p-2 border-b border-emerald-400/30">
-        <h3 class="font-mono text-emerald-300 text-xs uppercase tracking-wider">Clima en ruta</h3>
+        <h3 class="font-mono text-white text-xs uppercase tracking-wider">Clima en ruta</h3>
         <button id="weather-panel-toggle" class="text-emerald-400 hover:text-emerald-300 transition-transform duration-300">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
-      <div id="weather-panel-content" class="p-1 max-h-[calc(100vh-200px)] overflow-y-auto">
+      <div id="weather-panel-content" class="p-1 max-h-[calc(100vh-100px)] overflow-y-auto">
         <div id="weather-panel-loading" class="text-emerald-400/60 text-xs font-mono text-center py-4">Cargando clima...</div>
         <div id="weather-panel-viewport" class="hidden"></div>
         <div id="weather-panel-route" class="hidden"></div>
@@ -198,6 +198,8 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     const cycleLayer = L.tileLayer('https://tile.waymarkedtrails.org/cycling/{z}/{x}/{y}.png', { maxZoom: 18, attribution: wt });
     const hikeLayer = L.tileLayer('https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png', { maxZoom: 18, attribution: wt });
     osm.addTo(map);
+    const poiLayer = L.layerGroup().addTo(map);
+    const routePoiLayer = L.layerGroup().addTo(map);
     L.control.layers({ [labels.osm]: osm, [labels.cyclosm]: cyclosm }, { [labels.cycle]: cycleLayer, [labels.hike]: hikeLayer }, { position: 'bottomright' }).addTo(map);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
     const LocateControl = L.Control.extend({
@@ -227,8 +229,8 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 
     const routeLayer = L.geoJSON(null).addTo(map);
     const filters = { difficulty: 'all', surface: 'all', distance: 'all' };
-    const routeListEl = document.getElementById('route-list');
-    const routeCountEl = document.getElementById('route-count');
+    const routeListEl = document.getElementById('route-list-drawer');
+    const routeCountEl = document.getElementById('route-count-drawer');
     let filteredFeatures = [];
         let elevationChart = null;
     let origin = null;
@@ -236,6 +238,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     let waypoints = [];
     let plannedLine = null;
     let plannedCoords = [];
+    let isPlanningMode = false;
   let lastRouteWeather = null;
     let markersLayer = L.layerGroup().addTo(map);
 
@@ -499,11 +502,17 @@ const calcBearing = (p1, p2) => {
 const calcHeadwind = (routeBearing, windDirection) => {
   const angle = Math.abs(routeBearing - windDirection) % 360;
   const relAngle = angle > 180 ? 360 - angle : angle;
-  if (relAngle < 45 || relAngle > 315) return { icon: '⬆️', label: 'Viento en contra' };
-  if (relAngle >= 135 && relAngle <= 225) return { icon: '⬇️', label: 'Viento a favor' };
-  return { icon: '➡️', label: 'Viento lateral' };
+  const arrow = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(' + Math.round(relAngle) + 'deg)"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
+  let label = 'Viento lateral';
+  if (relAngle < 45) label = 'Viento en contra';
+  else if (relAngle >= 135) label = 'Viento a favor';
+  return { icon: arrow, label: label };
 };
 
+const SVG_THERMO = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>';
+const SVG_SUN = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+const SVG_RAIN = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>';
+const SVG_WIND = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>';
 const WMO_CODES = {
   0: { icon: '☀️', label: 'Despejado' },
   1: { icon: '🌤️', label: 'Mayormente despejado' },
@@ -573,14 +582,21 @@ const fetchRouteWeather = async (coords) => {
       cta.innerHTML = '<p class="text-emerald-400/60 text-[10px] font-mono">Calculá tu ruta para ver el clima por tramos →</p>';
       try {
         const center = map.getCenter();
-        const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + center.lat.toFixed(4) + '&longitude=' + center.lng.toFixed(4) + '&current=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m&timezone=auto';
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + center.lat.toFixed(4) + '&longitude=' + center.lng.toFixed(4) + '&current=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,uv_index&timezone=auto';
         const r = await fetch(url);
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const data = await r.json();
         const cur = data.current;
         if (!cur) throw new Error('Sin datos');
         const wmo = WMO_CODES[cur.weather_code] || { icon: '❓', label: 'Desconocido' };
-        viewportDiv.innerHTML = '<div class="weather-card"><div class="flex items-center justify-between"><span class="weather-card-label">Zona visible</span><span class="text-lg">' + wmo.icon + '</span></div><div class="weather-card-stats"><div>🌡️ ' + cur.temperature_2m + '°C</div><div>💧 ' + (cur.precipitation_probability ?? 0) + '%</div><div>💨 ' + cur.wind_speed_10m + ' km/h</div></div><div class="weather-card-desc">' + wmo.label + '</div></div>';
+        if (!window._geoCache || Math.abs(window._geoCache.lat - center.lat) > 0.01 || Math.abs(window._geoCache.lng - center.lng) > 0.01) {
+          try {
+            const geoR = await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + center.lat.toFixed(4) + '&lon=' + center.lng.toFixed(4) + '&accept-language=es&zoom=10');
+            if (geoR.ok) { const g = await geoR.json(); const a = g.address || {}; const city = a.city || a.town || a.village || a.municipality || a.hamlet || a.suburb || a.county || ''; const country = a.country || ''; if (city || country) { window._geoCache = { lat: center.lat, lng: center.lng, name: (city ? city + ', ' : '') + country }; } else if (g.display_name) { window._geoCache = { lat: center.lat, lng: center.lng, name: g.display_name.split(',').slice(0, 2).join(', ').trim() }; } }
+          } catch (e) {}
+        }
+        const placeName = (window._geoCache && window._geoCache.name) ? window._geoCache.name : 'Zona visible';
+        viewportDiv.innerHTML = '<div class="weather-card"><div class="flex items-center justify-between"><span class="weather-card-label">' + placeName + '</span><span class="text-lg">' + wmo.icon + '</span></div><div class="weather-card-stats"><div>' + SVG_THERMO + ' ' + cur.temperature_2m + '°C</div><div>' + SVG_SUN + ' UV ' + (cur.uv_index != null ? Number(cur.uv_index).toFixed(1) : '–') + '</div><div>' + SVG_RAIN + ' ' + (cur.precipitation_probability ?? 0) + '%</div><div>' + SVG_WIND + ' ' + cur.wind_speed_10m + ' km/h</div></div><div class="weather-card-desc">' + wmo.label + '</div></div>';
         viewportDiv.classList.remove('hidden');
         loading.classList.add('hidden');
       } catch (e) { console.warn('Clima viewport falló:', e); loading.textContent = 'Clima no disponible'; }
@@ -599,15 +615,15 @@ const fetchRouteWeather = async (coords) => {
       }
       if (emptyMsg) emptyMsg.classList.add('hidden');
       const n = lastRouteWeather.length;
-      const labels = ['Inicio', '25%', 'Mitad', '75%', 'Final'];
+      const labels = ['INICIO RECORRIDO', '25% RECORRIDO', '50% RECORRIDO', '75% RECORRIDO', 'FINAL RECORRIDO'];
       lastRouteWeather.forEach((point, idx) => {
         const cur = point.current;
         if (!cur) return;
         const wmo = WMO_CODES[cur.weather_code] || { icon: '❓', label: 'Desconocido' };
         const label = n === 1 ? 'Punto único' : (labels[idx] || 'Punto ' + (idx+1));
         const card = document.createElement('div');
-        card.className = 'p-3 bg-emerald-950/40 rounded border border-emerald-400/20';
-        card.innerHTML = '<div class="flex items-center justify-between mb-2"><span class="font-mono text-emerald-300 text-xs uppercase">' + label + '</span><span class="text-lg">' + wmo.icon + '</span></div><div class="grid grid-cols-4 gap-2 text-xs font-mono text-emerald-400/80"><div>🌡️ ' + cur.temperature_2m + '°C</div><div>🌞 UV ' + (cur.uv_index != null ? Number(cur.uv_index).toFixed(1) : '–') + '</div><div>💧 ' + (cur.precipitation_probability ?? 0) + '%</div><div>' + (routeBearing !== null ? calcHeadwind(routeBearing, cur.wind_direction_10m).icon : '💨') + ' ' + cur.wind_speed_10m + ' km/h</div></div><div class="text-[10px] text-emerald-400/50 mt-1">' + wmo.label + (routeBearing !== null ? ' · ' + calcHeadwind(routeBearing, cur.wind_direction_10m).label : '') + '</div>';
+        card.className = 'p-2 bg-emerald-950/40 rounded border border-emerald-400/20';
+        card.innerHTML = '<div class="flex items-center justify-between mb-2"><span class="font-mono text-white text-xs uppercase">' + label + '</span><span class="text-lg">' + wmo.icon + '</span></div><div class="grid grid-cols-4 gap-2 text-xs font-mono text-white"><div>' + SVG_THERMO + ' ' + cur.temperature_2m + '°C</div><div>' + SVG_SUN + ' UV ' + (cur.uv_index != null ? Number(cur.uv_index).toFixed(1) : '–') + '</div><div>' + SVG_RAIN + ' ' + (cur.precipitation_probability ?? 0) + '%</div><div>' + (routeBearing !== null ? calcHeadwind(routeBearing, cur.wind_direction_10m).icon : SVG_WIND) + ' ' + cur.wind_speed_10m + ' km/h</div></div><div class="text-[10px] text-white/70 mt-1">' + wmo.label + (routeBearing !== null ? ' · ' + calcHeadwind(routeBearing, cur.wind_direction_10m).label : '') + '</div>';
         container.appendChild(card);
       });
     };
@@ -641,7 +657,7 @@ const fetchRouteWeather = async (coords) => {
           const cur = lastRouteWeather[Math.floor(lastRouteWeather.length / 2)].current;
           if (cur) {
             const wmo = WMO_CODES[cur.weather_code] || { icon: '❓', label: 'Desconocido' };
-            weatherStr = ' | ' + wmo.icon + ' ' + cur.temperature_2m + '°C | 💧 ' + cur.precipitation_probability + '% | 💨 ' + cur.wind_speed_10m + ' km/h';
+            weatherStr = ' | ' + cur.temperature_2m + '°C | ' + cur.precipitation_probability + '% | ' + cur.wind_speed_10m + ' km/h';
           }
         }
         stats.textContent = 'Distancia: ' + distKm + ' km | Ascenso: ' + ascM + ' m | Tiempo: ' + timeH + ' h (' + route.src + ')' + weatherStr;
@@ -929,8 +945,100 @@ const fetchRouteWeather = async (coords) => {
       weatherPanelToggle.addEventListener('click', () => {
         weatherPanel.classList.toggle('collapsed');
       });
+    // === POIs con Overpass API (OPEX Mínimo, cache localStorage) ===
+const POI_CATEGORIES = {
+  hotel: { label: 'Alojamiento', tags: 'tourism=hotel,tourism=guest_house,tourism=hostel' },
+  camping: { label: 'Camping', tags: 'tourism=camp_site' },
+  supermarket: { label: 'Supermercado', tags: 'shop=supermarket' },
+  restaurant: { label: 'Restaurante', tags: 'amenity=restaurant,amenity=cafe,amenity=fast_food' },
+  fuel: { label: 'Combustible', tags: 'amenity=fuel' },
+  water: { label: 'Agua potable', tags: 'amenity=drinking_water' },
+  bicycle_repair: { label: 'Taller bicicletas', tags: 'shop=bicycle' },
+};
+
+function renderPOIs(pois, layer) {
+  layer.clearLayers();
+  pois.forEach(p => {
+    const marker = L.circleMarker([p.lat, p.lng], {
+      radius: 6,
+      fillColor: '#10b981',
+      color: '#fff',
+      weight: 1,
+      opacity: 1,
+      fillOpacity: 0.8
+    });
+    marker.bindPopup('<div style="font-family:monospace;font-size:12px;"><strong>' + p.name + '</strong><br/>' + p.category + '</div>');
+    layer.addLayer(marker);
+  });
+}
+
+async function updatePOIs() {
+  const bounds = map.getBounds();
+  const bbox = [bounds.getSouth(), bounds.getWest(), bounds.getNorth(), bounds.getEast()].join(',');
+  const cacheKey = 'poi_' + bbox;
+  const cached = localStorage.getItem(cacheKey);
+  if (cached) { renderPOIs(JSON.parse(cached), poiLayer); return; }
+  
+  const queries = Object.values(POI_CATEGORIES).flatMap(c => c.tags.split(',').map(p => { const kv = p.split('='); return 'nwr["' + kv[0] + '"="' + kv[1] + '"];'; })).join('');
+  const overpassUrl = 'https://overpass-api.de/api/interpreter?data=' + encodeURIComponent('[out:json][timeout:25];(' + queries + ');out body center;');
+  
+  try {
+    const r = await fetch(overpassUrl);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    const pois = data.elements.map(e => ({
+      lat: e.center?.lat || e.lat,
+      lng: e.center?.lng || e.lon,
+      name: e.tags?.name || e.tags?.['name:es'] || e.tags?.['name:en'] || 'Sin nombre',
+      category: Object.entries(POI_CATEGORIES).find(([_, c]) => c.tags.split(',').some(t => e.tags && Object.keys(e.tags).some(k => t.includes(k))))?.[1]?.label || 'POI'
+    })).filter(p => p.lat && p.lng);
+    
+    localStorage.setItem(cacheKey, JSON.stringify(pois));
+    renderPOIs(pois, poiLayer);
+  } catch (e) { console.error('POIs error:', e); }
+}
+
+async function updateRoutePOIs() {
+  if (!plannedLine) { routePoiLayer.clearLayers(); return; }
+  const bounds = plannedLine.getBounds();
+  const bbox = [bounds.getSouth(), bounds.getWest(), bounds.getNorth(), bounds.getEast()].join(',');
+  const cacheKey = 'route_poi_' + bbox;
+  const cached = localStorage.getItem(cacheKey);
+  if (cached) { renderPOIs(JSON.parse(cached), routePoiLayer); return; }
+  
+  const categories = ['water', 'bicycle_repair', 'fuel', 'supermarket'];
+  const queries = categories.flatMap(c => POI_CATEGORIES[c].tags.split(',').map(p => { const kv = p.split('='); return 'nwr["' + kv[0] + '"="' + kv[1] + '"];'; })).join('');
+  const overpassUrl = 'https://overpass-api.de/api/interpreter?data=' + encodeURIComponent('[out:json][timeout:25];(' + queries + ');out body center;');
+  
+  try {
+    const r = await fetch(overpassUrl);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    const pois = data.elements.map(e => ({
+      lat: e.center?.lat || e.lat,
+      lng: e.center?.lng || e.lon,
+      name: e.tags?.name || e.tags?.['name:es'] || e.tags?.['name:en'] || 'Sin nombre',
+      category: Object.entries(POI_CATEGORIES).find(([_, c]) => c.tags.split(',').some(t => e.tags && Object.keys(e.tags).some(k => t.includes(k))))?.[1]?.label || 'POI'
+    })).filter(p => p.lat && p.lng);
+    
+    localStorage.setItem(cacheKey, JSON.stringify(pois));
+    renderPOIs(pois, routePoiLayer);
+  } catch (e) { console.error('Route POIs error:', e); }
+}
+
+let poiDebounce;
+map.on('moveend', () => {
+  clearTimeout(poiDebounce);
+  poiDebounce = setTimeout(updatePOIs, 1000);
+});
+
+
+updatePOIs();
+
     }  const io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) { initVisor(e.target); io.unobserve(e.target); } }); }, { rootMargin: '200px' });
   document.querySelectorAll('[data-sde-visor]').forEach((el) => io.observe(el));
+
+
 </script>
 
 <style>
