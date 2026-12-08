@@ -1,4 +1,4 @@
----
+﻿---
 import 'leaflet/dist/leaflet.css';
 
 const { lang, layer_osm = 'OpenStreetMap', layer_cycle = 'Ciclorutas', layer_hike = 'Senderos', layer_cyclosm = 'CyclOSM', filterLabels = '{}', exportLabels = '{}' } = Astro.props;
@@ -104,13 +104,9 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         {ex.share}
       </button>
       <button id="toggle-routes" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-2">
-        <span>Rutas</span>
+        <span>Rutas Disponibles</span>
         <span id="routes-count-badge" class="font-mono text-emerald-400/70 text-[10px]">(0)</span>
         <svg class="w-3 h-3 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-      </button>
-      <button id="toggle-route-details" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-2 hidden">
-        <span>Detalles</span>
-        <svg class="w-3 h-3 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
       </button>
     </div>
 
@@ -131,22 +127,9 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       </div>
     </div>
 
-    <!-- Drawer de detalles de ruta (clima por tramo) -->
-    <div id="route-details-drawer" class="fixed inset-0 z-50 hidden">
-      <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" id="route-details-backdrop"></div>
-      <div class="absolute right-0 top-0 bottom-0 w-96 bg-[#022c22]/95 backdrop-blur-md border-l border-emerald-400/30 overflow-y-auto">
-        <div class="p-4 border-b border-emerald-400/30 flex items-center justify-between">
-          <h3 class="font-mono text-emerald-300 text-sm uppercase tracking-wider">Detalles de Ruta</h3>
-          <button id="close-route-details" class="text-emerald-400 hover:text-emerald-300">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-          </button>
-        </div>
-        <div class="p-4">
-          <div id="route-details-content" class="space-y-3"></div>
-          <p id="route-details-empty" class="font-mono text-emerald-400/60 text-xs mt-4 hidden">Sin datos de clima</p>
-        </div>
-      </div>
-    </div>
+    <!-- Contenedor oculto para clima de ruta (usado por weather-panel) -->
+    <div id="route-details-content" class="hidden"></div>
+    <p id="route-details-empty" class="hidden">Sin datos de clima</p>
 
 
 
@@ -344,7 +327,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       if (navigator.share && navigator.canShare({ files: [file] })) {
         try { await navigator.share({ files: [file], title: 'SportDharma Route', text: ex.share_desc }); }
         catch (err) { console.error('Share failed:', err); }
-      } else { downloadGPX(gpxContent, filename); }
+      } else { try { await navigator.clipboard.writeText(window.location.href); const toast = document.createElement('div'); toast.textContent = 'Enlace copiado al portapapeles'; toast.className = 'fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-emerald-400/90 text-emerald-950 font-mono text-xs shadow-lg'; document.body.appendChild(toast); setTimeout(() => toast.remove(), 2500); } catch (err) { console.error('Clipboard failed:', err); alert('No se pudo compartir: ' + err.message); } }
     };
 
     const geocodeSearch = async (query) => {
@@ -528,7 +511,7 @@ const calcHeadwind = (routeBearing, windDirection) => {
 
 const SVG_THERMO = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>';
 const SVG_SUN = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
-const SVG_RAIN = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>';
+const SVG_RAIN = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>';
 const SVG_WIND = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>';
 const WMO_CODES = {
   0: { icon: '☀️', label: 'Despejado' },
@@ -934,24 +917,6 @@ const fetchRouteWeather = async (coords) => {
       });
     }
 
-    // Drawer de detalles de ruta
-    const routeDetailsDrawer = document.getElementById('route-details-drawer');
-    const routeDetailsBackdrop = document.getElementById('route-details-backdrop');
-    const closeRouteDetails = document.getElementById('close-route-details');
-
-    if (routeDetailsDrawer) {
-      document.getElementById('toggle-route-details').addEventListener('click', () => {
-        routeDetailsDrawer.classList.remove('hidden');
-      });
-
-      routeDetailsBackdrop.addEventListener('click', () => {
-        routeDetailsDrawer.classList.add('hidden');
-      });
-
-      closeRouteDetails.addEventListener('click', () => {
-        routeDetailsDrawer.classList.add('hidden');
-      });
-    }
 
 
 
