@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant hover (&:hover);
@@ -44,3 +44,7 @@
     100%      { transform: perspective(600px) rotateY(0deg);   color: #ffffff; }
   }
 }
+
+
+/* Ocultar control de minZoomIndicator de Leaflet */
+.leaflet-control-minZoomIndicator { display: none !important; }
