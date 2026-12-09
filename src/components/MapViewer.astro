@@ -528,16 +528,38 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       if (elevationChart) elevationChart.destroy();
+      
+      const SURFACE_COLORS = { paved: '#10b981', cobble: '#a78bfa', gravel: '#f59e0b', unpaved: '#ef4444', unknown: '#6b7280' };
+      
+      let borderColor = '#10b981';
+      let backgroundColor = 'rgba(16,185,129,0.2)';
+      let segmentConfig = {};
+      
+      if (surfaceData && surfaceData.segs && surfaceData.segs.length > 0) {
+        const segs = surfaceData.segs;
+        const step = Math.max(1, Math.floor(coords.length / segs.length));
+        const surfaceByPoint = [];
+        for (let i = 0; i < coords.length; i++) {
+          const segIdx = Math.min(Math.floor(i / step), segs.length - 1);
+          surfaceByPoint.push(segs[segIdx].surface || 'unknown');
+        }
+        borderColor = (ctx) => SURFACE_COLORS[surfaceByPoint[ctx.p0DataIndex]] || '#6b7280';
+        backgroundColor = (ctx) => {
+          const color = SURFACE_COLORS[surfaceByPoint[ctx.p0DataIndex]] || '#6b7280';
+          return color + '33';
+        };
+        segmentConfig = { borderColor, backgroundColor };
+      }
+      
       elevationChart = new Chart(ctx, {
         type: 'line',
         data: {
           labels: coords.map((_, i) => i),
-          datasets: [{ label: 'Elevación (m)', data: elevations, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.2)', fill: true, tension: 0.3, pointRadius: 0 }]
+          datasets: [{ label: 'Elevación (m)', data: elevations, borderColor: borderColor, backgroundColor: backgroundColor, fill: true, tension: 0.3, pointRadius: 0, segment: segmentConfig }]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { display: false }, y: { beginAtZero: false, grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#6ee7b7', font: { size: 10 } } } } }
       });
       
-      // Actualizar stats de ruta (altitud + pendiente)
       renderRutaStats(coords);
     };
 
@@ -577,16 +599,66 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       return { min: Math.round(Math.min(...eles)), max: Math.round(Math.max(...eles)), asc: Math.round(asc), desc: Math.round(desc), maxGrad: computeMaxGradient(coords) };
     };
 
+    const detectClimbs = (coords) => {
+      if (!coords || coords.length < 20) return [];
+      const n = coords.length;
+      const dist = new Array(n).fill(0);
+      for (let i = 1; i < n; i++) dist[i] = dist[i-1] + turf.distance([coords[i-1].lng, coords[i-1].lat], [coords[i].lng, coords[i].lat], { units: 'kilometers' });
+      const raw = coords.map(c => c.ele || 0);
+      const half = 4;
+      const se = raw.map((_, i) => {
+        let sum = 0, cnt = 0;
+        for (let k = Math.max(0, i - half); k <= Math.min(n - 1, i + half); k++) { sum += raw[k]; cnt++; }
+        return sum / cnt;
+      });
+      const DROP = 25;
+      const climbs = [];
+      let i = 0;
+      while (i < n - 1) {
+        let j = i, peak = se[i], peakJ = i;
+        while (j < n - 1) {
+          j++;
+          if (se[j] > peak) { peak = se[j]; peakJ = j; }
+          if (peak - se[j] > DROP) break;
+        }
+        const dKm = dist[peakJ] - dist[i];
+        const eM = peak - se[i];
+        if (dKm >= 1.5 && eM >= 50) {
+          const g = (eM / (dKm * 1000)) * 100;
+          let cat = null;
+          if (g >= 7 && dKm >= 15) cat = { name: 'HC', icon: '🔴' };
+          else if (g >= 6 && dKm >= 8) cat = { name: 'Cat 1', icon: '🟠' };
+          else if (g >= 5 && dKm >= 4) cat = { name: 'Cat 2', icon: '🟡' };
+          else if (g >= 4 && dKm >= 2) cat = { name: 'Cat 3', icon: '🟢' };
+          else if (g >= 3.5) cat = { name: 'Cat 4', icon: '🔵' };
+          if (cat) climbs.push({ distance: dKm, elevation: Math.round(eM), gradient: g, category: cat });
+        }
+        i = Math.max(peakJ, j) + 1;
+      }
+      return climbs.sort((a, b) => b.gradient - a.gradient);
+    };
+
     const renderRutaStats = (coords) => {
       const el = document.getElementById('ruta-data');
       if (!el || !coords || !coords.length) return;
       const s = computeAltitudeStats(coords);
-      el.innerHTML =
+      const climbs = detectClimbs(coords);
+      let html =
         '<div>Alt. mínima<br><span class="text-emerald-300">' + s.min + ' m</span></div>' +
         '<div>Alt. máxima<br><span class="text-emerald-300">' + s.max + ' m</span></div>' +
         '<div>Ascenso<br><span class="text-emerald-300">' + s.asc + ' m</span></div>' +
         '<div>Descenso<br><span class="text-emerald-300">' + s.desc + ' m</span></div>' +
         '<div class="col-span-2">Pendiente máxima<br><span class="text-emerald-300">' + s.maxGrad + ' %</span></div>';
+      html += '<div class="col-span-2 mt-3 pt-3 border-t border-emerald-400/20"><div class="font-mono text-emerald-300 text-[10px] uppercase mb-2">Puertos detectados (' + climbs.length + ')</div>';
+      if (climbs.length === 0) {
+        html += '<div class="text-emerald-400/50 text-[10px]">Sin puertos: terreno llano u ondulaciones suaves.</div>';
+      } else {
+        climbs.slice(0, 6).forEach(cl => {
+          html += '<div class="flex items-center justify-between mb-1 text-xs"><span>' + cl.category.icon + ' ' + cl.category.name + '</span><span class="text-emerald-100/70">' + cl.distance.toFixed(1) + ' km @ ' + cl.gradient.toFixed(1) + '%</span></div>';
+        });
+      }
+      html += '</div>';
+      el.innerHTML = html;
     };
 
     const renderSuperficieStats = (pct) => {
@@ -1037,6 +1109,7 @@ const fetchRouteWeather = async (coords) => {
           if (surfaceData && surfaceData.found && surfaceData.pct.unknown < 90) {
             renderSuperficieStats(surfaceData.pct, surfaceData.inferred);
             if (routeViewMode === 'surface') drawSurfaceRoute(surfaceData.segs);
+            if (plannedCoords && plannedCoords.length) updateElevationChart(plannedCoords);
           } else if (sd) {
             sd.innerHTML = '<span class="text-amber-300">Sin datos de superficie.</span><br><span class="text-emerald-400/50 text-[9px]">BRouter no respondió. Reintentá en unos segundos.</span><br><button id="retry-surface" class="mt-2 px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-[10px] uppercase">Reintentar</button>';
             const rb = document.getElementById('retry-surface');
