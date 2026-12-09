@@ -333,7 +333,8 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 
     
     async function updateRoutePOIs(coords) {
-      if (!coords || coords.length < 2) { routePoiLayer.clearLayers(); return; }
+      routePoiLayer.clearLayers();
+      if (!coords || coords.length < 2) return;
       const step = Math.max(1, Math.ceil(coords.length / 30));
       const pts = coords.filter((_, i) => i % step === 0 || i === coords.length - 1);
       const poly = pts.map((p) => p[0].toFixed(4) + ',' + p[1].toFixed(4)).join(',');
@@ -1068,15 +1069,30 @@ const fetchRouteWeather = async (coords) => {
     };
 
         const clearRoute = () => {
+      if (overpassViewport) map.removeLayer(overpassViewport);
+      if (overpassRoute) map.removeLayer(overpassRoute);
       markersLayer.clearLayers();
+      if (poiLayer) poiLayer.clearLayers();
+      if (routePoiLayer) routePoiLayer.clearLayers();
+      if (surfaceLines) { surfaceLines.forEach(l => map.removeLayer(l)); surfaceLines = []; }
       if (plannedLine) { map.removeLayer(plannedLine); plannedLine = null; }
       plannedCoords = [];
       origin = null; destination = null; waypoints = [];
+      surfaceData = null;
+      lastRouteWeather = null;
       document.getElementById('from-input').value = '';
       document.getElementById('to-input').value = '';
       document.getElementById('route-stats').textContent = 'Distancia: 0 km | Ascenso: 0 m';
       updateStatus();
       if (elevationChart) { elevationChart.destroy(); elevationChart = null; }
+      const routePanel = document.getElementById('weather-panel-route');
+      const viewportPanel = document.getElementById('weather-panel-viewport');
+      if (routePanel) routePanel.innerHTML = '';
+      if (viewportPanel) viewportPanel.innerHTML = '';
+      const rutaData = document.getElementById('ruta-data');
+      if (rutaData) rutaData.innerHTML = '<div>Alt. mínima<br><span class="text-emerald-300">—</span></div><div>Alt. máxima<br><span class="text-emerald-300">—</span></div><div>Ascenso<br><span class="text-emerald-300">—</span></div><div>Descenso<br><span class="text-emerald-300">—</span></div><div class="col-span-2">Pendiente máxima<br><span class="text-emerald-300">—</span></div>';
+      const superficieData = document.getElementById('superficie-data');
+      if (superficieData) superficieData.innerHTML = 'Calculá una ruta para analizar el piso.';
     };
 
     const applyFilters = () => {
@@ -1289,6 +1305,7 @@ const fetchRouteWeather = async (coords) => {
       if (b) b.addEventListener('click', () => {
         tabs.forEach(x => { setTabActive(x.btn, x === t); const cc = document.getElementById(x.content); if (cc) cc.classList.toggle('hidden', x !== t); });
         routeViewMode = t.view;
+        localStorage.setItem('sde-active-tab', t.btn);
         if (t.view === 'surface' && surfaceData && surfaceData.found && surfaceData.pct && surfaceData.pct.unknown < 90) { if (plannedLine) { map.removeLayer(plannedLine); plannedLine = null; } drawSurfaceRoute(surfaceData.segs); }
         else { if (surfaceLines) { surfaceLines.forEach(l => map.removeLayer(l)); surfaceLines = []; } if (plannedCoords && plannedCoords.length) drawHotline(plannedCoords, false); if (t.view === 'surface') { const sd = document.getElementById('superficie-data'); if (sd) sd.innerHTML = '<span class="text-amber-300">Servidor de mapas saturado.</span><br><span class="text-emerald-400/50 text-[9px]">La ruta mantiene el color por elevación. Reintentá más tarde.</span>'; } }
       });
