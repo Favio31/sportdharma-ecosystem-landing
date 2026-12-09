@@ -212,23 +212,24 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     const poiLayer = L.layerGroup().addTo(map);
     const routePoiLayer = L.layerGroup().addTo(map);
 
-    // POIs con Overpass API (viewport)
-    const overpassViewport = new L.OverPassLayer({
-      query: '(nwr["amenity"="drinking_water"]({{bbox}});nwr["shop"="bicycle"]({{bbox}});nwr["amenity"="fuel"]({{bbox}});nwr["shop"="supermarket"]({{bbox}});nwr["amenity"="pharmacy"]({{bbox}});nwr["amenity"="toilets"]({{bbox}});nwr["amenity"="hospital"]({{bbox}});nwr["amenity"="atm"]({{bbox}}););out center;',
-      minZoom: 13,
-      endPoint: 'https://overpass-api.de/api/',
-    });
-    map.addLayer(overpassViewport);
-
     // POIs de ruta (se añaden cuando hay ruta planificada)
     const overpassRoute = new L.OverPassLayer({
       query: '(nwr["amenity"="drinking_water"]({{bbox}});nwr["shop"="bicycle"]({{bbox}});nwr["amenity"="fuel"]({{bbox}});nwr["shop"="supermarket"]({{bbox}});nwr["amenity"="pharmacy"]({{bbox}});nwr["amenity"="toilets"]({{bbox}});nwr["amenity"="hospital"]({{bbox}});nwr["amenity"="atm"]({{bbox}}););out center;',
       minZoom: 13,
-      endPoint: 'https://overpass-api.de/api/',
+      endPoint: 'https://overpass.kumi.systems/api/',
     });
 
     L.control.layers({ [labels.osm]: osm, [labels.cyclosm]: cyclosm, 'Topografico': opentopo }, { [labels.cycle]: cycleLayer, [labels.hike]: hikeLayer }, { position: 'bottomright' }).addTo(map);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+    // POIs del viewport via updatePOIs (rotacion endpoints + cache)
+    let poiTimer = null;
+    function schedulePOIs() {
+      clearTimeout(poiTimer);
+      poiTimer = setTimeout(updatePOIs, 600);
+    }
+    map.on('moveend', schedulePOIs);
+    map.whenReady(updatePOIs);
     const LocateControl = L.Control.extend({
       options: { position: 'bottomright' },
       onAdd: () => {
@@ -258,17 +259,12 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 
     // === POIs Overpass ===
     const POI_CATEGORIES = {
-      hotel: { label: 'Hotel', filters: [['tourism', 'hotel|hostel|guest_house']] },
-      camping: { label: 'Camping', filters: [['tourism', 'camp_site']] },
-      supermarket: { label: 'Supermercado', filters: [['shop', 'supermarket']] },
-      restaurant: { label: 'Restaurante', filters: [['amenity', 'restaurant|cafe|fast_food']] },
       fuel: { label: 'Combustible', filters: [['amenity', 'fuel']] },
       water: { label: 'Agua potable', filters: [['amenity', 'drinking_water']] },
       bike: { label: 'Taller de bicis', filters: [['shop', 'bicycle']] },
       pharmacy: { label: 'Farmacia', filters: [['amenity', 'pharmacy']] },
       toilet: { label: 'Bano publico', filters: [['amenity', 'toilets']] },
       hospital: { label: 'Hospital', filters: [['amenity', 'hospital']] },
-      atm: { label: 'Cajero', filters: [['amenity', 'atm']] },
     };
     const POI_MIN_ZOOM = 9;
     const OVERPASS_ENDPOINTS = ['https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass-api.de/api/interpreter'];
@@ -315,8 +311,9 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 
     async function updatePOIs() {
       if (map.getZoom() < POI_MIN_ZOOM) { return; }
-      const cd = parseInt(localStorage.getItem('poi_cooldown') || '0', 10);
-      if (Date.now() < cd) { return; }
+      // Cooldown desactivado temporalmente para debug
+      // const cd = parseInt(localStorage.getItem('poi_cooldown') || '0', 10);
+      // if (Date.now() < cd) { return; }
       const b = map.getBounds();
       const s = Math.floor(b.getSouth() * 10) / 10, w = Math.floor(b.getWest() * 10) / 10;
       const n = Math.ceil(b.getNorth() * 10) / 10, e = Math.ceil(b.getEast() * 10) / 10;
@@ -332,7 +329,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         for (const cat of Object.values(POI_CATEGORIES)) {
           for (const [k, v] of cat.filters) parts.push('nwr["' + k + '"~"^(' + v + ')$"](' + [s,w,n,e].join(',') + ');');
         }
-        const query = '[out:json][timeout:25];(' + parts.join('') + ');out center tags 300;';
+        const query = '[out:json][timeout:15];(' + parts.join('') + ');out center tags 300;';
         const pois = await fetchOverpass(query, poiAbort.signal);
         localStorage.setItem(key, JSON.stringify({ t: Date.now(), d: pois }));
         renderPOIs(pois, poiLayer);
@@ -362,8 +359,6 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         renderPOIs(pois, routePoiLayer);
       } catch (err) { if (err.name !== 'AbortError') console.warn('POIs de ruta:', err.message); }
     }
-    let poiTimer = null;
-    map.on('moveend', () => { clearTimeout(poiTimer); poiTimer = setTimeout(updatePOIs, 600); });
     
     const loadRouteFromURL = async () => {
       try {
@@ -1159,7 +1154,6 @@ const fetchRouteWeather = async (coords) => {
     };
 
         const clearRoute = () => {
-      if (overpassViewport) map.removeLayer(overpassViewport);
       if (overpassRoute) map.removeLayer(overpassRoute);
       markersLayer.clearLayers();
       if (poiLayer) poiLayer.clearLayers();
