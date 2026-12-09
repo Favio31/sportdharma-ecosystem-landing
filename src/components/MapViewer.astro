@@ -176,6 +176,15 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         <p class="text-emerald-400/60 text-[10px] font-mono">Calculá tu ruta para ver el clima por tramos →</p>
       </div>
     </div>
+    <!-- Chevron flotante para recuperar panel derecho -->
+    <button id="weather-panel-chevron" class="fixed z-50 top-1/2 -translate-y-1/2 right-0 w-6 h-10 rounded-l-md bg-[#022c22]/95 border border-r-0 border-emerald-400/30 text-emerald-400 hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center justify-center shadow-lg hidden" title="Mostrar panel de clima">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+    <!-- Botón mapa completo (aparece cuando ambos paneles están ocultos) -->
+    <button id="full-map-btn" class="fixed z-50 bottom-8 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-[#022c22]/95 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors shadow-lg hidden" title="Mostrar todos los paneles">
+      <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+      Mapa completo
+    </button>
 </div>
 
 <script>
@@ -219,8 +228,8 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       endPoint: 'https://overpass.kumi.systems/api/',
     });
 
-    L.control.layers({ 'OpenStreetMap': osm, 'CyclOSM': cyclosm, 'Topografico': opentopo }, { 'Ciclorutas': cycleLayer, 'Senderos': hikeLayer }, { position: 'bottomright', collapsed: false }).addTo(map);
-    L.control.zoom({ position: 'bottomright' }).addTo(map);
+    L.control.layers({ 'OpenStreetMap': osm, 'CyclOSM': cyclosm, 'Topografico': opentopo }, { 'Ciclorutas': cycleLayer, 'Senderos': hikeLayer }, { position: 'bottomleft', collapsed: false }).addTo(map);
+    L.control.zoom({ position: 'bottomleft' }).addTo(map);
 
     // POIs del viewport via updatePOIs (rotacion endpoints + cache)
     let poiTimer = null;
@@ -231,11 +240,11 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     map.on('moveend', schedulePOIs);
     map.whenReady(updatePOIs);
     const LocateControl = L.Control.extend({
-      options: { position: 'bottomright' },
+      options: { position: 'bottomleft' },
       onAdd: () => {
         const btn = L.DomUtil.create('button', 'leaflet-control-locate');
         btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
-        btn.style.cssText = 'width:36px;height:36px;background:#fff;border:2px solid #10b981;border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;';
+        btn.style.cssText = 'width:34px;height:34px;background:rgba(2,44,34,.95);border:1px solid rgba(16,185,129,.4);border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 12px rgba(16,185,129,.15);';
         btn.title = 'Mi ubicación';
         btn.addEventListener('click', () => {
           if (!navigator.geolocation) { alert('Geolocalización no disponible'); return; }
@@ -1276,8 +1285,10 @@ const fetchRouteWeather = async (coords) => {
   };
     document.getElementById('hide-panel').addEventListener('click', () => {
       const panel = document.getElementById('side-panel');
+      const mapContainer = document.getElementById('map');
       const btn = document.getElementById('hide-panel');
       const isHidden = panel.classList.toggle('panel-hidden');
+      mapContainer.classList.toggle('panel-hidden', isHidden);
       btn.classList.toggle('panel-moved', isHidden);
       btn.innerHTML = isHidden
         ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>'
@@ -1424,18 +1435,81 @@ const fetchRouteWeather = async (coords) => {
 
 
 
-    // Colapso del panel de clima
+    // Colapso del panel de clima con chevron flotante
     const weatherPanel = document.getElementById('weather-panel');
     const weatherPanelToggle = document.getElementById('weather-panel-toggle');
+    const weatherPanelChevron = document.getElementById('weather-panel-chevron');
+    const fullMapBtn = document.getElementById('full-map-btn');
+    const sidePanel = document.getElementById('side-panel');
+    
+    function updatePanelVisibility() {
+      const leftHidden = sidePanel.classList.contains('panel-hidden');
+      const rightHidden = weatherPanel.classList.contains('collapsed');
+      
+      // Mostrar chevron derecho cuando panel derecho está oculto
+      if (rightHidden) {
+        weatherPanelChevron.classList.add('visible');
+      } else {
+        weatherPanelChevron.classList.remove('visible');
+      }
+      
+      // Mostrar botón mapa completo cuando ambos están ocultos
+      if (leftHidden && rightHidden) {
+        fullMapBtn.classList.add('visible');
+      } else {
+        fullMapBtn.classList.remove('visible');
+      }
+      
+      // Persistencia
+      localStorage.setItem('sde-left-panel', leftHidden ? 'hidden' : 'visible');
+      localStorage.setItem('sde-right-panel', rightHidden ? 'hidden' : 'visible');
+    }
+    
     if (weatherPanel && weatherPanelToggle) {
       weatherPanelToggle.addEventListener('click', () => {
         weatherPanel.classList.toggle('collapsed');
+        updatePanelVisibility();
       });
+    }
+    
+    if (weatherPanelChevron) {
+      weatherPanelChevron.addEventListener('click', () => {
+        weatherPanel.classList.remove('collapsed');
+        updatePanelVisibility();
+      });
+    }
+    
+    if (fullMapBtn) {
+      fullMapBtn.addEventListener('click', () => {
+        sidePanel.classList.remove('panel-hidden');
+        weatherPanel.classList.remove('collapsed');
+        document.getElementById('map').classList.remove('panel-hidden');
+        const btn = document.getElementById('hide-panel');
+        btn.classList.remove('panel-moved');
+        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>';
+        updatePanelVisibility();
+      });
+    }
+    
+    // Restaurar estado desde localStorage
+    const savedLeft = localStorage.getItem('sde-left-panel');
+    const savedRight = localStorage.getItem('sde-right-panel');
+    if (savedLeft === 'hidden') {
+      sidePanel.classList.add('panel-hidden');
+      document.getElementById('map').classList.add('panel-hidden');
+      const btn = document.getElementById('hide-panel');
+      btn.classList.add('panel-moved');
+      btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>';
+    }
+    if (savedRight === 'hidden') {
+      weatherPanel.classList.add('collapsed');
+    }
+    updatePanelVisibility();
       
 
 
 
-    }  const io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) { initVisor(e.target); io.unobserve(e.target); } }); }, { rootMargin: '200px' });
+    const io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) { initVisor(e.target); io.unobserve(e.target); } }); }, { rootMargin: '200px' });
   document.querySelectorAll('[data-sde-visor]').forEach((el) => io.observe(el));
 
 
@@ -1465,12 +1539,15 @@ const fetchRouteWeather = async (coords) => {
   #routes-chevron.rotated {
     transform: rotate(180deg);
   }
-  #weather-panel.collapsed { width: 40px !important; overflow: hidden; }
+  #weather-panel { transition: all 0.3s ease; }
+  #weather-panel.collapsed { width: 0 !important; overflow: hidden; opacity: 0; pointer-events: none; }
   #weather-panel.collapsed #weather-panel-content,
   #weather-panel.collapsed #weather-panel-cta,
   #weather-panel.collapsed h3 { display: none; }
-  #weather-panel.collapsed #weather-panel-toggle { transform: rotate(180deg); }
   #weather-panel-toggle { transition: transform 0.3s ease; }
+  #weather-panel-chevron { transition: opacity 0.3s ease; }
+  #weather-panel-chevron.visible { display: flex !important; }
+  #full-map-btn.visible { display: flex !important; }
   .weather-card { padding: 4px; background: rgba(6, 78, 59, 0.3); border: 1px solid rgba(52, 211, 153, 0.2); border-radius: 6px; }
   .weather-card-label { font-family: ui-monospace, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: rgb(110, 231, 183); margin-bottom: 2px; }
   .weather-card-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; font-family: ui-monospace, monospace; font-size: 10px; color: rgba(167, 243, 208, 0.8); }
