@@ -53,3 +53,39 @@
 body.drawer-open .drawer-lang-selector {
   display: none !important;
 }
+
+/* SDE layer control */
+.leaflet-control-layers {
+  background: rgba(2,44,34,.95) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(16,185,129,.3) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 0 20px rgba(16,185,129,.15);
+  color: #6ee7b7 !important;
+}
+.leaflet-control-layers::before {
+  content: 'CAPAS DEL MAPA';
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: #34d399;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(16,185,129,.2);
+}
+.leaflet-control-layers label {
+  color: #a7f3d0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+}
+.leaflet-control-layers input[type="radio"],
+.leaflet-control-layers input[type="checkbox"] {
+  accent-color: #10b981;
+  width: 14px;
+  height: 14px;
+}
+.leaflet-control-layers-separator {
+  border-color: rgba(16,185,129,.2) !important;
+}

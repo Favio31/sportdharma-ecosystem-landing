@@ -219,7 +219,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       endPoint: 'https://overpass.kumi.systems/api/',
     });
 
-    L.control.layers({ [labels.osm]: osm, [labels.cyclosm]: cyclosm, 'Topografico': opentopo }, { [labels.cycle]: cycleLayer, [labels.hike]: hikeLayer }, { position: 'bottomright' }).addTo(map);
+    L.control.layers({ 'OpenStreetMap': osm, 'CyclOSM': cyclosm, 'Topografico': opentopo }, { 'Ciclorutas': cycleLayer, 'Senderos': hikeLayer }, { position: 'bottomright', collapsed: false }).addTo(map);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
 
     // POIs del viewport via updatePOIs (rotacion endpoints + cache)
