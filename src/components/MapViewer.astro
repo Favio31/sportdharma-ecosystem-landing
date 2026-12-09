@@ -204,6 +204,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
   // Clima inicial del viewport
   setTimeout(() => { if (typeof updateWeatherPanel === 'function') updateWeatherPanel(); }, 1500);
     const cyclosm = L.tileLayer('https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png', { maxZoom: 20, attribution: '&copy; CyclOSM' });
+    const opentopo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '&copy; OpenTopoMap (CC-BY-SA)' });
     const wt = '&copy; Waymarked Trails';
     const cycleLayer = L.tileLayer('https://tile.waymarkedtrails.org/cycling/{z}/{x}/{y}.png', { maxZoom: 18, attribution: wt });
     const hikeLayer = L.tileLayer('https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png', { maxZoom: 18, attribution: wt });
@@ -213,7 +214,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 
     // POIs con Overpass API (viewport)
     const overpassViewport = new L.OverPassLayer({
-      query: '(nwr["amenity"="drinking_water"]({{bbox}});nwr["shop"="bicycle"]({{bbox}});nwr["amenity"="fuel"]({{bbox}});nwr["shop"="supermarket"]({{bbox}}););out center;',
+      query: '(nwr["amenity"="drinking_water"]({{bbox}});nwr["shop"="bicycle"]({{bbox}});nwr["amenity"="fuel"]({{bbox}});nwr["shop"="supermarket"]({{bbox}});nwr["amenity"="pharmacy"]({{bbox}});nwr["amenity"="toilets"]({{bbox}});nwr["amenity"="hospital"]({{bbox}});nwr["amenity"="atm"]({{bbox}}););out center;',
       minZoom: 13,
       endPoint: 'https://overpass-api.de/api/',
     });
@@ -221,12 +222,12 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 
     // POIs de ruta (se añaden cuando hay ruta planificada)
     const overpassRoute = new L.OverPassLayer({
-      query: '(nwr["amenity"="drinking_water"]({{bbox}});nwr["shop"="bicycle"]({{bbox}});nwr["amenity"="fuel"]({{bbox}});nwr["shop"="supermarket"]({{bbox}}););out center;',
+      query: '(nwr["amenity"="drinking_water"]({{bbox}});nwr["shop"="bicycle"]({{bbox}});nwr["amenity"="fuel"]({{bbox}});nwr["shop"="supermarket"]({{bbox}});nwr["amenity"="pharmacy"]({{bbox}});nwr["amenity"="toilets"]({{bbox}});nwr["amenity"="hospital"]({{bbox}});nwr["amenity"="atm"]({{bbox}}););out center;',
       minZoom: 13,
       endPoint: 'https://overpass-api.de/api/',
     });
 
-    L.control.layers({ [labels.osm]: osm, [labels.cyclosm]: cyclosm }, { [labels.cycle]: cycleLayer, [labels.hike]: hikeLayer }, { position: 'bottomright' }).addTo(map);
+    L.control.layers({ [labels.osm]: osm, [labels.cyclosm]: cyclosm, 'Topografico': opentopo }, { [labels.cycle]: cycleLayer, [labels.hike]: hikeLayer }, { position: 'bottomright' }).addTo(map);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
     const LocateControl = L.Control.extend({
       options: { position: 'bottomright' },
@@ -264,6 +265,10 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       fuel: { label: 'Combustible', filters: [['amenity', 'fuel']] },
       water: { label: 'Agua potable', filters: [['amenity', 'drinking_water']] },
       bike: { label: 'Taller de bicis', filters: [['shop', 'bicycle']] },
+      pharmacy: { label: 'Farmacia', filters: [['amenity', 'pharmacy']] },
+      toilet: { label: 'Bano publico', filters: [['amenity', 'toilets']] },
+      hospital: { label: 'Hospital', filters: [['amenity', 'hospital']] },
+      atm: { label: 'Cajero', filters: [['amenity', 'atm']] },
     };
     const POI_MIN_ZOOM = 9;
     const OVERPASS_ENDPOINTS = ['https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass-api.de/api/interpreter'];
@@ -300,7 +305,10 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         }
         if (!cat) continue;
         const name = tags.name || '(sin nombre)';
-        L.circleMarker([lat, lng], { radius: 6, color: '#065f46', weight: 1.5, fillColor: '#34d399', fillOpacity: 0.85 })
+        const POI_COLOR = { pharmacy: '#ef4444', toilet: '#3b82f6', hospital: '#dc2626', atm: '#f59e0b' };
+        const fillColor = POI_COLOR[cat] || '#34d399';
+        const strokeColor = POI_COLOR[cat] ? '#7f1d1d' : '#065f46';
+        L.circleMarker([lat, lng], { radius: 6, color: strokeColor, weight: 1.5, fillColor: fillColor, fillOpacity: 0.85 })
           .bindPopup('<strong>' + name + '</strong><br>' + POI_CATEGORIES[cat].label).addTo(layer);
       }
     }
@@ -661,14 +669,23 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       el.innerHTML = html;
     };
 
-    const renderSuperficieStats = (pct) => {
+    const renderSuperficieStats = (pct, inferred = false) => {
       const el = document.getElementById('superficie-data');
       if (!el) return;
-      el.innerHTML =
-        '<div class="flex justify-between"><span><span style="color:#10b981">■</span> ' + SURFACE_LABELS.paved + '</span><span class="text-emerald-300">' + pct.paved + '%</span></div>' +
-        '<div class="flex justify-between"><span><span style="color:#f59e0b">■</span> ' + SURFACE_LABELS.gravel + '</span><span class="text-emerald-300">' + pct.gravel + '%</span></div>' +
-        '<div class="flex justify-between"><span><span style="color:#ef4444">■</span> ' + SURFACE_LABELS.unpaved + '</span><span class="text-emerald-300">' + pct.unpaved + '%</span></div>' +
-        '<div class="flex justify-between"><span><span style="color:#6b7280">■</span> ' + SURFACE_LABELS.unknown + '</span><span class="text-emerald-300">' + pct.unknown + '%</span></div>';
+      const rows = [
+        ['paved', '#10b981'],
+        ['cobble', '#a78bfa'],
+        ['gravel', '#f59e0b'],
+        ['unpaved', '#ef4444'],
+        ['unknown', '#6b7280']
+      ];
+      let html = '';
+      for (const [key, color] of rows) {
+        const val = (pct && typeof pct[key] === 'number') ? pct[key] : 0;
+        html += '<div class="flex justify-between"><span><span style="color:' + color + '">■</span> ' + SURFACE_LABELS[key] + '</span><span class="text-emerald-300">' + val + '%</span></div>';
+      }
+      if (inferred) html += '<span class="text-[9px] text-amber-300">(inferido de tipo de via)</span>';
+      el.innerHTML = html;
     };
 
     const classifySurface = (s) => {
