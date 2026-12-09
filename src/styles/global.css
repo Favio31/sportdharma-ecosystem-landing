@@ -89,3 +89,54 @@ body.drawer-open .drawer-lang-selector {
 .leaflet-control-layers-separator {
   border-color: rgba(16,185,129,.2) !important;
 }
+
+/* SDE control dock (zoom + locate) */
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 0 16px rgba(16,185,129,.15) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+.leaflet-control-zoom a,
+.leaflet-bar a {
+  background: rgba(2,44,34,.95) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(16,185,129,.25) !important;
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 32px !important;
+  font-size: 18px !important;
+}
+.leaflet-control-zoom a:hover,
+.leaflet-bar a:hover {
+  background: #10b981 !important;
+  color: #022c22 !important;
+}
+.leaflet-control-locate:hover {
+  background: #10b981 !important;
+  border-color: #10b981 !important;
+}
+.leaflet-control-locate svg { stroke: #6ee7b7; }
+.leaflet-control-locate:hover svg { stroke: #022c22; }
+
+/* SDE: empujar controles bottomleft al lado del panel lateral */
+.leaflet-bottom.leaflet-left {
+  margin-left: 340px;
+}
+
+/* SDE: controles se mueven con el panel */
+#map:not(.panel-hidden) .leaflet-bottom.leaflet-left {
+  margin-left: 332px;
+}
+#map.panel-hidden .leaflet-bottom.leaflet-left {
+  margin-left: 10px;
+}
+
+/* SDE layers topright */
+.leaflet-top.leaflet-right {
+  margin-right: 310px;
+}
+
+#elevation-chart-container.collapsed #chart-tab-btn {
+  transform: translateX(-50%) rotate(180deg);
+}
