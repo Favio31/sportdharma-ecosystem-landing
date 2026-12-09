@@ -132,9 +132,13 @@ body.drawer-open .drawer-lang-selector {
   margin-left: 10px;
 }
 
-/* SDE layers topright */
+/* SDE layers topright (debajo de PDI) */
 .leaflet-top.leaflet-right {
-  margin-right: 310px;
+  margin-right: 320px;
+  margin-top: 255px;
+}
+#map.weather-collapsed .leaflet-top.leaflet-right {
+  margin-right: 10px;
 }
 
 #elevation-chart-container.collapsed #chart-tab-btn {
