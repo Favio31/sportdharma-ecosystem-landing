@@ -62,7 +62,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
           <p class="font-mono text-emerald-400 text-[10px] uppercase tracking-wider mb-1">Perfil de bicicleta</p>
           <div class="flex flex-wrap gap-1">
             <button type="button" data-bike-profile="cycling-regular" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Regular</button>
-            <button type="button" data-bike-profile="cycling-road" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Ruta</button>
+            <button type="button" data-bike-profile="cycling-road" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Perfil</button>
             <button type="button" data-bike-profile="cycling-mountain" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Montaña</button>
             <button type="button" data-bike-profile="cycling-tour" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Touring</button>
             <button type="button" data-bike-profile="cycling-electric" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">E-bike</button>
@@ -136,15 +136,41 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     <!-- Panel derecho: Clima en ruta (desktop) -->
     <div id="weather-panel" class="fixed z-40 bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 rounded-lg shadow-[0_0_35px_rgba(16,185,129,0.2)] transition-all duration-300 hidden md:block" style="right: 100px; top: 60px; width: 300px;">
       <div class="flex items-center justify-between p-2 border-b border-emerald-400/30">
-        <h3 class="font-mono text-white text-xs uppercase tracking-wider">Clima en ruta</h3>
-        <button id="weather-panel-toggle" class="text-emerald-400 hover:text-emerald-300 transition-transform duration-300">
+        <div class="flex gap-1 flex-1">
+          <button id="tab-clima" class="panel-tab flex-1 px-1 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-[9px] uppercase">Clima</button>
+          <button id="tab-perfil" class="panel-tab flex-1 px-1 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[9px] uppercase">Perfil</button>
+          <button id="tab-superficie" class="panel-tab flex-1 px-1 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[9px] uppercase">Superficie</button>
+        </div>
+        <button id="weather-panel-toggle" class="text-emerald-400 hover:text-emerald-300 transition-transform duration-300 ml-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
       <div id="weather-panel-content" class="p-1 max-h-[calc(100vh-100px)] overflow-y-auto">
-        <div id="weather-panel-loading" class="text-emerald-400/60 text-xs font-mono text-center py-4">Cargando clima...</div>
-        <div id="weather-panel-viewport" class="hidden"></div>
-        <div id="weather-panel-route" class="hidden"></div>
+        <div id="tab-content-clima">
+          <div id="weather-panel-loading" class="text-emerald-400/60 text-xs font-mono text-center py-4">Cargando clima...</div>
+          <div id="weather-panel-viewport" class="hidden"></div>
+          <div id="weather-panel-route" class="hidden"></div>
+        </div>
+        <div id="tab-content-perfil" class="hidden">
+          <div class="p-2 bg-emerald-950/40 rounded border border-emerald-400/20 mb-2">
+            <div class="font-mono text-emerald-300 text-[10px] uppercase mb-2">Perfil de ruta</div>
+            <div id="ruta-data" class="grid grid-cols-2 gap-2 text-xs font-mono text-emerald-100/80">
+              <div>Alt. mínima<br><span class="text-emerald-300">—</span></div>
+              <div>Alt. máxima<br><span class="text-emerald-300">—</span></div>
+              <div>Ascenso<br><span class="text-emerald-300">—</span></div>
+              <div>Descenso<br><span class="text-emerald-300">—</span></div>
+              <div class="col-span-2">Pendiente máxima<br><span class="text-emerald-300">—</span></div>
+            </div>
+          </div>
+          <div class="font-mono text-emerald-400/50 text-[9px]">La ruta se colorea por elevación (verde→rojo).</div>
+        </div>
+        <div id="tab-content-superficie" class="hidden">
+          <div class="p-2 bg-emerald-950/40 rounded border border-emerald-400/20 mb-2">
+            <div class="font-mono text-emerald-300 text-[10px] uppercase mb-2">Tipo de superficie</div>
+            <div id="superficie-data" class="text-xs font-mono text-emerald-100/80">Calculá una ruta para analizar el piso.</div>
+          </div>
+          <div class="font-mono text-emerald-400/50 text-[9px]">La ruta se colorea por tipo de piso.</div>
+        </div>
       </div>
       <div id="weather-panel-cta" class="px-2 pb-2 pt-1 border-t border-emerald-400/20">
         <p class="text-emerald-400/60 text-[10px] font-mono">Calculá tu ruta para ver el clima por tramos →</p>
@@ -365,6 +391,10 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     const routeCountEl = document.getElementById('route-count-drawer');
     let filteredFeatures = [];
         let elevationChart = null;
+    let surfaceLines = [];
+    let surfaceData = null;
+    let routeExtras = null;
+    let routeViewMode = 'elevation';
     let origin = null;
     let destination = null;
     let waypoints = [];
@@ -505,6 +535,9 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { display: false }, y: { beginAtZero: false, grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#6ee7b7', font: { size: 10 } } } } }
       });
+      
+      // Actualizar stats de ruta (altitud + pendiente)
+      renderRutaStats(coords);
     };
 
     const computeAscent = (coords) => {
@@ -512,6 +545,185 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       for (let i = 1; i < coords.length; i++) { const d = (coords[i].ele || 0) - (coords[i-1].ele || 0); if (d > 0) asc += d; }
       return Math.round(asc);
     };
+
+    const computeMaxGradient = (coords) => {
+      let maxGrad = 0;
+      const MIN_SEG_M = 150;
+      let i = 0;
+      while (i < coords.length - 1) {
+        let j = i + 1, dDist = 0;
+        while (j < coords.length && dDist * 1000 < MIN_SEG_M) {
+          dDist += turf.distance([coords[j-1].lng, coords[j-1].lat], [coords[j].lng, coords[j].lat], { units: 'kilometers' });
+          j++;
+        }
+        if (dDist > 0) {
+          const dEle = Math.abs((coords[j-1].ele || 0) - (coords[i].ele || 0));
+          const grad = (dEle / (dDist * 1000)) * 100;
+          if (grad > maxGrad) maxGrad = grad;
+        }
+        i = j - 1;
+      }
+      return Math.min(35, Math.round(maxGrad * 10) / 10);
+    };
+
+    const computeAltitudeStats = (coords) => {
+      const eles = coords.map(c => c.ele || 0);
+      let asc = 0, desc = 0;
+      for (let i = 1; i < coords.length; i++) {
+        const d = (coords[i].ele || 0) - (coords[i-1].ele || 0);
+        if (d > 0) asc += d; else desc -= d;
+      }
+      return { min: Math.round(Math.min(...eles)), max: Math.round(Math.max(...eles)), asc: Math.round(asc), desc: Math.round(desc), maxGrad: computeMaxGradient(coords) };
+    };
+
+    const renderRutaStats = (coords) => {
+      const el = document.getElementById('ruta-data');
+      if (!el || !coords || !coords.length) return;
+      const s = computeAltitudeStats(coords);
+      el.innerHTML =
+        '<div>Alt. mínima<br><span class="text-emerald-300">' + s.min + ' m</span></div>' +
+        '<div>Alt. máxima<br><span class="text-emerald-300">' + s.max + ' m</span></div>' +
+        '<div>Ascenso<br><span class="text-emerald-300">' + s.asc + ' m</span></div>' +
+        '<div>Descenso<br><span class="text-emerald-300">' + s.desc + ' m</span></div>' +
+        '<div class="col-span-2">Pendiente máxima<br><span class="text-emerald-300">' + s.maxGrad + ' %</span></div>';
+    };
+
+    const renderSuperficieStats = (pct) => {
+      const el = document.getElementById('superficie-data');
+      if (!el) return;
+      el.innerHTML =
+        '<div class="flex justify-between"><span><span style="color:#10b981">■</span> ' + SURFACE_LABELS.paved + '</span><span class="text-emerald-300">' + pct.paved + '%</span></div>' +
+        '<div class="flex justify-between"><span><span style="color:#f59e0b">■</span> ' + SURFACE_LABELS.gravel + '</span><span class="text-emerald-300">' + pct.gravel + '%</span></div>' +
+        '<div class="flex justify-between"><span><span style="color:#ef4444">■</span> ' + SURFACE_LABELS.unpaved + '</span><span class="text-emerald-300">' + pct.unpaved + '%</span></div>' +
+        '<div class="flex justify-between"><span><span style="color:#6b7280">■</span> ' + SURFACE_LABELS.unknown + '</span><span class="text-emerald-300">' + pct.unknown + '%</span></div>';
+    };
+
+    const classifySurface = (s) => {
+      if (!s || s === 'unknown') return 'unknown';
+      if (['cobblestone','sett','paving_stones','paved_stones','pebblestone','granite_sett','bricks','brick','unhewn_cobblestone'].includes(s)) return 'cobble';
+      if (['paved','asphalt','concrete','metal','wood','paver_brick','chipseal','bitmac','tarmac'].includes(s)) return 'paved';
+      if (['gravel','fine_gravel','compacted','brokenstone'].includes(s)) return 'gravel';
+      if (['unpaved','dirt','ground','earth','sand','grass','mud','track','native','rock','stone'].includes(s)) return 'unpaved';
+      return 'unknown';
+    };
+
+    const inferSurfaceFromHighway = (h) => {
+      if (!h) return 'unknown';
+      if (['motorway','motorway_link','trunk','trunk_link','primary','primary_link','secondary','secondary_link','residential','living_street'].includes(h)) return 'paved';
+      if (['tertiary','tertiary_link','unclassified'].includes(h)) return 'paved';
+      if (['track','path','footway','cycleway','bridleway','steps'].includes(h)) return 'unpaved';
+      if (['service'].includes(h)) return 'paved';
+      return 'unknown';
+    };
+    const SURFACE_COLORS = { paved: '#10b981', cobble: '#a78bfa', gravel: '#f59e0b', unpaved: '#ef4444', unknown: '#6b7280' };
+    const SURFACE_LABELS = { paved: 'Asfalto', cobble: 'Adoquín', gravel: 'Grava/ripio', unpaved: 'Tierra', unknown: 'Sin dato' };
+
+    const ORS_SURFACE_MAP = { 0:'unknown', 1:'paved', 2:'unpaved', 3:'paved', 4:'paved', 6:'paved', 7:'paved', 8:'gravel', 10:'gravel', 11:'unpaved', 12:'unpaved', 13:'unpaved', 14:'paved', 15:'unpaved', 17:'unpaved', 18:'paved' };
+
+    const buildSurfaceFromExtras = (extras, coords) => {
+      if (!extras || !extras.surface) return null;
+      const summary = extras.surface.summary || [];
+      if (!summary.length) return null;
+      let total = 0;
+      const dist = { paved: 0, gravel: 0, unpaved: 0, unknown: 0 };
+      for (const sm of summary) {
+        const cls = ORS_SURFACE_MAP[sm.value] || 'unknown';
+        dist[cls] += sm.amount || 0;
+        total += sm.amount || 0;
+      }
+      if (!total) return null;
+      const pct = {};
+      for (const kk in dist) pct[kk] = Math.round((dist[kk] / total) * 100);
+      const values = extras.surface.values || [];
+      const step = Math.max(1, Math.ceil(coords.length / 80));
+      const segs = [];
+      for (let i = 0; i < coords.length; i += step) {
+        const v = values.length ? values[Math.min(i, values.length - 1)] : 0;
+        segs.push({ lat: coords[i].lat, lng: coords[i].lng, surface: ORS_SURFACE_MAP[v] || 'unknown' });
+      }
+      return { segs, pct, found: true, inferred: false, source: 'ORS' };
+    };
+
+    const fetchRouteSurface = async (coords) => {
+      if (!coords || coords.length < 2) return { segs: [], pct: { paved: 0, cobble: 0, gravel: 0, unpaved: 0, unknown: 100 }, found: false, inferred: false };
+      const N_CHUNKS = 8;
+      const chunkSize = Math.ceil(coords.length / N_CHUNKS);
+      const chunks = [];
+      for (let i = 0; i < coords.length; i += chunkSize) chunks.push(coords.slice(i, i + chunkSize));
+      console.log('Superficie: consultando', chunks.length, 'tramos...');
+      const results = await Promise.allSettled(chunks.map(ch => querySurfaceChunk(ch)));
+      const allWays = [];
+      results.forEach((r, i) => { if (r.status === 'fulfilled' && r.value.length) { allWays.push(...r.value); console.log('  Tramo', i+1, ':', r.value.length, 'ways'); } else if (r.status === 'rejected') { console.warn('  Tramo', i+1, 'falló:', r.reason.message); } });
+      if (!allWays.length) { console.warn('Superficie: sin ways en ningún tramo'); return { segs: coords.filter((_,i) => i % Math.max(1,Math.ceil(coords.length/40))===0).map(p => ({ lat: p.lat, lng: p.lng, surface: 'unknown' })), pct: { paved: 0, cobble: 0, gravel: 0, unpaved: 0, unknown: 100 }, found: false, inferred: false }; }
+      const step = Math.max(1, Math.ceil(coords.length / 80));
+      const segs = coords.filter((_, i) => i % step === 0).map(p => ({ lat: p.lat, lng: p.lng, surface: 'unknown' }));
+      let hasSurfaceData = false;
+      for (const sg of segs) {
+        let best = null, bestD = Infinity;
+        for (const w of allWays) {
+          const dd = turf.distance([sg.lng, sg.lat], [w.center.lon, w.center.lat], { units: 'kilometers' });
+          if (dd < bestD) { bestD = dd; best = w; }
+        }
+        if (best && bestD < 1.5) {
+          if (best.tags && best.tags.surface) { sg.surface = classifySurface(best.tags.surface); hasSurfaceData = true; }
+          else if (best.tags && best.tags.highway) sg.surface = inferSurfaceFromHighway(best.tags.highway);
+        }
+      }
+      const counts = { paved: 0, cobble: 0, gravel: 0, unpaved: 0, unknown: 0 };
+      segs.forEach(sg => counts[sg.surface]++);
+      const total = segs.length || 1;
+      const pct = {};
+      for (const kk in counts) pct[kk] = Math.round((counts[kk] / total) * 100);
+      return { segs, pct, found: true, inferred: !hasSurfaceData };
+    };
+
+    const querySurfaceChunk = async (chunkCoords) => {
+      if (chunkCoords.length < 2) return [];
+      const lats = chunkCoords.map(p => p.lat), lngs = chunkCoords.map(p => p.lng);
+      const pad = 0.02;
+      const bbox = (Math.min(...lats) - pad) + ',' + (Math.min(...lngs) - pad) + ',' + (Math.max(...lats) + pad) + ',' + (Math.max(...lngs) + pad);
+      for (let k = 0; k < OVERPASS_ENDPOINTS.length; k++) {
+        const endpoint = OVERPASS_ENDPOINTS[(currentOverpassIdx + k) % OVERPASS_ENDPOINTS.length];
+        try {
+          const q = '[out:json][timeout:15];way["highway"](' + bbox + ');out center tags;';
+          const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(18000) });
+          if (r.ok) {
+            const d = await r.json();
+            const ways = (d.elements || []).filter(el => el.center && el.tags && el.tags.highway);
+            if (ways.length) return ways;
+          }
+        } catch (err) {}
+      }
+      return [];
+    };
+
+    const queryOverpassBbox = async (bbox) => {
+      for (let k = 0; k < OVERPASS_ENDPOINTS.length; k++) {
+        const endpoint = OVERPASS_ENDPOINTS[(currentOverpassIdx + k) % OVERPASS_ENDPOINTS.length];
+        try {
+          const q = '[out:json][timeout:15];way["highway"](' + bbox + ');out center;';
+          const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(20000) });
+          if (r.ok) {
+            const d = await r.json();
+            const ways = (d.elements || []).filter(el => el.center && el.tags && el.tags.highway);
+            if (ways.length) { currentOverpassIdx = (currentOverpassIdx + k) % OVERPASS_ENDPOINTS.length; return ways; }
+          }
+        } catch (err) { console.warn('Overpass bbox fallo:', endpoint, err.message); }
+      }
+      return [];
+    };
+
+    const drawSurfaceRoute = (segs) => {
+      if (plannedLine) { map.removeLayer(plannedLine); plannedLine = null; }
+      if (surfaceLines) { surfaceLines.forEach(l => map.removeLayer(l)); }
+      surfaceLines = [];
+      for (let i = 0; i < segs.length - 1; i++) {
+        const a = segs[i], b = segs[i+1];
+        surfaceLines.push(L.polyline([[a.lat, a.lng], [b.lat, b.lng]], { color: SURFACE_COLORS[a.surface], weight: 6, opacity: 0.9 }).addTo(map));
+      }
+    };
+
+
 
     const buildElevationProfile = async (latlngs) => {
       const sampled = sampleLine(latlngs);
@@ -799,6 +1011,37 @@ const fetchRouteWeather = async (coords) => {
         updateWeatherPanel();
         updateRouteURL();
         if (plannedCoords && plannedCoords.length) updateRoutePOIs(plannedCoords.map(c => [c.lat, c.lng]));
+        const surfKey = 'surf:v1:' + Math.round(origin.lat*1000) + ',' + Math.round(origin.lng*1000) + ',' + Math.round(destination.lat*1000) + ',' + Math.round(destination.lng*1000);
+        (async () => {
+          const sd = document.getElementById('superficie-data');
+          if (sd) sd.innerHTML = '<span class="text-emerald-400/60">Analizando superficie…</span>';
+          try {
+            const cached = localStorage.getItem(surfKey);
+            if (cached) {
+              surfaceData = JSON.parse(cached);
+              console.log('Superficie desde cache:', surfaceData.pct, 'fuente:', surfaceData.source);
+            } else {
+              surfaceData = await fetchRouteSurface(withEle);
+              if (surfaceData && surfaceData.found) {
+                localStorage.setItem(surfKey, JSON.stringify(surfaceData));
+                console.log('Superficie analizadas:', surfaceData.pct, 'fuente:', surfaceData.source);
+              } else {
+                console.warn('BRouter no devolvió datos de superficie');
+              }
+            }
+          } catch (err) {
+            console.error('Error analizando superficie:', err);
+            surfaceData = null;
+          }
+          if (surfaceData && surfaceData.found && surfaceData.pct.unknown < 90) {
+            renderSuperficieStats(surfaceData.pct, surfaceData.inferred);
+            if (routeViewMode === 'surface') drawSurfaceRoute(surfaceData.segs);
+          } else if (sd) {
+            sd.innerHTML = '<span class="text-amber-300">Sin datos de superficie.</span><br><span class="text-emerald-400/50 text-[9px]">BRouter no respondió. Reintentá en unos segundos.</span><br><button id="retry-surface" class="mt-2 px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-[10px] uppercase">Reintentar</button>';
+            const rb = document.getElementById('retry-surface');
+            if (rb) rb.addEventListener('click', () => { localStorage.removeItem(surfKey); calculateRoute(); });
+          }
+        })();
         map.fitBounds(L.latLngBounds(withEle.map(p => [p.lat, p.lng])), { padding: [50, 50] });
         updateElevationChart(withEle);
       } catch (e) {
@@ -1029,6 +1272,28 @@ const fetchRouteWeather = async (coords) => {
     renderRouteList(); updateStatus();
     setTimeout(() => map.invalidateSize(), 300);
     loadRouteFromURL();
+    // Tabs CLIMA / PERFIL / SUPERFICIE
+    const tabs = [
+      { btn: 'tab-clima', content: 'tab-content-clima', view: 'elevation' },
+      { btn: 'tab-perfil', content: 'tab-content-perfil', view: 'elevation' },
+      { btn: 'tab-superficie', content: 'tab-content-superficie', view: 'surface' }
+    ];
+    const setTabActive = (id, active) => {
+      const b = document.getElementById(id);
+      if (!b) return;
+      if (active) { b.classList.remove('bg-emerald-950/40','border-emerald-400/20','text-emerald-400'); b.classList.add('bg-emerald-400/20','border-emerald-400/40','text-emerald-300'); }
+      else { b.classList.remove('bg-emerald-400/20','border-emerald-400/40','text-emerald-300'); b.classList.add('bg-emerald-950/40','border-emerald-400/20','text-emerald-400'); }
+    };
+    tabs.forEach(t => {
+      const b = document.getElementById(t.btn);
+      if (b) b.addEventListener('click', () => {
+        tabs.forEach(x => { setTabActive(x.btn, x === t); const cc = document.getElementById(x.content); if (cc) cc.classList.toggle('hidden', x !== t); });
+        routeViewMode = t.view;
+        if (t.view === 'surface' && surfaceData && surfaceData.found && surfaceData.pct && surfaceData.pct.unknown < 90) { if (plannedLine) { map.removeLayer(plannedLine); plannedLine = null; } drawSurfaceRoute(surfaceData.segs); }
+        else { if (surfaceLines) { surfaceLines.forEach(l => map.removeLayer(l)); surfaceLines = []; } if (plannedCoords && plannedCoords.length) drawHotline(plannedCoords, false); if (t.view === 'surface') { const sd = document.getElementById('superficie-data'); if (sd) sd.innerHTML = '<span class="text-amber-300">Servidor de mapas saturado.</span><br><span class="text-emerald-400/50 text-[9px]">La ruta mantiene el color por elevación. Reintentá más tarde.</span>'; } }
+      });
+    });
+
   };
 
     
@@ -1065,6 +1330,8 @@ const fetchRouteWeather = async (coords) => {
       weatherPanelToggle.addEventListener('click', () => {
         weatherPanel.classList.toggle('collapsed');
       });
+      
+
 
 
     }  const io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) { initVisor(e.target); io.unobserve(e.target); } }); }, { rootMargin: '200px' });
@@ -1109,4 +1376,6 @@ const fetchRouteWeather = async (coords) => {
   .weather-card-desc { font-size: 9px; color: rgba(167, 243, 208, 0.5); margin-top: 0px; }
   #weather-panel-content::-webkit-scrollbar { width: 0px; background: transparent; }
   #weather-panel-content { scrollbar-width: none; }
+  .panel-tab { transition: all 0.2s ease; cursor: pointer; }
+  .panel-tab:hover { background: rgba(16, 185, 129, 0.3) !important; }
 </style>
