@@ -742,12 +742,23 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       routeCoords = coords;
       if (!elevationCanvas || !coords) return;
       
+      const gradients = computeGradientProfile(coords);
+      const cumKm = [0];
+      for (let i = 1; i < coords.length; i++) cumKm.push(cumKm[i-1] + turf.distance([coords[i-1].lng, coords[i-1].lat], [coords[i].lng, coords[i].lat], { units: 'kilometers' }));
+      
+      let verticalLine = null;
+      let tooltipEl = null;
+      
       const showElevationMarker = (e) => {
         const rect = elevationCanvas.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const ratio = x / rect.width;
         const idx = Math.min(Math.max(0, Math.round(ratio * (coords.length - 1))), coords.length - 1);
         const point = coords[idx];
+        const km = cumKm[idx];
+        const ele = point.ele || 0;
+        const grad = gradients[idx];
+        
         if (elevationMarker) map.removeLayer(elevationMarker);
         elevationMarker = L.circleMarker([point.lat, point.lng], {
           radius: 10,
@@ -756,13 +767,30 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
           weight: 2,
           fillOpacity: 1
         }).addTo(map);
+        
+        if (verticalLine) verticalLine.remove();
+        verticalLine = L.polyline([[point.lat, point.lng], [point.lat, point.lng]], {
+          color: '#fbbf24',
+          weight: 2,
+          dashArray: '5,5',
+          opacity: 0.7
+        }).addTo(map);
+        
+        if (!tooltipEl) {
+          tooltipEl = document.createElement('div');
+          tooltipEl.className = 'fixed z-50 bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/40 rounded-lg p-2 pointer-events-none';
+          tooltipEl.style.cssText = 'font-family: monospace; font-size: 10px; color: #6ee7b7;';
+          document.body.appendChild(tooltipEl);
+        }
+        tooltipEl.innerHTML = '<div class="font-bold text-emerald-300 mb-1">Km ' + km.toFixed(1) + '</div><div>Elevación: ' + Math.round(ele) + ' m</div><div>Pendiente: ' + grad.toFixed(1) + '%</div>';
+        tooltipEl.style.left = (e.clientX + 15) + 'px';
+        tooltipEl.style.top = (e.clientY - 10) + 'px';
       };
       
       const hideElevationMarker = () => {
-        if (elevationMarker) {
-          map.removeLayer(elevationMarker);
-          elevationMarker = null;
-        }
+        if (elevationMarker) { map.removeLayer(elevationMarker); elevationMarker = null; }
+        if (verticalLine) { verticalLine.remove(); verticalLine = null; }
+        if (tooltipEl) { tooltipEl.remove(); tooltipEl = null; }
       };
       
       elevationCanvas.addEventListener('mousemove', showElevationMarker);
@@ -828,8 +856,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
           plugins: { legend: { display: false } },
           scales: {
             x: { type: 'linear', min: 0, max: Math.round(totalKm), display: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#6ee7b7', font: { size: 10 }, maxRotation: 0, stepSize: stepKm }, title: { display: true, text: 'km', color: '#6ee7b7', font: { size: 9 } } },
-            y: { beginAtZero: false, grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#6ee7b7', font: { size: 10 } }, title: { display: true, text: 'Elevación (m)', color: '#6ee7b7', font: { size: 9 } } },
-            y1: { position: 'right', beginAtZero: true, max: 20, grid: { drawOnChartArea: false }, ticks: { color: '#fbbf24', font: { size: 9 }, callback: v => v + '%' }, title: { display: true, text: 'Pendiente (%)', color: '#fbbf24', font: { size: 9 } } }
+            y: { beginAtZero: false, grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#6ee7b7', font: { size: 10 } }, title: { display: true, text: 'Elevación (m)', color: '#6ee7b7', font: { size: 9 } } }
           }
         }
       });
@@ -1432,7 +1459,7 @@ const fetchRouteWeather = async (coords) => {
           if (surfaceData && surfaceData.found && surfaceData.pct.unknown < 90) {
             renderSuperficieStats(surfaceData.pct, surfaceData.inferred, parseFloat(distKm));
             const surfTimeH = calcTimeBySurface(distKm, surfaceData.pct);
-            stats.textContent = 'Distancia: ' + distKm + ' km | Ascenso: ' + ascM + ' m | Tiempo: ' + timeH + ' h (' + route.src + ') | ~' + surfTimeH + ' h por superficie' + weatherStr;
+            stats.textContent = 'Distancia: ' + distKm + ' km | Ascenso: ' + ascM + ' m | Tiempo: ' + timeH + ' h (' + route.src + ') | ~' + surfTimeH.total + ' h por superficie' + weatherStr;
             if (routeViewMode === 'surface') drawSurfaceRoute(surfaceData.segs);
             if (plannedCoords && plannedCoords.length) updateElevationChart(plannedCoords);
           } else if (sd) {
