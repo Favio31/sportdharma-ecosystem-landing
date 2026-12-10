@@ -306,7 +306,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     }
     map.on('moveend', schedulePOIs);
     const POI_MIN_ZOOM = 9;
-    map.whenReady(updatePOIs);
+    map.whenReady(() => setTimeout(updatePOIs, 0));
     const LocateControl = L.Control.extend({
       options: { position: 'bottomleft' },
       onAdd: () => {
@@ -1880,6 +1880,24 @@ const fetchRouteWeather = async (coords) => {
 
     
 
+    // Handler Importar GPX
+    document.getElementById('import-gpx')?.addEventListener('click', () => {
+      document.getElementById('import-gpx-input')?.click();
+    });
+    document.getElementById('import-gpx-input')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const coords = await parseGPXFile(file);
+        if (importedRouteLayer) map.removeLayer(importedRouteLayer);
+        importedRouteLayer = L.polyline(coords.map(c => [c.lat, c.lng]), { color: '#10b981', weight: 4, opacity: 0.8 }).addTo(map);
+        map.fitBounds(importedRouteLayer.getBounds(), { padding: [50, 50] });
+        updateElevationChart(coords);
+      } catch (err) {
+        alert('Error al importar GPX: ' + err.message);
+      }
+      e.target.value = '';
+    });
     // Drawer de rutas
     const routesDrawer = document.getElementById('routes-drawer');
     const routesDrawerBackdrop = document.getElementById('routes-drawer-backdrop');
@@ -1987,24 +2005,7 @@ const fetchRouteWeather = async (coords) => {
 
 
 
-    // Handler Importar GPX
-    document.getElementById('import-gpx')?.addEventListener('click', () => {
-      document.getElementById('import-gpx-input')?.click();
-    });
-    document.getElementById('import-gpx-input')?.addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const coords = await parseGPXFile(file);
-        if (importedRouteLayer) map.removeLayer(importedRouteLayer);
-        importedRouteLayer = L.polyline(coords.map(c => [c.lat, c.lng]), { color: '#10b981', weight: 4, opacity: 0.8 }).addTo(map);
-        map.fitBounds(importedRouteLayer.getBounds(), { padding: [50, 50] });
-        updateElevationChart(coords);
-      } catch (err) {
-        alert('Error al importar GPX: ' + err.message);
-      }
-      e.target.value = '';
-    });
+
     const io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) { initVisor(e.target); io.unobserve(e.target); } }); }, { rootMargin: '200px' });
   document.querySelectorAll('[data-sde-visor]').forEach((el) => io.observe(el));
 
@@ -2014,7 +2015,7 @@ const fetchRouteWeather = async (coords) => {
     const elevationCanvas = document.getElementById('elevation-chart');
     let elevationMarker = null;
     
-    if (elevationCanvas && elevationChart) {
+    if (false) {
       const showElevationMarker = (e) => {
         const rect = elevationCanvas.getBoundingClientRect();
         const x = e.clientX - rect.left;
