@@ -939,7 +939,22 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       el.innerHTML = html;
     };
 
-    const renderSuperficieStats = (pct, inferred = false) => {
+    const SURFACE_SPEED_KMH = { paved: 20, cobble: 12, gravel: 15, unpaved: 12, unknown: 15 };
+    const SURFACE_SPEED_LABEL = { paved: 'Asfalto', cobble: 'Adoquin', gravel: 'Grava/ripio', unpaved: 'Tierra', unknown: 'Sin dato' };
+    const calcTimeBySurface = (distKm, pct) => {
+      const breakdown = [];
+      let total = 0;
+      for (const k in SURFACE_SPEED_KMH) {
+        const p = (pct && pct[k]) || 0;
+        const km = distKm * p / 100;
+        const h = km / SURFACE_SPEED_KMH[k];
+        total += h;
+        breakdown.push({ key: k, km: km.toFixed(1), speed: SURFACE_SPEED_KMH[k], hours: h.toFixed(1), pct: p });
+      }
+      return { total: total.toFixed(1), breakdown };
+    };
+
+    const renderSuperficieStats = (pct, inferred = false, distKm = 0) => {
       const el = document.getElementById('superficie-data');
       if (!el) return;
       const rows = [
@@ -949,12 +964,33 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         ['unpaved', '#ef4444'],
         ['unknown', '#6b7280']
       ];
-      let html = '';
+      
+      // CUADRO 1: Tipo de superficie (porcentajes)
+      let html = '<div class="mb-3">';
+      html += '<div class="font-mono text-emerald-300 text-[10px] uppercase mb-2">Tipo de superficie</div>';
       for (const [key, color] of rows) {
         const val = (pct && typeof pct[key] === 'number') ? pct[key] : 0;
-        html += '<div class="flex justify-between"><span><span style="color:' + color + '">■</span> ' + SURFACE_LABELS[key] + '</span><span class="text-emerald-300">' + val + '%</span></div>';
+        html += '<div class="flex justify-between text-[10px] font-mono"><span><span style="color:' + color + '">■</span> ' + SURFACE_LABELS[key] + '</span><span class="text-emerald-300">' + val + '%</span></div>';
       }
-      if (inferred) html += '<span class="text-[9px] text-amber-300">(inferido de tipo de via)</span>';
+      if (inferred) html += '<div class="text-[9px] text-amber-300 mt-1">(inferido de tipo de via)</div>';
+      html += '</div>';
+      
+      // CUADRO 2: Tiempo por superficie (desglose completo)
+      if (distKm > 0) {
+        html += '<div class="mb-3">';
+        html += '<div class="font-mono text-emerald-300 text-[10px] uppercase mb-2">Tiempo por superficie</div>';
+        for (const [key, color] of rows) {
+          const val = (pct && typeof pct[key] === 'number') ? pct[key] : 0;
+          const km = (distKm * val / 100).toFixed(1);
+          const spd = SURFACE_SPEED_KMH[key];
+          const h = (distKm * val / 100 / spd).toFixed(1);
+          html += '<div class="text-[9px] font-mono text-emerald-400/80"><span style="color:' + color + '">■</span> ' + SURFACE_LABELS[key] + ' ' + km + ' km @ ' + spd + ' km/h = ' + h + ' h</div>';
+        }
+        const result = calcTimeBySurface(distKm, pct);
+        html += '<div class="mt-2 pt-2 border-t border-emerald-400/30 text-[10px] font-mono"><span class="text-emerald-300">Total estimado:</span> <span class="text-emerald-100 font-bold">' + result.total + ' h por superficie</span></div>';
+        html += '</div>';
+      }
+      
       el.innerHTML = html;
     };
 
@@ -1394,7 +1430,9 @@ const fetchRouteWeather = async (coords) => {
             surfaceData = null;
           }
           if (surfaceData && surfaceData.found && surfaceData.pct.unknown < 90) {
-            renderSuperficieStats(surfaceData.pct, surfaceData.inferred);
+            renderSuperficieStats(surfaceData.pct, surfaceData.inferred, parseFloat(distKm));
+            const surfTimeH = calcTimeBySurface(distKm, surfaceData.pct);
+            stats.textContent = 'Distancia: ' + distKm + ' km | Ascenso: ' + ascM + ' m | Tiempo: ' + timeH + ' h (' + route.src + ') | ~' + surfTimeH + ' h por superficie' + weatherStr;
             if (routeViewMode === 'surface') drawSurfaceRoute(surfaceData.segs);
             if (plannedCoords && plannedCoords.length) updateElevationChart(plannedCoords);
           } else if (sd) {
