@@ -61,11 +61,11 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         <div id="bike-profiles" class="mb-2 p-2 rounded bg-emerald-950/20 border border-emerald-400/20">
           <p class="font-mono text-emerald-400 text-[10px] uppercase tracking-wider mb-1">Perfil de bicicleta</p>
           <div class="flex flex-wrap gap-1">
-            <button type="button" data-bike-profile="cycling-regular" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Regular</button>
-            <button type="button" data-bike-profile="cycling-road" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Perfil</button>
-            <button type="button" data-bike-profile="cycling-mountain" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Montaña</button>
+            <button type="button" data-bike-profile="cycling-regular" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Ciclismo</button>
+            <button type="button" data-bike-profile="cycling-road" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Carrera</button>
+            <button type="button" data-bike-profile="cycling-mountain" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">MTB</button>
             <button type="button" data-bike-profile="cycling-tour" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Touring</button>
-            <button type="button" data-bike-profile="cycling-electric" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">E-bike</button>
+            <button type="button" data-bike-profile="cycling-electric" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">E-Bike</button>
           </div>
         </div>
         <label class="font-mono text-emerald-400 text-[10px] uppercase tracking-wider block mb-0.5">Desde</label>
@@ -83,7 +83,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
             <svg class="w-6 h-6 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M16 18a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M12 19v-4l-3 -3l5 -4l2 3h3"/></svg>
             <div>
               <p class="font-mono text-emerald-400 text-[9px] uppercase tracking-wider">Perfil activo</p>
-              <p id="bike-profile-current" class="font-mono text-emerald-300 text-xs">Regular</p>
+              <p id="bike-profile-current" class="font-mono text-emerald-300 text-xs">Ciclismo</p>
             </div>
           </div>
           <button id="bike-profile-cycle" class="px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-[10px] uppercase hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Cambiar</button>
@@ -1749,7 +1749,7 @@ const fetchRouteWeather = async (coords) => {
     const savedBikeProfile = localStorage.getItem('sde-bike-profile') || 'cycling-regular';
     
     // Aplicar perfil guardado
-    const PROFILE_NAMES = { 'cycling-regular': 'Regular', 'cycling-road': 'Perfil', 'cycling-mountain': 'Montana', 'cycling-tour': 'Touring', 'cycling-electric': 'E-bike' };
+    const PROFILE_NAMES = { 'cycling-regular': 'Ciclismo', 'cycling-road': 'Carrera', 'cycling-mountain': 'MTB', 'cycling-tour': 'Touring', 'cycling-electric': 'E-Bike' };
     const PROFILE_ORDER = ['cycling-regular', 'cycling-road', 'cycling-mountain', 'cycling-tour', 'cycling-electric'];
     travelMode = savedBikeProfile;
     bikeProfileBtns.forEach(btn => {
