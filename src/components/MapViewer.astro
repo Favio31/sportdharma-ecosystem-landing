@@ -266,10 +266,20 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
   setTimeout(() => { if (typeof updateWeatherPanel === 'function') updateWeatherPanel(); }, 1500);
     const cyclosm = L.tileLayer('https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png', { maxZoom: 20, attribution: '&copy; CyclOSM' });
     const opentopo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '&copy; OpenTopoMap (CC-BY-SA)' });
-    const wt = '&copy; Waymarked Trails';
-    const cycleLayer = L.tileLayer('https://tile.waymarkedtrails.org/cycling/{z}/{x}/{y}.png', { maxZoom: 18, attribution: wt });
-    const hikeLayer = L.tileLayer('https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png', { maxZoom: 18, attribution: wt });
+    // Rutas ciclistas: Waymarked Trails como base + GeoJSON coloreado como overlay
+    const BIKE_ROUTE_COLORS = { icn: '#dc2626', ncn: '#2563eb', rcn: '#16a34a', lcn: '#eab308' };
+    const BIKE_ROUTE_NAMES = { icn: 'Internacional', ncn: 'Nacional', rcn: 'Regional', lcn: 'Local' };
+    // Capa base: Waymarked Trails (siempre visible, estable)
+    const bikeRouteBase = L.tileLayer('https://tile.waymarkedtrails.org/cycling/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; Waymarked Trails', opacity: 0.6 });
+    // Capa overlay: GeoJSON coloreado por red (cuando Overpass funcione)
+    const bikeRouteLayers = {
+      icn: L.geoJSON(null, { style: { color: BIKE_ROUTE_COLORS.icn, weight: 4, opacity: 0.9 } }),
+      ncn: L.geoJSON(null, { style: { color: BIKE_ROUTE_COLORS.ncn, weight: 4, opacity: 0.9 } }),
+      rcn: L.geoJSON(null, { style: { color: BIKE_ROUTE_COLORS.rcn, weight: 4, opacity: 0.9 } }),
+      lcn: L.geoJSON(null, { style: { color: BIKE_ROUTE_COLORS.lcn, weight: 4, opacity: 0.9 } }),
+    };
     osm.addTo(map);
+    bikeRouteBase.addTo(map);
     const poiLayer = L.layerGroup().addTo(map);
     const routePoiLayer = L.layerGroup().addTo(map);
 
@@ -280,7 +290,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       endPoint: 'https://overpass.kumi.systems/api/',
     });
 
-    L.control.layers({ 'OpenStreetMap': osm, 'CyclOSM': cyclosm, 'Topografico': opentopo }, { 'Ciclorutas': cycleLayer, 'Senderos': hikeLayer }, { position: 'topright', collapsed: false }).addTo(map);
+    const layersControl = L.control.layers({ 'OpenStreetMap': osm, 'CyclOSM': cyclosm, 'Topografico': opentopo }, { 'Rutas ciclistas (Waymarked Trails)': bikeRouteBase }, { position: 'topright', collapsed: false }).addTo(map);
     L.control.zoom({ position: 'bottomleft' }).addTo(map);
 
     // POIs del viewport via updatePOIs (rotacion endpoints + cache)
@@ -410,6 +420,66 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       all.forEach(c => { c.checked = ns; activePoiFilters[c.dataset.poiFilter] = ns; });
       localStorage.setItem(POI_FILTER_KEY, JSON.stringify(activePoiFilters)); applyPoiFilters();
     });
+
+
+    // Rutas ciclistas por red (Overpass + cache)
+    const fetchBikeRoutes = async (bbox, signal) => {
+      const [s, w, n, e] = bbox;
+      const key = 'bike-routes:v1:' + [s, w, n, e].join(',');
+      const raw = localStorage.getItem(key);
+      if (raw) { const obj = JSON.parse(raw); if (Date.now() - obj.t < 86400000) { renderBikeRoutes(obj.d); return; } }
+      
+      const query = `[out:json][timeout:25];(relation["type"="route"]["route"="bicycle"](${s},${w},${n},${e}););out geom;`;
+      let lastErr = null;
+      for (let i = 0; i < OVERPASS_ENDPOINTS.length; i++) {
+        const endpoint = OVERPASS_ENDPOINTS[(currentOverpassIdx + i) % OVERPASS_ENDPOINTS.length];
+        try {
+          const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(query), signal });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          currentOverpassIdx = (currentOverpassIdx + i) % OVERPASS_ENDPOINTS.length;
+          localStorage.setItem(key, JSON.stringify({ t: Date.now(), d: data }));
+          renderBikeRoutes(data);
+          return;
+        } catch (err) {
+          lastErr = err;
+          if (err.name === 'AbortError') throw err;
+        }
+      }
+      if (lastErr && lastErr.name !== 'AbortError') console.warn('Bike routes:', lastErr);
+    };
+
+    const renderBikeRoutes = (routes) => {
+      Object.values(bikeRouteLayers).forEach(l => l.clearLayers());
+      if (!routes || !Array.isArray(routes)) return;
+      const addedNetworks = new Set();
+      routes.forEach(r => {
+        if (!BIKE_ROUTE_COLORS[r.network]) return;
+        const geojson = { type: 'Feature', geometry: { type: 'LineString', coordinates: r.coords }, properties: { name: r.name, network: r.network } };
+        bikeRouteLayers[r.network].addData(geojson);
+        addedNetworks.add(r.network);
+      });
+      // Agregar overlays dinamicamente al control cuando Overpass responda
+      if (typeof layersControl !== 'undefined') {
+        Object.keys(BIKE_ROUTE_COLORS).forEach(net => {
+          if (addedNetworks.has(net)) {
+            const label = 'Rutas ' + BIKE_ROUTE_NAMES[net] + ' (' + net + ')';
+            try { layersControl.addOverlay(bikeRouteLayers[net], label); } catch (e) {}
+          }
+        });
+      }
+    };
+
+    let bikeRoutesTimer = null;
+    const scheduleBikeRoutes = () => {
+      clearTimeout(bikeRoutesTimer);
+      bikeRoutesTimer = setTimeout(() => {
+        const bounds = map.getBounds();
+        fetchBikeRoutes([bounds.getSouth(), bounds.getWest(), bounds.getNorth(), bounds.getEast()]);
+      }, 800);
+    };
+    map.on('moveend', scheduleBikeRoutes);
+    map.whenReady(scheduleBikeRoutes);
 
     async function updatePOIs() {
       if (map.getZoom() < POI_MIN_ZOOM) { return; }
