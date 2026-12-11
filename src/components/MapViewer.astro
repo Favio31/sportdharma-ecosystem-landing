@@ -11,7 +11,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 ---
 
 <div data-sde-visor data-labels={labels} data-filters={filterLabels} data-export={exportLabels} class="relative w-full h-full">
-  <aside id="side-panel" class="absolute left-0 top-0 bottom-0 w-80 bg-[#022c22]/95 backdrop-blur-md border-r border-emerald-400/30 z-20 flex flex-col overflow-hidden transition-transform duration-300"><div class="flex-1 overflow-hidden">
+  <aside id="side-panel" class="absolute left-0 top-0 bottom-0 w-80 bg-[#022c22]/95 backdrop-blur-md border-r border-emerald-400/30 z-20 flex flex-col overflow-hidden transition-transform duration-300"><div class="flex-1 overflow-y-auto">
 
         <div class="p-3 border-b border-emerald-400/30">
             <div id="explore-panel">
@@ -68,16 +68,17 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
             <button type="button" data-bike-profile="cycling-electric" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">E-Bike</button>
           </div>
         </div>
-        <label class="font-mono text-emerald-400 text-[10px] uppercase tracking-wider block mb-0.5">Desde</label>
+        <label class="font-mono text-[#00d4ff] text-[10px] uppercase tracking-wider block mb-0.5">Desde</label>
         <input id="from-input" type="text" class={inputCls} placeholder="Escribe y pulsa Enter" autocomplete="off" />
         <div id="from-suggest" class="hidden absolute left-0 right-0 mt-1 rounded border border-emerald-400/30 bg-[#022c22] max-h-24 overflow-y-auto z-10"></div>
         <button id="swap-route" class="w-full px-2 py-1 rounded bg-amber-400/20 border border-amber-400/40 text-amber-300 font-mono text-[10px] uppercase hover:bg-amber-400 hover:text-[#022c22] transition-colors my-1 flex items-center justify-center gap-1">
           <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
           Invertir ruta
         </button>
-        <label class="font-mono text-emerald-400 text-[10px] uppercase tracking-wider block mb-0.5">Hasta</label>
+        <label class="font-mono text-[#ef4444] text-[10px] uppercase tracking-wider block mb-0.5">Hasta</label>
         <input id="to-input" type="text" class={inputCls} placeholder="Escribe y pulsa Enter" autocomplete="off" />
         <div id="to-suggest" class="hidden absolute left-0 right-0 mt-1 rounded border border-emerald-400/30 bg-[#022c22] max-h-24 overflow-y-auto z-10"></div>
+        <div id="waypoints-container"></div>
         <button id="add-waypoint" class="w-full px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-[10px] uppercase hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-1 flex items-center justify-center gap-1">
           <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-7-7h14"/></svg>
           Agregar parada
@@ -177,13 +178,16 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         </button>
       </div>
       <div id="poi-card-content" class="p-2 space-y-1">
-        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="fuel" class="poi-filter-cb accent-emerald-400 w-3 h-3" checked><span class="w-2 h-2 rounded-full bg-emerald-400"></span><span class="font-mono text-emerald-300 text-[9px]">Combustible</span></label>
-        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="water" class="poi-filter-cb accent-emerald-400 w-3 h-3" checked><span class="w-2 h-2 rounded-full bg-blue-400"></span><span class="font-mono text-emerald-300 text-[9px]">Agua potable</span></label>
-        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="bike" class="poi-filter-cb accent-emerald-400 w-3 h-3" checked><span class="w-2 h-2 rounded-full bg-purple-400"></span><span class="font-mono text-emerald-300 text-[9px]">Taller de bicis</span></label>
-        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="pharmacy" class="poi-filter-cb accent-emerald-400 w-3 h-3" checked><span class="w-2 h-2 rounded-full bg-red-400"></span><span class="font-mono text-emerald-300 text-[9px]">Farmacia</span></label>
-        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="toilet" class="poi-filter-cb accent-emerald-400 w-3 h-3" checked><span class="w-2 h-2 rounded-full bg-cyan-400"></span><span class="font-mono text-emerald-300 text-[9px]">Bano publico</span></label>
-        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="hospital" class="poi-filter-cb accent-emerald-400 w-3 h-3" checked><span class="w-2 h-2 rounded-full bg-rose-600"></span><span class="font-mono text-emerald-300 text-[9px]">Hospital</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="fuel" class="poi-filter-cb accent-emerald-400 w-3 h-3" checked><svg width="10" height="10" viewBox="0 0 14 14"><polygon points="7,1 13,13 1,13" fill="#d97706" stroke="#fff" stroke-width="1.5"/></svg><span class="font-mono text-emerald-300 text-[9px]">Combustible</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="water" class="poi-filter-cb accent-emerald-400 w-3 h-3" checked><svg width="10" height="10" viewBox="0 0 14 14"><polygon points="7,1 13,13 1,13" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/></svg><span class="font-mono text-emerald-300 text-[9px]">Agua potable</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="bike" class="poi-filter-cb accent-emerald-400 w-3 h-3" checked><svg width="10" height="10" viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" fill="#475569" stroke="#fff" stroke-width="1.5"/></svg><span class="font-mono text-emerald-300 text-[9px]">Taller de bicis</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="pharmacy" class="poi-filter-cb accent-emerald-400 w-3 h-3" checked><svg width="10" height="10" viewBox="0 0 14 14"><path d="M5 1h4v4h4v4h-4v4H5V9H1V5h4V1z" fill="#dc2626" stroke="#fff" stroke-width="1"/></svg><span class="font-mono text-emerald-300 text-[9px]">Farmacia</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="hospital" class="poi-filter-cb accent-emerald-400 w-3 h-3" checked><svg width="10" height="10" viewBox="0 0 14 14"><path d="M5 1h4v4h4v4h-4v4H5V9H1V5h4V1z" fill="#b91c1c" stroke="#fff" stroke-width="1"/></svg><span class="font-mono text-emerald-300 text-[9px]">Hospital</span></label>
         <button id="poi-toggle-all" class="w-full mt-1 px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-[8px] uppercase hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Todos</button>
+        <div id="poi-loading" class="hidden mt-2 text-center">
+          <div class="inline-block w-4 h-4 border-2 border-emerald-400/30 border-t-emerald-400 rounded-full animate-spin"></div>
+          <span class="font-mono text-emerald-400/70 text-[9px] ml-1">Cargando POIs...</span>
+        </div>
       </div>
     </div>
 
@@ -284,6 +288,16 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       rcn: L.geoJSON(null, { style: { color: BIKE_ROUTE_COLORS.rcn, weight: 4, opacity: 0.9 } }),
       lcn: L.geoJSON(null, { style: { color: BIKE_ROUTE_COLORS.lcn, weight: 4, opacity: 0.9 } }),
     };
+    const makePoiIcon = (catKey) => {
+      const cfg = POI_CONFIG[catKey] || { shape: 'square', color: '#34d399' };
+      const svg = {
+        triangle: '<svg width="14" height="14" viewBox="0 0 14 14"><polygon points="7,1 13,13 1,13" fill="' + cfg.color + '" stroke="#fff" stroke-width="1.5"/></svg>',
+        square:   '<svg width="12" height="12" viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" fill="' + cfg.color + '" stroke="#fff" stroke-width="1.5"/></svg>',
+        cross:    '<svg width="14" height="14" viewBox="0 0 14 14"><path d="M5 1h4v4h4v4h-4v4H5V9H1V5h4V1z" fill="' + cfg.color + '" stroke="#fff" stroke-width="1"/></svg>',
+      };
+      return L.divIcon({ className: 'poi-icon', html: svg[cfg.shape] || svg.square, iconSize: [14, 14], iconAnchor: [7, 7] });
+    };
+
     osm.addTo(map);
     bikeRouteBase.addTo(map);
     const poiLayer = L.layerGroup().addTo(map);
@@ -341,12 +355,18 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       water: { label: 'Agua potable', filters: [['amenity', 'drinking_water']] },
       bike: { label: 'Taller de bicis', filters: [['shop', 'bicycle']] },
       pharmacy: { label: 'Farmacia', filters: [['amenity', 'pharmacy']] },
-      toilet: { label: 'Bano publico', filters: [['amenity', 'toilets']] },
       hospital: { label: 'Hospital', filters: [['amenity', 'hospital']] },
     };
-    const OVERPASS_ENDPOINTS = ['https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass-api.de/api/interpreter'];
+    const POI_CONFIG = {
+      fuel:     { shape: 'triangle', color: '#d97706' },
+      water:    { shape: 'triangle', color: '#1d4ed8' },
+      bike:     { shape: 'square',   color: '#475569' },
+      pharmacy: { shape: 'cross',    color: '#dc2626' },
+      hospital: { shape: 'cross',    color: '#b91c1c' },
+    };
+    const OVERPASS_ENDPOINTS = ['https://overpass.nextgis.com/api/interpreter','https://maps.vk.com/osm/tools/overpass/api/interpreter','https://ovp.dresel.systems/api-as/interpreter'];
     let currentOverpassIdx = 0;
-    let poiAbort = null;
+
 
     const fetchOverpass = async (query, signal) => {
       let lastErr = null;
@@ -378,10 +398,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         }
         if (!cat) continue;
         const name = tags.name || '(sin nombre)';
-        const POI_COLOR = { pharmacy: '#ef4444', toilet: '#3b82f6', hospital: '#dc2626', atm: '#f59e0b' };
-        const fillColor = POI_COLOR[cat] || '#34d399';
-        const strokeColor = POI_COLOR[cat] ? '#7f1d1d' : '#065f46';
-        L.circleMarker([lat, lng], { radius: 6, color: strokeColor, weight: 1.5, fillColor: fillColor, fillOpacity: 0.85 })
+        L.marker([lat, lng], { icon: makePoiIcon(cat) })
           .bindPopup('<strong>' + name + '</strong><br>' + POI_CATEGORIES[cat].label).addTo(layer);
       }
     }
@@ -410,9 +427,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       pois.filter(p => { for (const [k, cat] of Object.entries(POI_CATEGORIES)) { if (cat.label === p.label) return activePoiFilters[k] !== false; } return false; })
         .forEach(p => {
           const catKey = Object.keys(POI_CATEGORIES).find(k => POI_CATEGORIES[k].label === p.label);
-          const POI_COLOR = { pharmacy: '#ef4444', toilet: '#3b82f6', hospital: '#dc2626', atm: '#f59e0b' };
-          const fill = POI_COLOR[catKey] || '#34d399'; const stroke = POI_COLOR[catKey] ? '#7f1d1d' : '#065f46';
-          L.circleMarker([p.lat, p.lng], { radius: 6, color: stroke, weight: 1.5, fillColor: fill, fillOpacity: 0.85 }).bindPopup('<strong>' + p.name + '</strong><br>' + p.label).addTo(poiLayer);
+          L.marker([p.lat, p.lng], { icon: makePoiIcon(catKey) }).bindPopup('<strong>' + p.name + '</strong><br>' + p.label).addTo(poiLayer);
         });
     };
 
@@ -487,8 +502,32 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     map.on('moveend', scheduleBikeRoutes);
     map.whenReady(scheduleBikeRoutes);
 
-    async function updatePOIs() {
-      if (map.getZoom() < POI_MIN_ZOOM) { return; }
+    const poiMemoryCache = new Map();
+const pendingPOI = new Map();
+let currentPOIKey = null;
+let routeActive = false;
+let routeSeq = 0;
+
+function setPOILoading() {
+  const el = document.getElementById('poi-loading');
+  if (el) el.hidden = pendingPOI.size === 0;
+}
+
+function savePOICache(key, d) {
+  poiMemoryCache.set(key, d);
+  try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), d })); }
+  catch (err) { console.warn('Cache POIs:', err.name); }
+}
+
+try {
+  Object.keys(localStorage)
+    .filter(k => k.startsWith('poi:v1:route:'))
+    .forEach(k => localStorage.removeItem(k));
+} catch {}
+
+async function updatePOIs() {
+      if (routeActive) return;
+if (map.getZoom() < POI_MIN_ZOOM) { currentPOIKey = null; return; }
       // Cooldown desactivado temporalmente para debug
       // const cd = parseInt(localStorage.getItem('poi_cooldown') || '0', 10);
       // if (Date.now() < cd) { return; }
@@ -496,9 +535,11 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       const s = Math.floor(b.getSouth() * 10) / 10, w = Math.floor(b.getWest() * 10) / 10;
       const n = Math.ceil(b.getNorth() * 10) / 10, e = Math.ceil(b.getEast() * 10) / 10;
       const key = 'poi:v1:' + [s, w, n, e].join(',');
+  currentPOIKey = key;
+  if (poiMemoryCache.has(key)) { renderPOIs(poiMemoryCache.get(key), poiLayer); return; }
       try {
         const raw = localStorage.getItem(key);
-        if (raw) { const obj = JSON.parse(raw); if (Date.now() - obj.t < 86400000) { renderPOIs(obj.d, poiLayer); return; } }
+        if (raw) { const obj = JSON.parse(raw); if (Date.now() - obj.t < 86400000) { poiMemoryCache.set(key, obj.d); renderPOIs(obj.d, poiLayer); return; } }
       } catch (err) {}
       if (poiAbort) poiAbort.abort();
       poiAbort = new AbortController();
@@ -507,11 +548,12 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         for (const cat of Object.values(POI_CATEGORIES)) {
           for (const [k, v] of cat.filters) parts.push('nwr["' + k + '"~"^(' + v + ')$"](' + [s,w,n,e].join(',') + ');');
         }
-        const query = '[out:json][timeout:15];(' + parts.join('') + ');out center tags 300;';
-        const pois = await fetchOverpass(query, poiAbort.signal);
+        const query = '[out:json][timeout:10];(' + parts.join('') + ');out center tags 200;';
+        const pois = await fetchOverpass(query, localAbort.signal);
         localStorage.setItem(key, JSON.stringify({ t: Date.now(), d: pois }));
         renderPOIs(pois, poiLayer);
       } catch (err) { if (err.name !== 'AbortError') console.warn('POIs:', err); }
+  finally { clearTimeout(timer); pendingPOI.delete(key); setPOILoading(); }
     }
 
     
@@ -557,7 +599,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         if (fromEl) fromEl.value = 'Origen (' + f.lat.toFixed(4) + ', ' + f.lng.toFixed(4) + ')';
         if (toEl) toEl.value = 'Destino (' + t.lat.toFixed(4) + ', ' + t.lng.toFixed(4) + ')';
 
-        makeMarker(f, '#10b981', 'Desde');
+        makeMarker(f, '#00d4ff', 'Desde');
         makeMarker(t, '#ef4444', 'Hasta');
         updateStatus();
         await calculateRoute();
@@ -580,6 +622,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     let origin = null;
     let destination = null;
     let waypoints = [];
+    const WP_COLORS = ['#ff00ff','#6366f1','#ff6b6b','#14b8a6','#c084fc'];
     let plannedLine = null;
     let plannedCoords = [];
     const updateRouteURL = () => { if (origin && destination) { const pr = new URLSearchParams(); pr.set('from', origin.lat.toFixed(4) + ',' + origin.lng.toFixed(4)); pr.set('to', destination.lat.toFixed(4) + ',' + destination.lng.toFixed(4)); window.history.replaceState({}, '', window.location.pathname + '?' + pr.toString()); } };
@@ -644,10 +687,24 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       return m;
     };
 
+    const renderAllMarkers = () => {
+      markersLayer.clearLayers();
+      if (origin) makeMarker({ lat: origin.lat, lng: origin.lng }, '#00d4ff', `Desde: ${origin.name}`);
+      waypoints.forEach((wp, i) => {
+        if (wp) {
+          const color = (WP_COLORS && WP_COLORS[i]) || '#ff00ff';
+          makeMarker({ lat: wp.lat, lng: wp.lng }, color, `Parada ${i + 1}: ${wp.name}`);
+        }
+      });
+      if (destination) makeMarker({ lat: destination.lat, lng: destination.lng }, '#ef4444', `Hasta: ${destination.name}`);
+    };
+
     const updateStatus = () => {
       const o = origin ? origin.name : '—';
       const d = destination ? destination.name : '—';
-      document.getElementById('points-status').textContent = `Origen: ${o} | Destino: ${d}`;
+      const wpCount = waypoints.filter(wp => wp !== null).length;
+      const wpText = wpCount > 0 ? ` | Paradas: ${wpCount}` : '';
+      document.getElementById('points-status').textContent = `Origen: ${o}${wpText} | Destino: ${d}`;
     };
 
     const geoJSONtoGPX = (coords, name) => {
@@ -686,8 +743,8 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       const lat = parseFloat(item.lat), lng = parseFloat(item.lon);
       const name = item.display_name.split(',')[0];
       const place = { lat, lng, name };
-      if (kind === 'from') { origin = place; document.getElementById('from-input').value = name; makeMarker({ lat, lng }, '#10b981', `Desde: ${name}`); }
-      else { destination = place; document.getElementById('to-input').value = name; makeMarker({ lat, lng }, '#ef4444', `Hasta: ${name}`); }
+      if (kind === 'from') { origin = place; document.getElementById('from-input').value = name; makeMarker({ lat, lng }, '#00d4ff', `Desde: ${name}`); }
+      else { destination = place; document.getElementById('to-input').value = name; renderAllMarkers(); }
       updateStatus();
     };
 
@@ -784,7 +841,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       if (!bar) {
         bar = document.createElement('div');
         bar.className = 'ele-scrub';
-        bar.style.cssText = 'position:absolute;top:0;bottom:22px;width:2px;background:#fbbf24;left:0;pointer-events:none;z-index:5;';
+        bar.style.cssText = 'position:absolute;top:0;bottom:22px;width:2px;background:#8b5cf6;left:0;pointer-events:none;z-index:5;';
         const handle = document.createElement('div');
         handle.style.cssText = 'position:absolute;left:-7px;width:16px;height:16px;border-radius:50%;background:#10b981;border:2px solid #fff;box-shadow:0 0 4px rgba(0,0,0,.5);cursor:ew-resize;';
         bar.appendChild(handle);
@@ -824,15 +881,15 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         bar.style.bottom = 'auto';
         const handle = bar.firstElementChild;
         handle.style.top = (pyWrap - (oy + area.top) - 8) + 'px';
-        handle.style.background = slopeColor(grad);
-        tip.innerHTML = '<div style="color:#fbbf24;font-weight:bold">Km ' + cumKm[idx].toFixed(1) + '</div><div>Elevación: ' + Math.round(ele) + ' m</div><div>Pendiente: ' + grad.toFixed(1) + '%</div>';
+        handle.style.background = '#8b5cf6';
+        tip.innerHTML = '<div style="color:#8b5cf6;font-weight:bold">Km ' + cumKm[idx].toFixed(1) + '</div><div>Elevación: ' + Math.round(ele) + ' m</div><div>Pendiente: ' + grad.toFixed(1) + '%</div>';
         const tipW = tip.offsetWidth || 110;
         let tipLeft = pxWrap + 12;
         if (tipLeft + tipW > wrap.clientWidth) tipLeft = pxWrap - tipW - 12;
         tip.style.left = Math.max(0, tipLeft) + 'px';
         tip.style.top = (oy + area.top + 4) + 'px';
         if (elevationMarker) map.removeLayer(elevationMarker);
-        elevationMarker = L.circleMarker([point.lat, point.lng], { radius: 9, fillColor: slopeColor(grad), color: '#fff', weight: 2, fillOpacity: 1 }).addTo(map);
+        elevationMarker = L.circleMarker([point.lat, point.lng], { radius: 9, fillColor: '#8b5cf6', color: '#fff', weight: 2, fillOpacity: 1 }).addTo(map);
       };
       const setPos = (clientX) => { const rect = elevationCanvas.getBoundingClientRect(); applyPx(clientX - rect.left); };
 
@@ -1307,16 +1364,16 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     };
 
     const fetchRoute = async (coordinates, mode = 'cycling-regular') => {
-      const signal = AbortSignal.timeout(15000);
       const profileMap = { car: 'driving-car', foot: 'foot-walking' };
       const profile = profileMap[mode] || mode;
       
-      // Intentar HeiGIT primero
+      // Intentar HeiGIT primero (signal independiente, 30s)
       if (WORKER_URL) {
         try {
+          const heigitSignal = AbortSignal.timeout(30000);
           const body = JSON.stringify({ coordinates: coordinates.map(([lng, lat]) => [lng, lat]) });
           const url = `${WORKER_URL}/v2/directions/${profile}/geojson`;
-          const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal });
+          const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal: heigitSignal });
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
           const d = await r.json();
           const route = d.features?.[0];
@@ -1326,10 +1383,11 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         } catch (e) { console.warn('HeiGIT falló:', e.message); }
       }
       
-      // Fallback OSRM FOSSGIS
+      // Fallback OSRM FOSSGIS (signal independiente, 30s)
       const osrmEndpoint = (m) => `https://routing.openstreetmap.de/routed-${m}/route/v1/driving/${coordinates.map(p => p.join(',')).join(';')}?overview=full&geometries=geojson`;
       const tryOsrm = async (m) => {
-        const r = await fetch(osrmEndpoint(m), { signal });
+        const osrmSignal = AbortSignal.timeout(30000);
+        const r = await fetch(osrmEndpoint(m), { signal: osrmSignal });
         const body = await r.text();
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         const d = JSON.parse(body);
@@ -1528,7 +1586,7 @@ const fetchRouteWeather = async (coords) => {
       if (plannedLine) { map.removeLayer(plannedLine); plannedLine = null; }
       plannedCoords = [];
       if (elevationChart) { elevationChart.destroy(); elevationChart = null; }
-      const coordinates = [origin, ...waypoints, destination].map(p => [p.lng, p.lat]);
+      const coordinates = [origin, ...waypoints.filter(wp => wp !== null), destination].map(p => [p.lng, p.lat]);
       try {
         const route = await fetchRoute(coordinates, travelMode);
         let withEle = route.latlngs;
@@ -1597,7 +1655,7 @@ const fetchRouteWeather = async (coords) => {
         updateElevationChart(withEle);
       } catch (e) {
         console.error('Routing falló:', e);
-        stats.textContent = `No se pudo calcular la ruta. ${e.message}`;
+        stats.textContent = `No se pudo calcular la ruta. ${e.message.includes('timed out') ? 'Servicio saturado, intentá en 1 minuto.' : e.message}`;
       }
     };
 
@@ -1609,7 +1667,7 @@ const fetchRouteWeather = async (coords) => {
           const lat = pos.coords.latitude, lng = pos.coords.longitude;
           origin = { lat, lng, name: 'Mi ubicación' };
           document.getElementById('from-input').value = 'Mi ubicación';
-          makeMarker({ lat, lng }, '#10b981', 'Desde: Mi ubicación');
+          makeMarker({ lat, lng }, '#00d4ff', 'Desde: Mi ubicación');
           map.setView([lat, lng], 13);
           updateStatus();
         },
@@ -1622,6 +1680,9 @@ const fetchRouteWeather = async (coords) => {
       if (overpassRoute) map.removeLayer(overpassRoute);
       markersLayer.clearLayers();
       if (poiLayer) poiLayer.clearLayers();
+  routeActive = false;
+  routeSeq++;
+  updatePOIs();
       if (routePoiLayer) routePoiLayer.clearLayers();
       if (surfaceLines) { surfaceLines.forEach(l => map.removeLayer(l)); surfaceLines = []; }
       if (plannedLine) { map.removeLayer(plannedLine); plannedLine = null; }
@@ -1757,13 +1818,116 @@ const fetchRouteWeather = async (coords) => {
       // Limpiar y recrear marcadores
       if (markersLayer) {
         markersLayer.clearLayers();
-        if (origin) makeMarker({ lat: origin.lat, lng: origin.lng }, '#10b981', `Desde: ${origin.name}`);
+        if (origin) makeMarker({ lat: origin.lat, lng: origin.lng }, '#00d4ff', `Desde: ${origin.name}`);
         if (destination) makeMarker({ lat: destination.lat, lng: destination.lng }, '#ef4444', `Hasta: ${destination.name}`);
       }
       // Actualizar status
       updateStatus();
+      // Invertir waypoints
+      waypoints.reverse();
       // Recalcular ruta si existe
       if (plannedLine) calculateRoute();
+    });
+
+    // Renderizar waypoints desde el array (con botones ↑↓ y ×)
+    const renderWaypoints = () => {
+      const container = document.getElementById('waypoints-container');
+      container.innerHTML = '';
+      waypoints.forEach((wp, idx) => {
+        const wpDiv = document.createElement('div');
+        wpDiv.className = 'mb-2';
+        const isFirst = idx === 0;
+        const isLast = idx === waypoints.length - 1;
+        wpDiv.innerHTML = `
+          <label class="font-mono text-[10px] uppercase tracking-wider block mb-0.5" style="color:${WP_COLORS[idx] || WP_COLORS[0]}">Parada ${idx + 1}</label>
+          <div class="flex gap-1">
+            <input id="wp-input-${idx}" type="text" class="flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/30 text-emerald-200 font-mono text-xs" placeholder="Escribe y pulsa Enter" autocomplete="off" value="${wp ? wp.name || '' : ''}" />
+            <button id="wp-up-${idx}" class="px-1.5 py-1 rounded bg-violet-400/20 border border-violet-400/40 text-violet-300 font-mono text-xs hover:bg-violet-400 hover:text-[#022c22] transition-colors ${isFirst ? 'opacity-30 cursor-not-allowed' : ''}" ${isFirst ? 'disabled' : ''}>↑</button>
+            <button id="wp-down-${idx}" class="px-1.5 py-1 rounded bg-violet-400/20 border border-violet-400/40 text-violet-300 font-mono text-xs hover:bg-violet-400 hover:text-[#022c22] transition-colors ${isLast ? 'opacity-30 cursor-not-allowed' : ''}" ${isLast ? 'disabled' : ''}>↓</button>
+            <button id="wp-remove-${idx}" class="px-2 py-1 rounded bg-red-400/20 border border-red-400/40 text-red-300 font-mono text-xs hover:bg-red-400 hover:text-[#022c22] transition-colors">×</button>
+          </div>
+          <div id="wp-suggest-${idx}" class="hidden absolute left-0 right-0 mt-1 rounded border border-emerald-400/30 bg-[#022c22] max-h-24 overflow-y-auto z-10"></div>
+        `;
+        container.appendChild(wpDiv);
+
+        // Handler subir
+        if (!isFirst) {
+          document.getElementById(`wp-up-${idx}`).addEventListener('click', () => {
+            const temp = waypoints[idx];
+            waypoints[idx] = waypoints[idx - 1];
+            waypoints[idx - 1] = temp;
+            renderWaypoints();
+            updateStatus();
+            if (plannedLine) calculateRoute();
+          });
+        }
+
+        // Handler bajar
+        if (!isLast) {
+          document.getElementById(`wp-down-${idx}`).addEventListener('click', () => {
+            const temp = waypoints[idx];
+            waypoints[idx] = waypoints[idx + 1];
+            waypoints[idx + 1] = temp;
+            renderWaypoints();
+            updateStatus();
+            if (plannedLine) calculateRoute();
+          });
+        }
+
+        // Handler eliminar
+        document.getElementById(`wp-remove-${idx}`).addEventListener('click', () => {
+          waypoints.splice(idx, 1);
+          renderWaypoints();
+          updateStatus();
+          if (plannedLine) calculateRoute();
+        });
+
+        // Búsqueda Nominatim para waypoint
+        const wpInput = document.getElementById(`wp-input-${idx}`);
+        const wpSuggest = document.getElementById(`wp-suggest-${idx}`);
+        let wpDebounce;
+        wpInput.addEventListener('input', () => {
+          waypoints[idx] = null;
+          updateStatus();
+          clearTimeout(wpDebounce);
+          wpDebounce = setTimeout(async () => {
+            const q = wpInput.value.trim();
+            if (q.length < 3) { wpSuggest.classList.add('hidden'); return; }
+            try {
+              const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}&limit=5`);
+              const results = await res.json();
+              wpSuggest.innerHTML = '';
+              results.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'px-3 py-2 text-emerald-200 font-mono text-xs cursor-pointer hover:bg-emerald-400/20 border-b border-emerald-400/20';
+                div.textContent = item.display_name;
+                div.addEventListener('click', () => {
+                  wpSuggest.classList.add('hidden');
+                  wpInput.value = item.display_name.split(',')[0];
+                  waypoints[idx] = { lat: parseFloat(item.lat), lng: parseFloat(item.lon), name: item.display_name.split(',')[0] };
+                  makeMarker({ lat: parseFloat(item.lat), lng: parseFloat(item.lon) }, WP_COLORS[idx] || WP_COLORS[0], `Parada ${idx + 1}: ${item.display_name.split(',')[0]}`);
+                  updateStatus();
+                });
+                wpSuggest.appendChild(div);
+              });
+              wpSuggest.classList.remove('hidden');
+            } catch (err) {
+              console.error('Error búsqueda waypoint:', err);
+            }
+          }, 400);
+        });
+      });
+    };
+
+    // Handler Agregar parada (máximo 5)
+    document.getElementById('add-waypoint')?.addEventListener('click', () => {
+      if (waypoints.length >= 5) {
+        alert('Máximo 5 paradas por ruta.');
+        return;
+      }
+      waypoints.push(null);
+      renderWaypoints();
+      updateStatus();
     });
 
     let debFrom, debTo;
@@ -1874,7 +2038,7 @@ const fetchRouteWeather = async (coords) => {
 
     map.on('click', (e) => {
       if (!isPlanningMode) return;
-      if (!origin) { origin = { lat: e.latlng.lat, lng: e.latlng.lng, name: 'Origen' }; makeMarker(e.latlng, '#10b981', 'Origen (clic)'); updateStatus(); return; }
+      if (!origin) { origin = { lat: e.latlng.lat, lng: e.latlng.lng, name: 'Origen' }; makeMarker(e.latlng, '#00d4ff', 'Origen (clic)'); updateStatus(); return; }
       if (!destination) { destination = { lat: e.latlng.lat, lng: e.latlng.lng, name: 'Destino' }; makeMarker(e.latlng, '#ef4444', 'Destino (clic)'); updateStatus(); return; }
       waypoints.push({ lat: e.latlng.lat, lng: e.latlng.lng, name: `Punto ${waypoints.length + 1}` });
       makeMarker(e.latlng, '#E8530E', `Punto ${waypoints.length}`);
@@ -2168,4 +2332,12 @@ const fetchRouteWeather = async (coords) => {
 
   /* Bajar control de capas de Leaflet para no encimar barra superior */
   .leaflet-control-layers { margin-top: 60px !important; }
+
+    /* Scrollbar del panel izquierdo */
+    #side-panel div::-webkit-scrollbar { width: 6px; }
+    #side-panel div::-webkit-scrollbar-track { background: #022c22; }
+    #side-panel div::-webkit-scrollbar-thumb { background: #059669; border-radius: 3px; }
+    #side-panel div::-webkit-scrollbar-thumb:hover { background: #10b981; }
+
+    .poi-icon { background: transparent; border: none; }
 </style>
