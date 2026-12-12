@@ -470,7 +470,7 @@ const OVERPASS_ENDPOINTS = ['https://overpass.nextgis.com/api/interpreter','http
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           currentOverpassIdx = (currentOverpassIdx + i) % OVERPASS_ENDPOINTS.length;
-          localStorage.setItem(key, JSON.stringify({ t: Date.now(), d: data }));
+          saveToCache(key, data);
           renderBikeRoutes(data);
           return;
         } catch (err) {
@@ -524,10 +524,41 @@ function setPOILoading() {
   if (el) el.hidden = pendingPOI.size === 0;
 }
 
+function saveToCache(key, data, opts) {
+  const raw = opts && opts.raw;
+  const payload = raw ? data : { t: Date.now(), d: data };
+  try {
+    localStorage.setItem(key, JSON.stringify(payload));
+  } catch (err) {
+    if (err.name === 'QuotaExceededError' || err.code === 22) {
+      purgeLRU();
+      try { localStorage.setItem(key, JSON.stringify(payload)); return; }
+      catch (e2) { console.warn('Cache llena:', key); return; }
+    }
+    console.warn('Cache error:', err.name);
+  }
+}
+
+function purgeLRU() {
+  const entries = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k) continue;
+    if (!k.startsWith('poi:v1:') && !k.startsWith('bike-routes:') && !k.startsWith('surface:')) continue;
+    try {
+      const v = JSON.parse(localStorage.getItem(k));
+      entries.push({ k, t: (v && v.t) || 0, size: (localStorage.getItem(k) || '').length });
+    } catch {}
+  }
+  entries.sort((a, b) => a.t - b.t);
+  const toRemove = entries.slice(0, Math.max(1, Math.ceil(entries.length / 2)));
+  toRemove.forEach(e => localStorage.removeItem(e.k));
+  console.log('LRU: purgadas', toRemove.length, 'entradas antiguas');
+}
+
 function savePOICache(key, d) {
   poiMemoryCache.set(key, d);
-  try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), d })); }
-  catch (err) { console.warn('Cache POIs:', err.name); }
+  saveToCache(key, d);
 }
 
 try {
@@ -562,8 +593,8 @@ if (map.getZoom() < POI_MIN_ZOOM) { currentPOIKey = null; return; }
           for (const [k, v] of cat.filters) parts.push('nwr["' + k + '"~"^(' + v + ')$"](' + [s,w,n,e].join(',') + ');');
         }
         const query = '[out:json][timeout:10];(' + parts.join('') + ');out center tags 200;';
-        const pois = await fetchOverpass(query, localAbort.signal);
-        localStorage.setItem(key, JSON.stringify({ t: Date.now(), d: pois }));
+        const pois = await fetchOverpass(query, controller.signal);
+        saveToCache(key, pois);
         renderPOIs(pois, poiLayer);
       } catch (err) { if (err.name !== 'AbortError') console.warn('POIs:', err); }
   finally { clearTimeout(timer); pendingPOI.delete(key); setPOILoading(); }
@@ -589,7 +620,7 @@ if (map.getZoom() < POI_MIN_ZOOM) { currentPOIKey = null; return; }
       const query = '[out:json][timeout:25];(' + parts.join('') + ');out center tags 300;';
       try {
         const pois = await fetchOverpass(query, null);
-        localStorage.setItem(key, JSON.stringify({ t: Date.now(), d: pois }));
+        saveToCache(key, pois);
         renderPOIs(pois, routePoiLayer);
       } catch (err) { if (err.name !== 'AbortError') console.warn('POIs de ruta:', err.message); }
     }
@@ -1643,7 +1674,7 @@ const fetchRouteWeather = async (coords) => {
             } else {
               surfaceData = await fetchRouteSurface(withEle);
               if (surfaceData && surfaceData.found) {
-                localStorage.setItem(surfKey, JSON.stringify(surfaceData));
+                saveToCache(surfKey, surfaceData, { raw: true });
                 console.log('Superficie analizadas:', surfaceData.pct, 'fuente:', surfaceData.source);
               } else {
                 console.warn('BRouter no devolvió datos de superficie');
