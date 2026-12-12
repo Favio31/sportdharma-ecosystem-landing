@@ -197,7 +197,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     </div>
 
     <!-- Panel derecho: Clima en ruta (desktop) -->
-    <div id="weather-panel" class="fixed z-40 bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 rounded-lg shadow-[0_0_35px_rgba(16,185,129,0.2)] transition-all duration-300 hidden md:block" style="right: 0; top: 60px; bottom: 0; width: 300px;">
+    <div id="weather-panel" class="fixed z-40 bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 rounded-lg shadow-[0_0_35px_rgba(16,185,129,0.2)] transition-all duration-300 hidden md:block" style="right: 0; top: 60px; bottom: 0; width: 380px;">
       <!-- Pestaña espejada para colapsar panel Clima -->
       <button id="weather-panel-tab" class="fixed z-50 top-1/2 -translate-y-1/2 w-6 h-10 rounded-l-md bg-[#022c22]/95 border border-r-0 border-emerald-400/30 text-emerald-400 hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center justify-center shadow-lg" style="right: 300px;" title="Ocultar panel de clima">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
@@ -208,6 +208,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
           <button id="tab-perfil" class="panel-tab flex-1 px-1 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[9px] uppercase">Perfil</button>
           <button id="tab-superficie" class="panel-tab flex-1 px-1 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[9px] uppercase">Superficie</button>
             <button id="tab-indicaciones" class="panel-tab flex-1 px-1 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] uppercase hover:bg-emerald-400/20 transition-colors">Indicaciones</button>
+            <button id="tab-tranquilidad" class="panel-tab flex-1 px-1 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] uppercase hover:bg-emerald-400/20 transition-colors">Rutas tranquilas</button>
         </div>
         <button id="weather-panel-toggle" class="text-emerald-400 hover:text-emerald-300 transition-transform duration-300 ml-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
@@ -245,6 +246,13 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
           <div id="cuesheet-data" class="text-xs font-mono text-emerald-100/80">Calcula una ruta para ver las instrucciones.</div>
         </div>
         <div class="font-mono text-emerald-400/50 text-[9px]">Segui las indicaciones para navegar la ruta.</div>
+      </div>
+      <div id="tab-content-tranquilidad" class="hidden">
+        <div class="p-2 bg-emerald-950/40 rounded border border-emerald-400/20 mb-2">
+          <div class="font-mono text-emerald-300 text-[10px] uppercase mb-2">Rutas tranquilas</div>
+          <div id="tranquilidad-data" class="text-xs font-mono text-emerald-100/80">Calcula una ruta para ver el analisis.</div>
+        </div>
+        <div class="font-mono text-emerald-400/50 text-[9px]">Evita vias con trafico intenso.</div>
       </div>
       </div>
       <div id="weather-panel-cta" class="px-2 pb-2 pt-1 border-t border-emerald-400/20">
@@ -1323,6 +1331,7 @@ if (map.getZoom() < POI_MIN_ZOOM) { currentPOIKey = null; return; }
         if (best && bestD < 1.5) {
           if (best.tags && best.tags.surface) { sg.surface = classifySurface(best.tags.surface); hasSurfaceData = true; }
           else if (best.tags && best.tags.highway) sg.surface = inferSurfaceFromHighway(best.tags.highway);
+      if (best.tags && best.tags.highway) sg.highway = best.tags.highway;
         }
       }
       const counts = { paved: 0, cobble: 0, gravel: 0, unpaved: 0, unknown: 0 };
@@ -1672,6 +1681,51 @@ const fetchRouteWeather = async (coords) => {
   el.innerHTML = html;
 };
 
+const QUIET_SCORES = {
+  motorway: -3, motorway_link: -2, trunk: -2, trunk_link: -1,
+  primary: -1, primary_link: -1, secondary: 0, secondary_link: 0,
+  tertiary: 1, tertiary_link: 1, unclassified: 1,
+  residential: 2, living_street: 3, service: 2,
+  cycleway: 4, path: 3, track: 2, footway: 3, bridleway: 2, steps: 1
+};
+
+const computeQuietScore = (segs) => {
+  if (!segs || !segs.length) return { score: 0, pct: { quiet: 0, moderate: 0, busy: 0 }, breakdown: [] };
+  const scores = segs.map(sg => QUIET_SCORES[sg.highway] || 0);
+  const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
+  const quiet = scores.filter(s => s >= 2).length;
+  const moderate = scores.filter(s => s >= 0 && s < 2).length;
+  const busy = scores.filter(s => s < 0).length;
+  const total = segs.length;
+  return {
+    score: avg.toFixed(1),
+    pct: { quiet: Math.round(quiet / total * 100), moderate: Math.round(moderate / total * 100), busy: Math.round(busy / total * 100) },
+    breakdown: [
+      { label: 'Tranquilo (ciclovías, senderos)', pct: Math.round(quiet / total * 100), color: '#10b981' },
+      { label: 'Moderado (residencial, terciarias)', pct: Math.round(moderate / total * 100), color: '#f59e0b' },
+      { label: 'Concurrido (primarias, autopistas)', pct: Math.round(busy / total * 100), color: '#ef4444' }
+    ]
+  };
+};
+
+const renderQuietStats = (segs) => {
+  const el = document.getElementById('tranquilidad-data');
+  if (!el) return;
+  if (!segs || !segs.length) { el.innerHTML = '<span class="text-amber-300">Sin datos de tranquilidad.</span>'; return; }
+  const stats = computeQuietScore(segs);
+  let html = '<div class="mb-3">';
+  html += '<div class="font-mono text-emerald-300 text-[10px] uppercase mb-2">Puntuación promedio: ' + stats.score + ' / 4</div>';
+  html += '<div class="text-[9px] text-emerald-400/60 mb-2">(4 = muy tranquilo, -3 = muy concurrido)</div>';
+  for (const row of stats.breakdown) {
+    html += '<div class="flex justify-between text-[10px] font-mono mb-1">';
+    html += '<span><span style="color:' + row.color + '">■</span> ' + row.label + '</span>';
+    html += '<span class="text-emerald-300">' + row.pct + '%</span>';
+    html += '</div>';
+  }
+  html += '</div>';
+  el.innerHTML = html;
+};
+
 const calculateRoute = async () => {
       if (!origin || !destination) { alert('Elige origen y destino de la lista.'); return; }
       const stats = document.getElementById('route-stats');
@@ -1735,6 +1789,7 @@ const calculateRoute = async () => {
           }
           if (surfaceData && surfaceData.found && surfaceData.pct.unknown < 90) {
             renderSuperficieStats(surfaceData.pct, surfaceData.inferred, parseFloat(distKm));
+          if (surfaceData && surfaceData.segs) renderQuietStats(surfaceData.segs);
             const surfTimeH = calcTimeBySurface(distKm, surfaceData.pct);
             stats.textContent = 'Distancia: ' + distKm + ' km | Ascenso: ' + ascM + ' m | Tiempo: ' + timeH + ' h (' + route.src + ') | ~' + surfTimeH.total + ' h por superficie' + weatherStr;
             if (routeViewMode === 'surface') drawSurfaceRoute(surfaceData.segs);
@@ -2193,7 +2248,8 @@ document.getElementById('to-remove').addEventListener('click', () => {
       { btn: 'tab-clima', content: 'tab-content-clima', view: 'elevation' },
       { btn: 'tab-perfil', content: 'tab-content-perfil', view: 'elevation' },
       { btn: 'tab-superficie', content: 'tab-content-superficie', view: 'surface' },
-    { btn: 'tab-indicaciones', content: 'tab-content-indicaciones', view: 'cuesheet' }
+    { btn: 'tab-indicaciones', content: 'tab-content-indicaciones', view: 'cuesheet' },
+  { btn: 'tab-tranquilidad', content: 'tab-content-tranquilidad', view: 'quiet' }
     ];
     const setTabActive = (id, active) => {
       const b = document.getElementById(id);
