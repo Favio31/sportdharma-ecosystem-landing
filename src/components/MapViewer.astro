@@ -976,7 +976,7 @@ if (map.getZoom() < POI_MIN_ZOOM) { currentPOIKey = null; return; }
       const elevations = coords.map(c => c.ele || 0);
       const canvas = document.getElementById('elevation-chart');
       if (!canvas) return;
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
       if (elevationChart) elevationChart.destroy();
       
       const SURFACE_COLORS = { paved: '#10b981', cobble: '#a78bfa', gravel: '#f59e0b', unpaved: '#ef4444', unknown: '#6b7280' };
@@ -1339,7 +1339,7 @@ if (map.getZoom() < POI_MIN_ZOOM) { currentPOIKey = null; return; }
       const total = segs.length || 1;
       const pct = {};
       for (const kk in counts) pct[kk] = Math.round((counts[kk] / total) * 100);
-      return { segs, pct, found: true, inferred: !hasSurfaceData };
+      return { segs, pct, found: true, inferred: !hasSurfaceData, source: 'Overpass' };
     };
 
     const querySurfaceChunk = async (chunkCoords) => {
@@ -1778,6 +1778,7 @@ const calculateRoute = async () => {
             const cached = localStorage.getItem(surfKey);
             if (cached) {
               surfaceData = JSON.parse(cached);
+      if (!surfaceData.source) surfaceData.source = 'cache';
               console.log('Superficie desde cache:', surfaceData.pct, 'fuente:', surfaceData.source);
             } else {
               surfaceData = await fetchRouteSurface(withEle);
