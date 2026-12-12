@@ -207,6 +207,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
           <button id="tab-clima" class="panel-tab flex-1 px-1 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-[9px] uppercase">Clima</button>
           <button id="tab-perfil" class="panel-tab flex-1 px-1 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[9px] uppercase">Perfil</button>
           <button id="tab-superficie" class="panel-tab flex-1 px-1 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[9px] uppercase">Superficie</button>
+            <button id="tab-indicaciones" class="panel-tab flex-1 px-1 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] uppercase hover:bg-emerald-400/20 transition-colors">Indicaciones</button>
         </div>
         <button id="weather-panel-toggle" class="text-emerald-400 hover:text-emerald-300 transition-transform duration-300 ml-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
@@ -238,6 +239,13 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
           </div>
           <div class="font-mono text-emerald-400/50 text-[9px]">La ruta se colorea por tipo de piso.</div>
         </div>
+      <div id="tab-content-indicaciones" class="hidden">
+        <div class="p-2 bg-emerald-950/40 rounded border border-emerald-400/20 mb-2">
+          <div class="font-mono text-emerald-300 text-[10px] uppercase mb-2">Instrucciones paso a paso</div>
+          <div id="cuesheet-data" class="text-xs font-mono text-emerald-100/80">Calcula una ruta para ver las instrucciones.</div>
+        </div>
+        <div class="font-mono text-emerald-400/50 text-[9px]">Segui las indicaciones para navegar la ruta.</div>
+      </div>
       </div>
       <div id="weather-panel-cta" class="px-2 pb-2 pt-1 border-t border-emerald-400/20">
         <p class="text-emerald-400/60 text-[10px] font-mono">Calculá tu ruta para ver el clima por tramos →</p>
@@ -1417,20 +1425,20 @@ if (map.getZoom() < POI_MIN_ZOOM) { currentPOIKey = null; return; }
         try {
           const heigitSignal = AbortSignal.timeout(30000);
           const body = JSON.stringify({ coordinates: coordinates.map(([lng, lat]) => [lng, lat]) });
-          const url = `${WORKER_URL}/v2/directions/${profile}/geojson`;
+          const url = `${WORKER_URL}/v2/directions/${profile}/geojson?instructions=true&language=es`;
           const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal: heigitSignal });
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
           const d = await r.json();
           const route = d.features?.[0];
           if (!route) throw new Error('NoRoute');
           const latlngs = route.geometry.coordinates.map(([lng, lat, ele]) => ({ lat, lng, ele }));
-          return { latlngs, meters: route.properties.summary.distance, seconds: route.properties.summary.duration, src: `HeiGIT (${profile})` };
+          return { latlngs, meters: route.properties.summary.distance, seconds: route.properties.summary.duration, src: `HeiGIT (${profile})`, legs: route.properties.segments };
         } catch (e) { console.warn('HeiGIT falló:', e.message); }
       }
       
       // Fallback OSRM FOSSGIS (signal independiente, 30s)
       const osrmProfile = (m) => m.startsWith('cycling') ? 'cycling' : m.startsWith('foot') ? 'foot' : 'driving';
-      const osrmEndpoint = (m) => `https://router.project-osrm.org/route/v1/${osrmProfile(m)}/${coordinates.map(p => p.join(',')).join(';')}?overview=full&geometries=geojson`;
+      const osrmEndpoint = (m) => `https://router.project-osrm.org/route/v1/${osrmProfile(m)}/${coordinates.map(p => p.join(',')).join(';')}?overview=full&geometries=geojson&steps=true`;
       const tryOsrm = async (m) => {
         const osrmSignal = AbortSignal.timeout(30000);
         const r = await fetch(osrmEndpoint(m), { signal: osrmSignal });
@@ -1439,7 +1447,7 @@ if (map.getZoom() < POI_MIN_ZOOM) { currentPOIKey = null; return; }
         const d = JSON.parse(body);
         const route = d.routes?.[0];
         if (!route) throw new Error('NoRoute');
-        return { latlngs: route.geometry.coordinates.map(([lng, lat]) => ({ lat, lng })), meters: route.distance, seconds: route.duration };
+        return { latlngs: route.geometry.coordinates.map(([lng, lat]) => ({ lat, lng })), meters: route.distance, seconds: route.duration, legs: route.legs };
       };
       try {
         const result = await tryOsrm(mode);
@@ -1625,7 +1633,46 @@ const fetchRouteWeather = async (coords) => {
       });
     };
 
-    const calculateRoute = async () => {
+    const renderCuesheet = (legs) => {
+  const el = document.getElementById('cuesheet-data');
+  if (!el) return;
+  if (!legs || !Array.isArray(legs) || legs.length === 0) {
+    el.innerHTML = '<span class="text-amber-300">Sin instrucciones disponibles.</span>';
+    return;
+  }
+  let html = '<div class="space-y-1">';
+  let stepNum = 1;
+  legs.forEach((leg) => {
+    const steps = leg.steps || [];
+    steps.forEach((step) => {
+      const mv = step.maneuver || {};
+      const rawType = mv.type || step.type || ''; const type = typeof rawType === 'string' ? rawType.toLowerCase() : String(rawType);
+      const modifier = (mv.modifier || '').toLowerCase();
+      const rawName = step.name || '';
+      const name = (rawName && rawName !== '-') ? rawName : '';
+      const isKey = type.includes('depart') || type.includes('arrive') || type.includes('end') || type.includes('waypoint');
+      if (!name && !isKey && !step.instruction) return;
+      const dist = step.distance ? (step.distance / 1000).toFixed(2) + ' km' : '';
+      let icon = '↑';
+      if (type.includes('depart')) icon = '🟢';
+      else if (type.includes('arrive') || type.includes('end') || type.includes('waypoint')) icon = '🏁';
+      else if (type.includes('roundabout')) icon = '🔄';
+      else if (type.includes('left')) icon = '←';
+      else if (type.includes('right')) icon = '→';
+      else if (type.includes('slight-left') || type.includes('slight left')) icon = '↖';
+      else if (type.includes('slight-right') || type.includes('slight right')) icon = '↗';
+      else if (type.includes('uturn') || type.includes('u-turn')) icon = '🔃';
+      const label = name || (step.instruction ? step.instruction.replace(/^[^a-zA-ZÀ-ɏ]+/, '').trim() : type);
+      const txt = icon + ' ' + label;
+      html += '<div class="flex justify-between text-[10px] font-mono border-b border-emerald-400/10 pb-1"><span><span class="text-emerald-400">' + stepNum + '.</span> ' + txt + '</span><span class="text-emerald-300">' + dist + '</span></div>';
+      stepNum++;
+    });
+  });
+  html += '</div>';
+  el.innerHTML = html;
+};
+
+const calculateRoute = async () => {
       if (!origin || !destination) { alert('Elige origen y destino de la lista.'); return; }
       const stats = document.getElementById('route-stats');
       stats.textContent = 'Calculando ruta...';
@@ -1643,6 +1690,7 @@ const fetchRouteWeather = async (coords) => {
           withEle = withEle.map((p, i) => ({ ...p, ele: samples[Math.floor(i / step)].ele }));
         }
         plannedCoords = withEle;
+      if (route.legs) renderCuesheet(route.legs);
         drawHotline(withEle, false);
         lastRouteWeather = await fetchRouteWeather(withEle);
         const distKm = (route.meters / 1000).toFixed(1);
@@ -2144,7 +2192,8 @@ document.getElementById('to-remove').addEventListener('click', () => {
     const tabs = [
       { btn: 'tab-clima', content: 'tab-content-clima', view: 'elevation' },
       { btn: 'tab-perfil', content: 'tab-content-perfil', view: 'elevation' },
-      { btn: 'tab-superficie', content: 'tab-content-superficie', view: 'surface' }
+      { btn: 'tab-superficie', content: 'tab-content-superficie', view: 'surface' },
+    { btn: 'tab-indicaciones', content: 'tab-content-indicaciones', view: 'cuesheet' }
     ];
     const setTabActive = (id, active) => {
       const b = document.getElementById(id);
