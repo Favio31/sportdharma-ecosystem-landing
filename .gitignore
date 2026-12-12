@@ -1,14 +1,22 @@
-# Dependencias
-/node_modules/
+# Scripts de fix temporales
+fix_*.py
 
-# Estado local de Wrangler (cache, KV, sqlite)
-/.wrangler/
+# Build output
+dist/
 
-# Infraestructura Cloudflare local (la ORS_KEY viaja solo por wrangler secret)
-/wrangler.toml
-/worker.js
+# Astro generated
+.astro/
 
-# Sistema y logs
+# OS
+Thumbs.db
 .DS_Store
-*.log
-npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+
+# Node
+node_modules/
+# Cloudflare Wrangler
+.wrangler/
+wrangler.toml
