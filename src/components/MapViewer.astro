@@ -1429,7 +1429,8 @@ if (map.getZoom() < POI_MIN_ZOOM) { currentPOIKey = null; return; }
       }
       
       // Fallback OSRM FOSSGIS (signal independiente, 30s)
-      const osrmEndpoint = (m) => `https://router.project-osrm.org/route/v1/${m}/${coordinates.map(p => p.join(',')).join(';')}?overview=full&geometries=geojson`;
+      const osrmProfile = (m) => m.startsWith('cycling') ? 'cycling' : m.startsWith('foot') ? 'foot' : 'driving';
+      const osrmEndpoint = (m) => `https://router.project-osrm.org/route/v1/${osrmProfile(m)}/${coordinates.map(p => p.join(',')).join(';')}?overview=full&geometries=geojson`;
       const tryOsrm = async (m) => {
         const osrmSignal = AbortSignal.timeout(30000);
         const r = await fetch(osrmEndpoint(m), { signal: osrmSignal });
@@ -1444,7 +1445,7 @@ if (map.getZoom() < POI_MIN_ZOOM) { currentPOIKey = null; return; }
         const result = await tryOsrm(mode);
         return { ...result, src: `OSRM (${mode})` };
       } catch (e) {
-        if ((mode === 'bike' || mode === 'foot') && /NoRoute|HTTP 4/.test(e.message)) {
+        if ((mode.startsWith('cycling') || mode.startsWith('foot')) && /NoRoute|HTTP 4/.test(e.message)) {
           const result = await tryOsrm('car');
           return { ...result, src: `OSRM (alternativa coche)` };
         }
