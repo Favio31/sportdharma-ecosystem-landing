@@ -1691,7 +1691,12 @@ const QUIET_SCORES = {
 
 const computeQuietScore = (segs) => {
   if (!segs || !segs.length) return { score: 0, pct: { quiet: 0, moderate: 0, busy: 0 }, breakdown: [] };
-  const scores = segs.map(sg => QUIET_SCORES[sg.highway] || 0);
+  const SURFACE_QUIET = { paved: -1, cobble: -1, gravel: 1, unpaved: 2, unknown: 0 };
+  const scores = segs.map(sg => {
+    if (sg.highway && sg.highway in QUIET_SCORES) return QUIET_SCORES[sg.highway];
+    if (sg.surface && sg.surface in SURFACE_QUIET) return SURFACE_QUIET[sg.surface];
+    return 0;
+  });
   const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
   const quiet = scores.filter(s => s >= 2).length;
   const moderate = scores.filter(s => s >= 0 && s < 2).length;
