@@ -1,4 +1,4 @@
-import { defineConfig } from 'astro/config';
+﻿import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import sitemap from '@astrojs/sitemap';
@@ -20,6 +20,7 @@ export default defineConfig({
     })
   ],
   vite: {
+    server: { watch: { ignored: ['**/*.osm.pbf', '**/maki/**', '**/icons/**'] } },
     build: {
       chunkSizeWarningLimit: 5000,
     },
