@@ -227,7 +227,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     <!-- Panel derecho: Clima en ruta (desktop) -->
     <div id="weather-panel" class="fixed z-40 bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 rounded-lg shadow-[0_0_35px_rgba(16,185,129,0.2)] transition-all duration-300 hidden md:block" style="right: 0; top: 60px; bottom: 0; width: 380px;">
       <!-- Pestaña espejada para colapsar panel Clima -->
-      <button id="weather-panel-tab" class="fixed z-50 top-1/2 -translate-y-1/2 w-6 h-10 rounded-l-md bg-[#022c22]/95 border border-r-0 border-emerald-400/30 text-emerald-400 hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center justify-center shadow-lg" style="right: 300px;" title="Ocultar panel de clima">
+      <button id="weather-panel-tab" class="fixed z-50 hidden top-1/2 -translate-y-1/2 w-6 h-10 rounded-l-md bg-[#022c22]/95 border border-r-0 border-emerald-400/30 text-emerald-400 hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center justify-center shadow-lg" style="right: 300px;" title="Ocultar panel de clima">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
       </button>
       <div class="flex items-center justify-between p-2 border-b border-emerald-400/30">
@@ -288,7 +288,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       </div>
     </div>
     <!-- Chevron flotante para recuperar panel derecho -->
-    <button id="weather-panel-chevron" class="fixed z-50 top-1/2 -translate-y-1/2 right-0 w-6 h-10 rounded-l-md bg-[#022c22]/95 border border-r-0 border-emerald-400/30 text-emerald-400 hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center justify-center shadow-lg hidden" title="Mostrar panel de clima">
+    <button id="weather-panel-chevron" class="fixed z-50 hidden top-1/2 -translate-y-1/2 right-0 w-6 h-10 rounded-l-md bg-[#022c22]/95 border border-r-0 border-emerald-400/30 text-emerald-400 hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center justify-center shadow-lg hidden" title="Mostrar panel de clima">
       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
     </button>
     <!-- Botón mapa completo (aparece cuando ambos paneles están ocultos) -->
