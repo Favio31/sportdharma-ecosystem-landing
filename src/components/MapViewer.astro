@@ -92,7 +92,23 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         <button id="calc-route" class="w-full px-3 py-1.5 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-1">Calcular Ruta</button>
         <button id="edit-gpx-studio" class="w-full px-3 py-1.5 rounded bg-blue-400/20 border border-blue-400/40 text-blue-300 font-mono text-xs uppercase tracking-wider hover:bg-blue-400 hover:text-[#022c22] transition-colors mb-1 hidden">Editar en gpx.studio</button>
         <div id="route-stats" class="font-mono text-emerald-300 text-xs mb-1 p-1.5 bg-emerald-950/40 rounded border border-emerald-400/20">Distancia: 0 km | Ascenso: 0 m</div>
+        <div class="flex gap-2 mb-1">
+          <input id="km-por-dia" type="number" value="80" min="20" max="150" 
+                 class="w-20 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/40 text-emerald-300 text-xs" 
+                 placeholder="km/día" />
+          <button id="btn-etapas" class="flex-1 px-3 py-1 rounded bg-blue-400/20 border border-blue-400/40 text-blue-300 font-mono text-xs uppercase hover:bg-blue-400 hover:text-[#022c22] transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+            Dividir en etapas
+          </button>
+        </div>
+        <div id="etapas-panel" class="hidden mb-2">
+          <h3 class="text-xs font-mono text-emerald-300 mb-1">Etapas:</h3>
+          <div id="etapas-lista" class="space-y-1"></div>
+        </div>
         <button id="clear-route" class="w-full px-3 py-1.5 rounded bg-red-400/10 border border-red-400/30 text-red-300 font-mono text-xs uppercase tracking-wider hover:bg-red-400 hover:text-[#022c22] transition-colors mb-1">Limpiar Ruta</button>
+        <div id="etapas-panel" class="hidden mb-2">
+          <h3 class="text-xs font-mono text-emerald-300 mb-1">Etapas:</h3>
+          <div id="etapas-lista" class="space-y-1"></div>
+        </div>
         <div id="bike-profile-widget" class="mt-2 p-2 rounded bg-emerald-950/30 border border-emerald-400/20 flex items-center justify-between">
 
       </div>
@@ -693,6 +709,18 @@ async function updateRoutePOIs(coords) {
     const WP_COLORS = ['#ff00ff','#6366f1','#ff6b6b','#14b8a6','#c084fc'];
     let plannedLine = null;
     let plannedCoords = [];
+
+    // Función para calcular distancia entre dos puntos (fórmula de Haversine)
+    const haversine = (p1, p2) => {
+      const R = 6371; // Radio de la Tierra en km
+      const dLat = (p2.lat - p1.lat) * Math.PI / 180;
+      const dLon = (p2.lng - p1.lng) * Math.PI / 180;
+      const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(p1.lat * Math.PI / 180) * Math.cos(p2.lat * Math.PI / 180) *
+                Math.sin(dLon/2) * Math.sin(dLon/2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+      return R * c;
+    };
     const updateRouteURL = () => { if (origin && destination) { const pr = new URLSearchParams(); pr.set('from', origin.lat.toFixed(4) + ',' + origin.lng.toFixed(4)); pr.set('to', destination.lat.toFixed(4) + ',' + destination.lng.toFixed(4)); window.history.replaceState({}, '', window.location.pathname + '?' + pr.toString()); } };
     let isPlanningMode = false;
   let lastRouteWeather = null;
@@ -1776,7 +1804,135 @@ const calculateRoute = async () => {
         if (detailsBtn) detailsBtn.classList.remove('hidden');
         updateWeatherPanel();
         updateRouteURL();
-        if (plannedCoords && plannedCoords.length) updateRoutePOIs(plannedCoords.map(c => [c.lat, c.lng]));
+
+        // Habilitar botón de etapas
+        const btnEtapas = document.getElementById('btn-etapas');
+        if (btnEtapas) btnEtapas.disabled = false;
+
+    // Variable global para marcadores de etapas
+    let etapaMarkers = [];
+
+    // Función para calcular etapas con reverse geocoding
+    const calcularEtapas = async (coords, kmPorDia) => {
+      const etapas = [];
+      let distAcumulada = 0;
+      let inicioIdx = 0;
+      
+      for (let i = 1; i < coords.length; i++) {
+        const dist = haversine(coords[i-1], coords[i]);
+        distAcumulada += dist;
+        
+        if (distAcumulada >= kmPorDia) {
+          const puntoCorte = coords[i];
+          // Reverse geocoding para obtener nombre del lugar
+          let nombreLugar = null;
+          try {
+            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${puntoCorte.lat}&lon=${puntoCorte.lng}&zoom=14&addressdetails=1`, {
+              headers: { 'User-Agent': 'SportDharmaEcosystem/1.0' }
+            });
+            const data = await res.json();
+            nombreLugar = data.address?.town || data.address?.village || data.address?.city || data.address?.hamlet || data.display_name?.split(',')[0];
+          } catch (e) { console.warn('Geocoding falló:', e); }
+          
+          etapas.push({
+            dia: etapas.length + 1,
+            inicio: coords[inicioIdx],
+            fin: puntoCorte,
+            distancia: distAcumulada,
+            nombreLugar: nombreLugar
+          });
+          inicioIdx = i;
+          distAcumulada = 0;
+        }
+      }
+      
+      if (inicioIdx < coords.length - 1) {
+        etapas.push({
+          dia: etapas.length + 1,
+          inicio: coords[inicioIdx],
+          fin: coords[coords.length - 1],
+          distancia: distAcumulada,
+          nombreLugar: destination?.name || 'Destino'
+        });
+      }
+      
+      return etapas;
+    };
+
+    // Función para renderizar etapas con interactividad
+    const renderizarEtapas = (etapas) => {
+      const panel = document.getElementById('etapas-panel');
+      const lista = document.getElementById('etapas-lista');
+      if (!panel || !lista) return;
+      
+      // Limpiar marcadores anteriores
+      etapaMarkers.forEach(m => map.removeLayer(m));
+      etapaMarkers = [];
+      
+      panel.classList.remove('hidden');
+      lista.innerHTML = '';
+      
+      const colors = ['#06b6d4', '#8b5cf6', '#f59e0b', '#10b981', '#ef4444', '#ec4899', '#6366f1'];
+      
+      etapas.forEach((etapa, idx) => {
+        // Marcador numerado en el mapa
+        const marker = L.marker([etapa.fin.lat, etapa.fin.lng], {
+          icon: L.divIcon({
+            className: 'etapa-marker',
+            html: `<div style="background:${colors[idx % colors.length]};color:white;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:12px;border:2px solid white;box-shadow:0 2px 4px rgba(0,0,0,0.3)">${etapa.dia}</div>`,
+            iconSize: [24, 24],
+            iconAnchor: [12, 12]
+          })
+        }).bindPopup(`<b>Fin Día ${etapa.dia}</b><br>${etapa.nombreLugar || 'Punto de corte'}<br>${etapa.distancia.toFixed(1)} km`);
+        marker.addTo(map);
+        etapaMarkers.push(marker);
+        
+        // Elemento clickeable en la lista
+        const div = document.createElement('div');
+        div.className = 'p-2 rounded bg-blue-950/30 border border-blue-400/30 cursor-pointer hover:bg-blue-900/40 transition-colors';
+        div.style.borderLeft = `4px solid ${colors[idx % colors.length]}`;
+        div.innerHTML = `
+          <div class="flex justify-between items-center">
+            <span class="font-mono text-xs font-bold text-blue-300">Día ${etapa.dia}</span>
+            <span class="font-mono text-xs text-emerald-300">${etapa.distancia.toFixed(1)} km</span>
+          </div>
+          <div class="font-mono text-[10px] text-emerald-400/70 mt-1">
+            ${etapa.nombreLugar || 'Punto de corte'}
+          </div>
+        `;
+        
+        // Click para hacer zoom a la etapa
+        div.addEventListener('click', () => {
+          const bounds = L.latLngBounds(
+            [etapa.inicio.lat, etapa.inicio.lng],
+            [etapa.fin.lat, etapa.fin.lng]
+          );
+          map.fitBounds(bounds, { padding: [50, 50], maxZoom: 12 });
+        });
+        
+        lista.appendChild(div);
+      });
+    };
+
+    // Event listener para botón de etapas
+    document.getElementById('btn-etapas')?.addEventListener('click', async () => {
+      if (!plannedCoords || plannedCoords.length === 0) {
+        alert('Primero calculá una ruta');
+        return;
+      }
+      
+      const btn = document.getElementById('btn-etapas');
+      btn.textContent = 'Calculando...';
+      btn.disabled = true;
+      
+      const kmPorDia = parseInt(document.getElementById('km-por-dia').value) || 80;
+      const etapas = await calcularEtapas(plannedCoords, kmPorDia);
+      renderizarEtapas(etapas);
+      
+      btn.textContent = 'Dividir en etapas';
+      btn.disabled = false;
+    });
+
         const surfKey = 'surf:v1:' + Math.round(origin.lat*1000) + ',' + Math.round(origin.lng*1000) + ',' + Math.round(destination.lat*1000) + ',' + Math.round(destination.lng*1000);
         (async () => {
           const sd = document.getElementById('superficie-data');

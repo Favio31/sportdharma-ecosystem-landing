@@ -20,3 +20,7 @@ node_modules/
 # Cloudflare Wrangler
 .wrangler/
 wrangler.toml
+*.osm.pbf
+*.pbf
+maki_paths.json
+maki_svgs.json
