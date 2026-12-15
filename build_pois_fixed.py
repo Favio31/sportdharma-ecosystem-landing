@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Genera public/pois/9/{x}/{y}.json a partir de extractos .osm.pbf de Geofabrik.
 Adaptado para osmium 4.4.0 (SimpleHandler)."""
 import json, math, shutil, sys
@@ -10,6 +10,8 @@ OUT = Path("public/pois")
 KEEP = ("name", "opening_hours", "phone", "website", "fee", "access")
 AMENITY = {"fuel": "fuel", "drinking_water": "water", "pharmacy": "pharmacy",
            "hospital": "hospital", "bicycle_repair_station": "bike"}
+FOOD_AMENITY = {"restaurant": "food", "cafe": "food", "fast_food": "food", "bar": "food", "pub": "food"}
+FOOD_SHOP = {"supermarket": "food", "convenience": "food", "bakery": "food", "butcher": "food", "deli": "food"}
 TOURISM = {"hotel": "hotel", "hostel": "hostel", "guest_house": "guest_house",
            "camp_site": "camping", "alpine_hut": "shelter", "wilderness_hut": "shelter"}
 
@@ -17,10 +19,15 @@ def category(t):
     amenity = t.get("amenity")
     if amenity in AMENITY:
         return AMENITY[amenity]
+    if amenity in FOOD_AMENITY:
+        return FOOD_AMENITY[amenity]
     if amenity == "shelter" and t.get("shelter_type") != "public_transport":
         return "shelter"
-    if t.get("shop") == "bicycle":
+    shop = t.get("shop")
+    if shop == "bicycle":
         return "bike"
+    if shop in FOOD_SHOP:
+        return FOOD_SHOP[shop]
     return TOURISM.get(t.get("tourism"))
 
 def tile(lat, lon):
