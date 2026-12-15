@@ -494,7 +494,7 @@ document.querySelectorAll('.poi-filter-cb').forEach(cb => {
   activePoiFilters[cb.dataset.poiFilter] = cb.checked;
   localStorage.setItem(POI_FILTER_KEY, JSON.stringify(activePoiFilters));
   applyPoiFilters();
-  if (cb.checked && (!allPOIs || !allPOIs.length)) {
+  if (cb.checked && (!routePOIs.length && !viewportPOIs.length)) {
     schedulePOIs();
   }
 });
@@ -1784,6 +1784,8 @@ const calculateRoute = async () => {
           withEle = withEle.map((p, i) => ({ ...p, ele: samples[Math.floor(i / step)].ele }));
         }
         plannedCoords = withEle;
+        updateRoutePOIs(withEle.map(c => [c.lat, c.lng]));
+        updateRoutePOIs(withEle.map(c => [c.lat, c.lng]));
       if (route.legs) renderCuesheet(route.legs);
         drawHotline(withEle, false);
         lastRouteWeather = await fetchRouteWeather(withEle);
@@ -1860,6 +1862,22 @@ const calculateRoute = async () => {
     };
 
     // Función para renderizar etapas con interactividad
+    const contarPOIsPorEtapa = (etapa, pois) => {
+      const minLat = Math.min(etapa.inicio.lat, etapa.fin.lat);
+      const maxLat = Math.max(etapa.inicio.lat, etapa.fin.lat);
+      const minLng = Math.min(etapa.inicio.lng, etapa.fin.lng);
+      const maxLng = Math.max(etapa.inicio.lng, etapa.fin.lng);
+      const c = { water: 0, fuel: 0, food: 0, lodging: 0 };
+      (pois || []).forEach(p => {
+        if (p.lat >= minLat && p.lat <= maxLat && p.lon >= minLng && p.lon <= maxLng) {
+          if (p.c === 'water') c.water++;
+          else if (p.c === 'fuel') c.fuel++;
+          else if (['supermarket','restaurant','cafe','fast_food'].includes(p.c)) c.food++;
+          else if (['hotel','hostel','guest_house','camp_site','wilderness_hut'].includes(p.c)) c.lodging++;
+        }
+      });
+      return c;
+    };
     const renderizarEtapas = (etapas) => {
       const panel = document.getElementById('etapas-panel');
       const lista = document.getElementById('etapas-lista');
@@ -1873,6 +1891,7 @@ const calculateRoute = async () => {
       lista.innerHTML = '';
       
       const colors = ['#06b6d4', '#8b5cf6', '#f59e0b', '#10b981', '#ef4444', '#ec4899', '#6366f1'];
+      const poisDisponibles = (typeof routePOIs !== 'undefined' && routePOIs && routePOIs.length > 0) ? routePOIs : (typeof viewportPOIs !== 'undefined' ? viewportPOIs : []);
       
       etapas.forEach((etapa, idx) => {
         // Marcador numerado en el mapa
@@ -1887,6 +1906,7 @@ const calculateRoute = async () => {
         marker.addTo(map);
         etapaMarkers.push(marker);
         
+        const conteo = contarPOIsPorEtapa(etapa, poisDisponibles);
         // Elemento clickeable en la lista
         const div = document.createElement('div');
         div.className = 'p-2 rounded bg-blue-950/30 border border-blue-400/30 cursor-pointer hover:bg-blue-900/40 transition-colors';
@@ -1896,6 +1916,7 @@ const calculateRoute = async () => {
             <span class="font-mono text-xs font-bold text-blue-300">Día ${etapa.dia}</span>
             <span class="font-mono text-xs text-emerald-300">${etapa.distancia.toFixed(1)} km</span>
           </div>
+          <div class="font-mono text-[10px] text-emerald-400/70 mt-1 flex gap-2"><span>💧 ${conteo.water}</span><span>⛽ ${conteo.fuel}</span><span>🍽️ ${conteo.food}</span><span>🏨 ${conteo.lodging}</span></div>
           <div class="font-mono text-[10px] text-emerald-400/70 mt-1">
             ${etapa.nombreLugar || 'Punto de corte'}
           </div>
