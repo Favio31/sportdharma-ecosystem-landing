@@ -1,0 +1,120 @@
+﻿{
+  "categories": [
+    {
+      "id": "bike",
+      "name": "Bicicleta",
+      "icon": "🚴",
+      "items": [
+        { "id": "helmet", "name": "Casco", "always": true },
+        { "id": "spare-tube", "name": "Cámara de repuesto", "always": true },
+        { "id": "patch-kit", "name": "Kit de parches", "always": true },
+        { "id": "pump", "name": "Bomba o CO2", "always": true },
+        { "id": "multi-tool", "name": "Multiherramienta", "always": true },
+        { "id": "chain-link", "name": "Eslabón de cadena de repuesto", "condition": { "type": "duration_days", "op": ">", "value": 7 } },
+        { "id": "spare-spokes", "name": "Radios de repuesto", "condition": { "type": "duration_days", "op": ">", "value": 14 } },
+        { "id": "spare-brake-pads", "name": "Pastillas de freno de repuesto", "condition": { "type": "duration_days", "op": ">", "value": 10 } }
+      ]
+    },
+    {
+      "id": "clothing",
+      "name": "Ropa",
+      "icon": "👕",
+      "items": [
+        { "id": "jersey", "name": "Jersey de ciclismo", "always": true },
+        { "id": "padded-shorts", "name": "Short con badana", "always": true },
+        { "id": "socks-merino", "name": "Medias merino (3 pares)", "always": true },
+        { "id": "underwear", "name": "Ropa interior (3)", "always": true },
+        { "id": "gloves", "name": "Guantes de ciclismo", "always": true },
+        { "id": "glasses", "name": "Gafas de sol", "always": true },
+        { "id": "rain-jacket", "name": "Impermeable", "condition": { "type": "rain_probability", "op": ">", "value": 30 } },
+        { "id": "thermal-layer", "name": "Capa térmica", "condition": { "type": "temp_min", "op": "<", "value": 10 } },
+        { "id": "thermal-gloves", "name": "Guantes térmicos", "condition": { "type": "temp_min", "op": "<", "value": 5 } },
+        { "id": "wind-vest", "name": "Chaleco cortaviento", "condition": { "type": "temp_min", "op": "<", "value": 15 } },
+        { "id": "rain-pants", "name": "Pantalón de lluvia", "condition": { "type": "rain_probability", "op": ">", "value": 40 } },
+        { "id": "warm-hat", "name": "Gorro térmico", "condition": { "type": "temp_min", "op": "<", "value": 5 } },
+        { "id": "casual-clothes", "name": "Ropa casual (para ciudad)", "always": true }
+      ]
+    },
+    {
+      "id": "shelter",
+      "name": "Refugio",
+      "icon": "⛺",
+      "items": [
+        { "id": "tent", "name": "Carpa", "condition": { "type": "lodging_density", "op": "<", "value": 5 } },
+        { "id": "sleeping-bag", "name": "Bolsa de dormir", "condition": { "type": "lodging_density", "op": "<", "value": 5 } },
+        { "id": "sleeping-pad", "name": "Aislante / colchoneta", "condition": { "type": "lodging_density", "op": "<", "value": 5 } },
+        { "id": "hammock", "name": "Hamaca con mosquitero", "condition": { "type": "temp_min", "op": ">=", "value": 15 } },
+        { "id": "tarp", "name": "Tarp / lona", "condition": { "type": "rain_probability", "op": ">", "value": 50 } }
+      ]
+    },
+    {
+      "id": "cooking",
+      "name": "Cocina",
+      "icon": "🍳",
+      "items": [
+        { "id": "spork", "name": "Cubiertos (spork)", "always": true },
+        { "id": "water-bottle", "name": "Bidón de agua (2)", "always": true },
+        { "id": "stove", "name": "Hornillo", "condition": { "type": "food_density", "op": "<", "value": 3 } },
+        { "id": "fuel", "name": "Gas / combustible", "condition": { "type": "food_density", "op": "<", "value": 3 } },
+        { "id": "pot", "name": "Olla / cazo", "condition": { "type": "food_density", "op": "<", "value": 3 } },
+        { "id": "water-filter", "name": "Filtro de agua", "condition": { "type": "remote_zone", "op": "==", "value": true } },
+        { "id": "purification-tabs", "name": "Pastillas potabilizadoras", "condition": { "type": "remote_zone", "op": "==", "value": true } },
+        { "id": "food-emergency", "name": "Comida de emergencia (2 días)", "condition": { "type": "remote_zone", "op": "==", "value": true } }
+      ]
+    },
+    {
+      "id": "repair",
+      "name": "Reparación",
+      "icon": "🔧",
+      "items": [
+        { "id": "tire-levers", "name": "Palancas de cubierta", "always": true },
+        { "id": "duct-tape", "name": "Cinta adhesiva", "always": true },
+        { "id": "zip-ties", "name": "Bridas", "always": true },
+        { "id": "spare-tube-2", "name": "2ª cámara de repuesto", "condition": { "type": "remote_zone", "op": "==", "value": true } },
+        { "id": "spare-chain", "name": "Cadena de repuesto", "condition": { "type": "duration_days", "op": ">", "value": 14 } },
+        { "id": "spare-derailleur-hanger", "name": "Patilla de cambio", "condition": { "type": "duration_days", "op": ">", "value": 10 } },
+        { "id": "spare-cable", "name": "Cable de freno/cambio", "condition": { "type": "duration_days", "op": ">", "value": 14 } },
+        { "id": "chain-lube", "name": "Lubricante de cadena", "condition": { "type": "duration_days", "op": ">", "value": 7 } }
+      ]
+    },
+    {
+      "id": "safety",
+      "name": "Seguridad y salud",
+      "icon": "🩹",
+      "items": [
+        { "id": "first-aid", "name": "Botiquín básico", "always": true },
+        { "id": "first-aid-extended", "name": "Botiquín ampliado", "condition": { "type": "remote_zone", "op": "==", "value": true } },
+        { "id": "sunscreen", "name": "Protector solar", "condition": { "type": "uv_index", "op": ">", "value": 5 } },
+        { "id": "insect-repellent", "name": "Repelente de insectos", "condition": { "type": "temp_min", "op": ">=", "value": 20 } },
+        { "id": "headlamp", "name": "Linterna frontal", "always": true },
+        { "id": "powerbank", "name": "Batería externa", "always": true },
+        { "id": "documents", "name": "Documentos (pasaporte, seguro)", "always": true },
+        { "id": "cash", "name": "Efectivo (moneda local)", "always": true },
+        { "id": "phone-charger", "name": "Cargador de teléfono", "always": true }
+      ]
+    },
+    {
+      "id": "navigation",
+      "name": "Navegación",
+      "icon": "🧭",
+      "items": [
+        { "id": "phone-mount", "name": "Soporte de teléfono para manillar", "always": true },
+        { "id": "offline-maps", "name": "Mapas offline descargados", "always": true },
+        { "id": "paper-map", "name": "Mapa en papel (backup)", "condition": { "type": "remote_zone", "op": "==", "value": true } },
+        { "id": "compass", "name": "Brújula", "condition": { "type": "remote_zone", "op": "==", "value": true } }
+      ]
+    },
+    {
+      "id": "hygiene",
+      "name": "Higiene",
+      "icon": "🧴",
+      "items": [
+        { "id": "toothbrush", "name": "Cepillo de dientes", "always": true },
+        { "id": "biodegradable-soap", "name": "Jabón biodegradable", "always": true },
+        { "id": "toilet-paper", "name": "Papel higiénico", "always": true },
+        { "id": "quick-dry-towel", "name": "Toalla de secado rápido", "always": true },
+        { "id": "ear-plugs", "name": "Tapones para oídos", "always": true }
+      ]
+    }
+  ]
+}

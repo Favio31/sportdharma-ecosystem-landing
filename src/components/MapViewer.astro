@@ -166,6 +166,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       </button>
 <button id="pill-contenido" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg><span>Contenido</span></button>
 <button id="pill-analisis" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg><span>Análisis</span></button>
+    <button id="pill-equipaje" onclick="window.openEquipmentDrawer()" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-1"><span>🎒 Equipaje</span></button>
     </div>
     <input id="import-gpx-input" type="file" accept=".gpx,.geojson,.kml" class="hidden" />
 
@@ -181,9 +182,32 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         </div>
         <div class="p-4">
           <div id="route-list-drawer" class="space-y-2"></div>
+
           <p id="route-count-drawer" class="font-mono text-emerald-400/60 text-xs mt-4"></p>
         </div>
       </div>
+</div>
+<!-- Drawer de equipaje -->
+<div id="equipment-drawer" class="fixed inset-0 z-50 hidden" style="width:100vw;height:100vh;top:0;left:0;">
+  <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" id="equipment-drawer-backdrop"></div>
+  <div class="absolute right-0 top-0 bottom-0 w-96 bg-[#022c22]/95 backdrop-blur-md border-l border-emerald-400/30 overflow-y-auto">
+    <div class="p-4 border-b border-emerald-400/30 flex items-center justify-between">
+      <h3 class="font-mono text-emerald-300 text-sm uppercase tracking-wider">🎒 Equipaje</h3>
+      <button id="close-equipment-drawer" class="text-emerald-400 hover:text-emerald-300">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="p-4">
+      <div id="equipment-summary" class="font-mono text-emerald-400/70 text-xs mb-3"></div>
+      <div id="equipment-context" class="font-mono text-emerald-400/50 text-[10px] mb-4 p-2 bg-emerald-950/40 rounded border border-emerald-400/20"></div>
+      <div id="equipment-list" class="space-y-3"></div>
+      <div class="flex gap-2 mt-4 pt-4 border-t border-emerald-400/30">
+        <button id="equipment-print" class="flex-1 px-3 py-2 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase hover:bg-emerald-400 hover:text-[#022c22] transition-colors">📄 PDF</button>
+        <button id="equipment-reset" class="flex-1 px-3 py-2 rounded bg-red-400/20 border border-red-400/40 text-red-300 font-mono text-xs uppercase hover:bg-red-400 hover:text-[#022c22] transition-colors">🔄 Reset</button>
+      </div>
+    </div>
+  </div>
+</div>
     </div>
 
     <!-- Contenedor oculto para clima de ruta (usado por weather-panel) -->
@@ -458,7 +482,7 @@ async function getJSON(url) {
 let tileIndex = null;
 
 let viewportPOIs = [];
-let routePOIs = [];
+  window.routePOIs = [];
 
 function renderPOIs(pois, layer) {
   if (layer === routePoiLayer) { routePOIs = pois || []; } else { viewportPOIs = pois || []; }
@@ -481,7 +505,7 @@ function renderPOIs(pois, layer) {
     localStorage.removeItem(POI_FILTER_KEY);
     let activePoiFilters = JSON.parse(localStorage.getItem(POI_FILTER_KEY) || 'null') || { fuel: false, water: false, bike: false, pharmacy: false, toilet: false, hospital: false, food: false, hotel: false, hostel: false, guest_house: false, camp_site: false, wilderness_hut: false };
 
-const CATEGORY_MAP = { camping: 'camp_site', shelter: 'wilderness_hut' };
+  window.CATEGORY_MAP = { camping: 'camp_site', shelter: 'wilderness_hut' };
 const applyPoiFilters = () => {
   poiLayer.clearLayers();
   routePoiLayer.clearLayers();
@@ -751,7 +775,7 @@ async function updateRoutePOIs(coords) {
     let plannedCoords = [];
 
     // Función para calcular distancia entre dos puntos (fórmula de Haversine)
-    const haversine = (p1, p2) => {
+  window.haversine = (p1, p2) => {
       const R = 6371; // Radio de la Tierra en km
       const dLat = (p2.lat - p1.lat) * Math.PI / 180;
       const dLon = (p2.lng - p1.lng) * Math.PI / 180;
@@ -763,7 +787,8 @@ async function updateRoutePOIs(coords) {
     };
     const updateRouteURL = () => { if (origin && destination) { const pr = new URLSearchParams(); pr.set('from', origin.lat.toFixed(4) + ',' + origin.lng.toFixed(4)); pr.set('to', destination.lat.toFixed(4) + ',' + destination.lng.toFixed(4)); window.history.replaceState({}, '', window.location.pathname + '?' + pr.toString()); } };
     let isPlanningMode = false;
-  let lastRouteWeather = null;
+    window.lastRouteWeather = null;
+    window.etapas = [];
     let markersLayer = L.layerGroup().addTo(map);
 
     const tileCache = new Map();
@@ -1490,7 +1515,7 @@ async function updateRoutePOIs(coords) {
 
     let travelMode = 'cycling-regular';
     let importedRouteLayer = null;
-    let routeCoords = null;
+  window.routeCoords = null;
     const MODE_NAMES = { car: 'coche', foot: 'a pie', bike: 'bici', moto: 'moto' };
     
     const decodePolyline6 = (str) => {
@@ -1856,7 +1881,7 @@ const calculateRoute = async () => {
 
     // Función para calcular etapas con reverse geocoding
     const calcularEtapas = async (coords, kmPorDia) => {
-      const etapas = [];
+    etapas = [];
       let distAcumulada = 0;
       let inicioIdx = 0;
       
@@ -1999,7 +2024,7 @@ const calculateRoute = async () => {
       btn.disabled = true;
       
       const kmPorDia = parseInt(document.getElementById('km-por-dia').value) || 80;
-      const etapas = await calcularEtapas(plannedCoords, kmPorDia);
+    etapas = await calcularEtapas(plannedCoords, kmPorDia);
       renderizarEtapas(etapas);
       
       btn.textContent = 'Dividir en etapas';
@@ -2745,6 +2770,197 @@ document.getElementById('to-remove').addEventListener('click', () => {
 
 
 
+
+    // ========== FEATURE 7: EQUIPAJE CONTEXTUAL ==========
+    let equipmentData = null;
+    let equipmentChecked = JSON.parse(localStorage.getItem('sde-equipment-checked') || '{}');
+
+    const loadEquipmentData = async () => {
+      if (equipmentData) return equipmentData;
+      try {
+        const res = await fetch('/equipment.json');
+        equipmentData = await res.json();
+        return equipmentData;
+      } catch (e) { console.warn('Equipment JSON no cargado:', e); return null; }
+    };
+
+    const evaluateCondition = (item, ctx) => {
+      if (item.always) return true;
+      if (!item.condition) return true;
+      const { type, op, value } = item.condition;
+      const actual = ctx[type];
+      if (actual === undefined) return false;
+      switch (op) {
+        case '>': return actual > value;
+        case '<': return actual < value;
+        case '>=': return actual >= value;
+        case '<=': return actual <= value;
+        case '==': return actual === value;
+        case '!=': return actual !== value;
+        default: return false;
+      }
+    };
+
+    const buildEquipmentContext = () => {
+      const ctx = {
+        temp_min: 20,
+        temp_max: 30,
+        rain_probability: 20,
+        uv_index: 5,
+        duration_days: 3,
+        lodging_density: 10,
+        food_density: 10,
+        water_density: 10,
+        remote_zone: false
+      };
+
+      // Clima de la ruta
+      if (window.lastRouteWeather && window.lastRouteWeather.segments && window.lastRouteWeather.segments.length > 0) {
+        const segs = window.lastRouteWeather.segments;
+        const temps = segs.map(s => s.temp_min || s.temp).filter(t => t !== undefined);
+        const rains = segs.map(s => s.rain_probability || 0);
+        const uvs = segs.map(s => s.uv_index || 5);
+        if (temps.length) ctx.temp_min = Math.round(Math.min(...temps));
+        if (temps.length) ctx.temp_max = Math.round(Math.max(...temps));
+        if (rains.length) ctx.rain_probability = Math.round(rains.reduce((a,b) => a+b, 0) / rains.length);
+        if (uvs.length) ctx.uv_index = Math.round(uvs.reduce((a,b) => a+b, 0) / uvs.length);
+      }
+
+      // Duración
+      if (typeof window.etapas !== 'undefined' && Array.isArray(window.etapas) && window.etapas.length > 0) {
+        ctx.duration_days = window.etapas.length;
+      }
+
+      // Densidades de POIs
+      if (window.routePOIs && window.routePOIs.length > 0) {
+        const total = window.routePOIs.length;
+        const water = window.routePOIs.filter(p => (window.CATEGORY_MAP[p.c] || p.c) === 'water').length;
+        const food = window.routePOIs.filter(p => (window.CATEGORY_MAP[p.c] || p.c) === 'food').length;
+        const lodging = window.routePOIs.filter(p => ['hotel','hostel','guest_house','camp_site','wilderness_hut'].includes(window.CATEGORY_MAP[p.c] || p.c)).length;
+        ctx.water_density = Math.round((water / total) * 100);
+        ctx.food_density = Math.round((food / total) * 100);
+        ctx.lodging_density = Math.round((lodging / total) * 100);
+      }
+
+      // Zona remota: si hay tramos > 50km sin POIs de agua/comida
+      if (window.routePOIs && window.routePOIs.length > 0 && window.routeCoords && window.routeCoords.length > 1) {
+        let maxGap = 0;
+        for (let i = 0; i < window.routePOIs.length - 1; i++) {
+          const d = window.haversine(window.routePOIs[i], window.routePOIs[i+1]);
+          if (d > maxGap) maxGap = d;
+        }
+        ctx.remote_zone = maxGap > 50;
+      }
+
+      return ctx;
+    };
+
+    const renderEquipmentList = (ctx) => {
+      const list = document.getElementById('equipment-list');
+      const summary = document.getElementById('equipment-summary');
+      const contextEl = document.getElementById('equipment-context');
+      if (!list || !equipmentData) return;
+
+      let totalItems = 0, checkedItems = 0;
+      let html = '';
+
+      equipmentData.categories.forEach(cat => {
+        const visibleItems = cat.items.filter(item => evaluateCondition(item, ctx));
+        if (visibleItems.length === 0) return;
+
+        let catChecked = 0;
+        let itemsHtml = '';
+        visibleItems.forEach(item => {
+          totalItems++;
+          const isChecked = equipmentChecked[item.id] !== false;
+          if (isChecked) { checkedItems++; catChecked++; }
+          const condText = item.condition ? ` (cond: ${item.condition.type} ${item.condition.op} ${item.condition.value})` : '';
+          itemsHtml += `
+            <label class="flex items-start gap-2 cursor-pointer py-1">
+              <input type="checkbox" data-item-id="${item.id}" class="equipment-cb accent-emerald-400 w-3 h-3 mt-0.5" ${isChecked ? 'checked' : ''}>
+              <span class="font-mono text-emerald-100/90 text-[11px] flex-1">${item.name}${condText ? `<span class="text-emerald-400/50 text-[9px] block">${condText.trim()}</span>` : ''}</span>
+            </label>`;
+        });
+
+        html += `
+          <div class="equipment-category">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono text-emerald-300 text-xs uppercase tracking-wider">${cat.icon} ${cat.name}</span>
+              <span class="font-mono text-emerald-400/60 text-[10px]">${catChecked}/${visibleItems.length}</span>
+            </div>
+            <div class="space-y-0.5 pl-2 border-l-2 border-emerald-400/20">${itemsHtml}</div>
+          </div>`;
+      });
+
+      list.innerHTML = html;
+      summary.textContent = `${checkedItems}/${totalItems} items seleccionados`;
+      contextEl.innerHTML = `🌡️ ${ctx.temp_min}-${ctx.temp_max}°C | 🌧️ ${ctx.rain_probability}% lluvia | ☀️ UV ${ctx.uv_index} | 📅 ${ctx.duration_days} días | ${ctx.remote_zone ? '🏜️ Zona remota' : '🏘️ Zona urbana'}`;
+
+      // Bind checkboxes
+      list.querySelectorAll('.equipment-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          equipmentChecked[cb.dataset.itemId] = cb.checked;
+          localStorage.setItem('sde-equipment-checked', JSON.stringify(equipmentChecked));
+          renderEquipmentList(ctx);
+        });
+      });
+    };
+
+  window.openEquipmentDrawer = async () => {
+      const drawer = document.getElementById('equipment-drawer');
+      if (!drawer) return;
+      await loadEquipmentData();
+      const ctx = buildEquipmentContext();
+      renderEquipmentList(ctx);
+      drawer.classList.remove('hidden');
+      document.body.classList.add('drawer-open');
+    };
+
+    const closeEquipmentDrawer = () => {
+      const drawer = document.getElementById('equipment-drawer');
+      if (!drawer) return;
+      drawer.classList.add('hidden');
+      document.body.classList.remove('drawer-open');
+    };
+
+    // Handlers
+//     (function() {
+      const pillEquip = document.getElementById('pill-equipaje');
+      const drawer = document.getElementById('equipment-drawer');
+      const backdrop = document.getElementById('equipment-drawer-backdrop');
+      const closeBtn = document.getElementById('close-equipment-drawer');
+      const printBtn = document.getElementById('equipment-print');
+      const resetBtn = document.getElementById('equipment-reset');
+
+      if (pillEquip) pillEquip.addEventListener('click', openEquipmentDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeEquipmentDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeEquipmentDrawer);
+
+      if (printBtn) printBtn.addEventListener('click', () => {
+        const drawer = document.getElementById('equipment-drawer');
+        const original = drawer.className;
+        drawer.className = 'fixed inset-0 z-50 bg-[#022c22] text-emerald-100 p-8 overflow-y-auto';
+        window.print();
+        drawer.className = original;
+      });
+
+      if (resetBtn) resetBtn.addEventListener('click', () => {
+        if (confirm('¿Resetear todo el equipaje?')) {
+          equipmentChecked = {};
+          localStorage.removeItem('sde-equipment-checked');
+          const ctx = buildEquipmentContext();
+          renderEquipmentList(ctx);
+        }
+      });
+
+      // Escape para cerrar
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer && !drawer.classList.contains('hidden')) {
+          closeEquipmentDrawer();
+        }
+      });
+//     })();
+    // ========== FIN FEATURE 7 ==========
 </script>
 
 <style>
@@ -2848,4 +3064,14 @@ document.getElementById('to-remove').addEventListener('click', () => {
     #side-panel div::-webkit-scrollbar-thumb:hover { background: #10b981; }
 
     .poi-icon { background: transparent; border: none; }
+@media print {
+  body * { visibility: hidden !important; }
+  #equipment-drawer, #equipment-drawer * { visibility: visible !important; }
+  #equipment-drawer { position: absolute !important; left: 0; top: 0; width: 100% !important; background: white !important; color: black !important; }
+  #equipment-drawer-backdrop { display: none !important; }
+  #close-equipment-drawer, #equipment-print, #equipment-reset { display: none !important; }
+  .equipment-cb { accent-color: black !important; }
+  .font-mono { color: black !important; }
+  .text-emerald-300, .text-emerald-100\/90 { color: black !important; }
+}
 </style>
