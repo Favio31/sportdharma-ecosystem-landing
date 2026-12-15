@@ -24,3 +24,6 @@ wrangler.toml
 *.pbf
 maki_paths.json
 maki_svgs.json
+
+# POIs servidos desde R2 (fuente canónica)
+public/pois/
