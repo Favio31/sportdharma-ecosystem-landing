@@ -164,6 +164,8 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         <span id="routes-count-badge" class="font-mono text-emerald-400/70 text-[10px]">(0)</span>
         <svg class="w-3 h-3 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
       </button>
+<button id="pill-contenido" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg><span>Contenido</span></button>
+<button id="pill-analisis" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg><span>Análisis</span></button>
     </div>
     <input id="import-gpx-input" type="file" accept=".gpx,.geojson,.kml" class="hidden" />
 
@@ -190,8 +192,11 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 
 
 
-    <!-- Tarjeta PUNTOS DE INTERES (flotante, derecha) -->
-    <div id="poi-card" class="fixed z-40 bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 rounded-lg shadow-[0_0_35px_rgba(16,185,129,0.2)] transition-all duration-300 hidden md:block" style="right: 320px; top: 60px; width: 260px;">
+    <button id="poi-drawer-tab" class="fixed z-50 top-1/2 -translate-y-1/2 w-7 h-12 rounded-l-md bg-[#022c22]/95 border border-r-0 border-emerald-400/30 text-emerald-400 hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center justify-center shadow-lg" style="right: 0" title="Mostrar/ocultar puntos de interés" aria-expanded="false" aria-controls="poi-card">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="transform: rotate(180deg)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 18l6-6-6-6"/></svg>
+</button>
+<!-- Tarjeta PUNTOS DE INTERES (drawer derecha) -->
+    <div id="poi-card" class="fixed z-50 bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 rounded-l-lg shadow-[0_0_35px_rgba(16,185,129,0.2)] block" style="right: 0; top: 60px; bottom: 0; width: 300px; transform: translateX(110%);">
       <div class="flex items-center justify-between p-2 border-b border-emerald-400/30">
         <span class="font-mono text-emerald-400 text-[11px] uppercase tracking-wider">Puntos de interes</span>
         <button id="poi-card-toggle" class="text-emerald-400 hover:text-emerald-300 transition-transform duration-300">
@@ -204,12 +209,14 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="bike" class="poi-filter-cb accent-emerald-400 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M7.5,2c-0.6761-0.01-0.6761,1.0096,0,1H9v1.2656l-2.8027,2.334L5.2226,4H5.5c0.6761,0.01,0.6761-1.0096,0-1h-2c-0.6761-0.01-0.6761,1.0096,0,1h0.6523L5.043,6.375C4.5752,6.1424,4.0559,6,3.5,6C1.5729,6,0,7.5729,0,9.5S1.5729,13,3.5,13S7,11.4271,7,9.5c0-0.6699-0.2003-1.2911-0.5293-1.8242L9.291,5.3262l0.4629,1.1602C8.7114,7.0937,8,8.2112,8,9.5c0,1.9271,1.5729,3.5,3.5,3.5S15,11.4271,15,9.5S13.4271,6,11.5,6c-0.2831,0-0.5544,0.0434-0.8184,0.1074L10,4.4023V2.5c0-0.2761-0.2239-0.5-0.5-0.5H7.5z M3.5,7c0.5923,0,1.1276,0.2119,1.5547,0.5527l-1.875,1.5625c-0.5109,0.4273,0.1278,1.1945,0.6406,0.7695l1.875-1.5625C5.8835,8.674,6,9.0711,6,9.5C6,10.8866,4.8866,12,3.5,12S1,10.8866,1,9.5S2.1133,7,3.5,7L3.5,7z M11.5,7C12.8866,7,14,8.1134,14,9.5S12.8866,12,11.5,12S9,10.8866,9,9.5c0-0.877,0.4468-1.6421,1.125-2.0879l0.9102,2.2734c0.246,0.6231,1.1804,0.2501,0.9297-0.3711l-0.9082-2.2695C11.2009,7.0193,11.3481,7,11.5,7L11.5,7z" fill="#475569"/></svg><span class="font-mono text-emerald-300 text-[11px]">Taller de bicis</span></label>
         <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="pharmacy" class="poi-filter-cb accent-emerald-400 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M9.5,4l1.07-1.54c0.0599,0.0046,0.1201,0.0046,0.18,0c0.6904-0.0004,1.2497-0.5603,1.2494-1.2506C11.999,0.519,11.4391-0.0404,10.7487-0.04C10.0584-0.0396,9.499,0.5203,9.4994,1.2106c0,0.0131,0.0002,0.0262,0.0006,0.0394c0,0,0,0.07,0,0.1L7,4H9.5z M12,6V5H3v1l1.5,3.5L3,13v1h9v-1l-1-3.5L12,6z M10,10H8v2H7v-2H5V9h2V7h1v2h2V10z" fill="#dc2626"/></svg><span class="font-mono text-emerald-300 text-[11px]">Farmacia</span></label>
         <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="hospital" class="poi-filter-cb accent-emerald-400 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M7,1C6.4,1,6,1.4,6,2v4H2C1.4,6,1,6.4,1,7v1c0,0.6,0.4,1,1,1h4v4c0,0.6,0.4,1,1,1h1c0.6,0,1-0.4,1-1V9h4c0.6,0,1-0.4,1-1V7c0-0.6-0.4-1-1-1H9V2c0-0.6-0.4-1-1-1H7z" fill="#b91c1c"/></svg><span class="font-mono text-emerald-300 text-[11px]">Hospital</span></label>
+      <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="food" class="poi-filter-cb accent-emerald-400 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M3.5,0l-1,5.5c-0.1464,0.805,1.7815,1.181,1.75,2L4,14c-0.0384,0.9993,1,1,1,1s1.0384-0.0007,1-1L5.75,7.5c-0.0314-0.8176,1.7334-1.1808,1.75-2L6.5,0H6l0.25,4L5.5,4.5L5.25,0h-0.5L4.5,4.5L3.75,4L4,0H3.5z M12,0c-0.7364,0-1.9642,0.6549-2.4551,1.6367C9.1358,2.3731,9,4.0182,9,5v2.5c0,0.8182,1.0909,1,1.5,1L10,14c-0.0905,0.9959,1,1,1,1s1,0,1-1V0z" fill="#059669"/></svg><span class="font-mono text-emerald-300 text-[11px]">Comida</span></label>
         <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="hotel" class="poi-filter-cb accent-emerald-400 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M0.5,2.5C0.2,2.5,0,2.7,0,3v7.5v2C0,12.8,0.2,13,0.5,13S1,12.8,1,12.5V11h13v1.5c0,0.3,0.2,0.5,0.5,0.5s0.5-0.2,0.5-0.5v-2c0-0.3-0.2-0.5-0.5-0.5H1V3C1,2.7,0.8,2.5,0.5,2.5z M3.5,3C2.7,3,2,3.7,2,4.5l0,0C2,5.3,2.7,6,3.5,6l0,0C4.3,6,5,5.3,5,4.5l0,0C5,3.7,4.3,3,3.5,3L3.5,3z M7,4C5.5,4,5.5,5.5,5.5,5.5V7h-3C2.2,7,2,7.2,2,7.5v1C2,8.8,2.2,9,2.5,9H6h9V6.5C15,4,12.5,4,12.5,4H7z" fill="#ec4899"/></svg><span class="font-mono text-emerald-300 text-[11px]">Hotel</span></label>
         <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="hostel" class="poi-filter-cb accent-emerald-400 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M0.5,2.5C0.2,2.5,0,2.7,0,3v7.5v2C0,12.8,0.2,13,0.5,13S1,12.8,1,12.5V11h13v1.5c0,0.3,0.2,0.5,0.5,0.5s0.5-0.2,0.5-0.5v-2c0-0.3-0.2-0.5-0.5-0.5H1V3C1,2.7,0.8,2.5,0.5,2.5z M3.5,3C2.7,3,2,3.7,2,4.5l0,0C2,5.3,2.7,6,3.5,6l0,0C4.3,6,5,5.3,5,4.5l0,0C5,3.7,4.3,3,3.5,3L3.5,3z M7,4C5.5,4,5.5,5.5,5.5,5.5V7h-3C2.2,7,2,7.2,2,7.5v1C2,8.8,2.2,9,2.5,9H6h9V6.5C15,4,12.5,4,12.5,4H7z" fill="#6366f1"/></svg><span class="font-mono text-emerald-300 text-[11px]">Albergue</span></label>
         <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="guest_house" class="poi-filter-cb accent-emerald-400 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M0.5,2.5C0.2,2.5,0,2.7,0,3v7.5v2C0,12.8,0.2,13,0.5,13S1,12.8,1,12.5V11h13v1.5c0,0.3,0.2,0.5,0.5,0.5s0.5-0.2,0.5-0.5v-2c0-0.3-0.2-0.5-0.5-0.5H1V3C1,2.7,0.8,2.5,0.5,2.5z M3.5,3C2.7,3,2,3.7,2,4.5l0,0C2,5.3,2.7,6,3.5,6l0,0C4.3,6,5,5.3,5,4.5l0,0C5,3.7,4.3,3,3.5,3L3.5,3z M7,4C5.5,4,5.5,5.5,5.5,5.5V7h-3C2.2,7,2,7.2,2,7.5v1C2,8.8,2.2,9,2.5,9H6h9V6.5C15,4,12.5,4,12.5,4H7z" fill="#14b8a6"/></svg><span class="font-mono text-emerald-300 text-[11px]">Casa de huespedes</span></label>
         <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="camp_site" class="poi-filter-cb accent-emerald-400 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M14 10V11C14 11.5523 13.5523 12 13 12H2C1.44772 12 1 11.5523 1 11V10C1 9.44772 1.44772 9.00001 2 9.00001H2.25L7.03206 1.25762C7.24699 0.90965 7.75302 0.909651 7.96794 1.25762L12.75 9.00001H13C13.5523 9.00001 14 9.44772 14 10ZM10.5 9.00001L7.5 4.00001L4.5 9.00001H10.5Z" fill="#84cc16"/></svg><span class="font-mono text-emerald-300 text-[11px]">Camping</span></label>
         <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="wilderness_hut" class="poi-filter-cb accent-emerald-400 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M13 2L1 6V8L2 7.66667V13H12V11H4V7L13 4V2Z" fill="#f59e0b"/></svg><span class="font-mono text-emerald-300 text-[11px]">Refugio</span></label>
         <button id="poi-toggle-all" class="w-full mt-1 px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-[10px] uppercase hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Todos</button>
+      <button id="poi-clear-all" class="w-full mt-1 px-2 py-1 rounded bg-red-400/20 border border-red-400/40 text-red-300 font-mono text-[10px] uppercase hover:bg-red-400 hover:text-[#022c22] transition-colors">Borrar todo</button>
         <div id="poi-loading" class="hidden mt-2 text-center">
           <div class="inline-block w-4 h-4 border-2 border-emerald-400/30 border-t-emerald-400 rounded-full animate-spin"></div>
           <span class="font-mono text-emerald-400/70 text-[11px] ml-1">Cargando POIs...</span>
@@ -338,11 +345,13 @@ const MAKI_SVGS = {
   hospital: '<svg width="15" height="15" viewBox="0 0 15 15"><path d="M7,1C6.4,1,6,1.4,6,2v4H2C1.4,6,1,6.4,1,7v1c0,0.6,0.4,1,1,1h4v4c0,0.6,0.4,1,1,1h1c0.6,0,1-0.4,1-1V9h4c0.6,0,1-0.4,1-1V7c0-0.6-0.4-1-1-1H9V2c0-0.6-0.4-1-1-1H7z" fill="currentColor"/></svg>',
   lodging: '<svg width="15" height="15" viewBox="0 0 15 15"><path d="M0.5,2.5C0.2,2.5,0,2.7,0,3v7.5v2C0,12.8,0.2,13,0.5,13S1,12.8,1,12.5V11h13v1.5c0,0.3,0.2,0.5,0.5,0.5s0.5-0.2,0.5-0.5v-2c0-0.3-0.2-0.5-0.5-0.5H1V3C1,2.7,0.8,2.5,0.5,2.5z M3.5,3C2.7,3,2,3.7,2,4.5l0,0C2,5.3,2.7,6,3.5,6l0,0C4.3,6,5,5.3,5,4.5l0,0C5,3.7,4.3,3,3.5,3L3.5,3z M7,4C5.5,4,5.5,5.5,5.5,5.5V7h-3C2.2,7,2,7.2,2,7.5v1C2,8.8,2.2,9,2.5,9H6h9V6.5C15,4,12.5,4,12.5,4H7z" fill="currentColor"/></svg>',
   campsite: '<svg width="15" height="15" viewBox="0 0 15 15"><path d="M14 10V11C14 11.5523 13.5523 12 13 12H2C1.44772 12 1 11.5523 1 11V10C1 9.44772 1.44772 9.00001 2 9.00001H2.25L7.03206 1.25762C7.24699 0.90965 7.75302 0.909651 7.96794 1.25762L12.75 9.00001H13C13.5523 9.00001 14 9.44772 14 10ZM10.5 9.00001L7.5 4.00001L4.5 9.00001H10.5Z" fill="currentColor"/></svg>',
-  shelter: '<svg width="15" height="15" viewBox="0 0 15 15"><path d="M13 2L1 6V8L2 7.66667V13H12V11H4V7L13 4V2Z" fill="currentColor"/></svg>'
+  shelter: '<svg width="15" height="15" viewBox="0 0 15 15"><path d="M13 2L1 6V8L2 7.66667V13H12V11H4V7L13 4V2Z" fill="currentColor"/></svg>',
+  restaurant: '<svg width="15" height="15" viewBox="0 0 15 15"><path d="M3.5,0l-1,5.5c-0.1464,0.805,1.7815,1.181,1.75,2L4,14c-0.0384,0.9993,1,1,1,1s1.0384-0.0007,1-1L5.75,7.5c-0.0314-0.8176,1.7334-1.1808,1.75-2L6.5,0H6l0.25,4L5.5,4.5L5.25,0h-0.5L4.5,4.5L3.75,4L4,0H3.5z M12,0c-0.7364,0-1.9642,0.6549-2.4551,1.6367C9.1358,2.3731,9,4.0182,9,5v2.5c0,0.8182,1.0909,1,1.5,1L10,14c-0.0905,0.9959,1,1,1,1s1,0,1-1V0z" fill="currentColor"/></svg>',
+  grocery: '<svg width="15" height="15" viewBox="0 0 15 15"><path d="M13.199219 1.5 C13.199219 1.5 11.808806 1.4588 11.253906 2 C10.720406 2.5202 10.5 2.9177 10.5 4 L1.1992188 4 L2.59375 8.8144531 C2.59725 8.8217531 2.6036219 8.8287375 2.6074219 8.8359375 C2.8418219 9.4932375 3.4545469 9.9666406 4.1855469 9.9941406 C4.1885469 9.9954406 4.1992187 10 4.1992188 10 L10.699219 10 L10.699219 10.199219 C10.699219 10.199219 10.7 10.500391 10.5 10.900391 C10.3 11.300391 10.200391 11.5 9.4003906 11.5 L2.9003906 11.5 C1.9003906 11.5 1.9003906 13 2.9003906 13 L4.0996094 13 L4.1992188 13 L9.0996094 13 L9.1992188 13 L9.3007812 13 C10.500781 13 11.399219 12.299609 11.699219 11.599609 C11.999219 10.899609 12 10.300781 12 10.300781 L12 10 L12 4 C12 3.4764 12.228619 3 12.699219 3 L13.25 3 C13.6642 3 14 2.6642 14 2.25 C14 1.8358 13.6642 1.5 13.25 1.5 L13.199219 1.5 z M9.1992188 13 C8.5992188 13 8.1992188 13.4 8.1992188 14 C8.1992188 14.6 8.5992187 15 9.1992188 15 C9.7992187 15 10.199219 14.6 10.199219 14 C10.199219 13.4 9.7992188 13 9.1992188 13 z M4.1992188 13 C3.5992188 13 3.1992188 13.4 3.1992188 14 C3.1992188 14.6 3.5992187 15 4.1992188 15 C4.7992188 15 5.1992188 14.6 5.1992188 14 C5.1992188 13.4 4.7992187 13 4.1992188 13 z" fill="currentColor"/></svg>'
 };
     const makePoiIcon = (catKey) => {
       const cfg = POI_CONFIG[catKey] || { svg: 'lodging', color: '#34d399' };
-      return L.divIcon({ className: 'poi-icon', html: '<span style="color:' + cfg.color + '">' + (MAKI_SVGS[cfg.svg] || MAKI_SVGS['lodging']) + '</span>', iconSize: [20, 20], iconAnchor: [10, 10] });
+      return L.divIcon({ className: 'poi-icon', html: '<div style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid ' + cfg.color + ';box-shadow:0 1px 3px rgba(0,0,0,0.4)"><span style="color:' + cfg.color + ';display:flex">' + (MAKI_SVGS[cfg.svg] || MAKI_SVGS['lodging']) + '</span></div>', iconSize: [22, 22], iconAnchor: [11, 11] });
 
     };
     osm.addTo(map);
@@ -357,7 +366,7 @@ const MAKI_SVGS = {
       endPoint: 'https://overpass.kumi.systems/api/',
     });
 
-    const layersControl = L.control.layers({ 'OpenStreetMap': osm, 'CyclOSM': cyclosm, 'Topografico': opentopo }, { 'Rutas ciclistas (Waymarked Trails)': bikeRouteBase }, { position: 'topright', collapsed: false }).addTo(map);
+    const layersControl = L.control.layers({ 'OpenStreetMap': osm, 'CyclOSM': cyclosm, 'Topografico': opentopo }, { 'Rutas ciclistas (Waymarked Trails)': bikeRouteBase }, { position: 'bottomright', collapsed: true }).addTo(map);
     L.control.zoom({ position: 'bottomleft' }).addTo(map);
 
     // POIs del viewport via updatePOIs (rotacion endpoints + cache)
@@ -403,6 +412,7 @@ const MAKI_SVGS = {
       bike: { label: 'Taller de bicis', filters: [['shop', 'bicycle']] },
       pharmacy: { label: 'Farmacia', filters: [['amenity', 'pharmacy']] },
       hospital: { label: 'Hospital', filters: [['amenity', 'hospital']] },
+      food: { label: 'Comida', filters: [['amenity', 'restaurant'], ['amenity', 'cafe'], ['amenity', 'fast_food'], ['shop', 'supermarket']] },
   hotel: { label: 'Hotel', filters: [['tourism', 'hotel']] },
   hostel: { label: 'Albergue', filters: [['tourism', 'hostel']] },
   guest_house: { label: 'Casa de huespedes', filters: [['tourism', 'guest_house']] },
@@ -415,6 +425,7 @@ const MAKI_SVGS = {
       bike:     { svg: 'bicycle', color: '#475569' },
       pharmacy: { svg: 'pharmacy', color: '#dc2626' },
       hospital: { svg: 'hospital', color: '#b91c1c' },
+      food: { svg: 'restaurant', color: '#059669' },
       hotel: { svg: 'lodging', color: '#ec4899' },
       hostel: { svg: 'lodging', color: '#6366f1' },
       guest_house: { svg: 'lodging', color: '#14b8a6' },
@@ -468,8 +479,9 @@ function renderPOIs(pois, layer) {
     // Filtros de POIs en tiempo real
     const POI_FILTER_KEY = 'sde-poi-filters';
     localStorage.removeItem(POI_FILTER_KEY);
-    let activePoiFilters = JSON.parse(localStorage.getItem(POI_FILTER_KEY) || 'null') || { fuel: false, water: false, bike: false, pharmacy: false, toilet: false, hospital: false, hotel: false, hostel: false, guest_house: false, camp_site: false, wilderness_hut: false };
+    let activePoiFilters = JSON.parse(localStorage.getItem(POI_FILTER_KEY) || 'null') || { fuel: false, water: false, bike: false, pharmacy: false, toilet: false, hospital: false, food: false, hotel: false, hostel: false, guest_house: false, camp_site: false, wilderness_hut: false };
 
+const CATEGORY_MAP = { camping: 'camp_site', shelter: 'wilderness_hut' };
 const applyPoiFilters = () => {
   poiLayer.clearLayers();
   routePoiLayer.clearLayers();
@@ -478,7 +490,7 @@ const applyPoiFilters = () => {
   const target = hasRoute ? routePoiLayer : poiLayer;
   if (!source || !source.length) return;
   source.forEach(p => {
-    const catKey = p.c;
+    let catKey = CATEGORY_MAP[p.c] || p.c;
     if (!catKey || !POI_CATEGORIES[catKey]) return;
     if (activePoiFilters[catKey] === false) return;
     const name = p.name || '(sin nombre)';
@@ -504,6 +516,11 @@ document.querySelectorAll('.poi-filter-cb').forEach(cb => {
       const all = Array.from(document.querySelectorAll('.poi-filter-cb')); const ns = !all.every(c => c.checked);
       all.forEach(c => { c.checked = ns; activePoiFilters[c.dataset.poiFilter] = ns; });
       localStorage.setItem(POI_FILTER_KEY, JSON.stringify(activePoiFilters)); applyPoiFilters();
+    });
+    document.getElementById('poi-clear-all')?.addEventListener('click', () => {
+      document.querySelectorAll('.poi-filter-cb').forEach(cb => { cb.checked = false; activePoiFilters[cb.dataset.poiFilter] = false; });
+      localStorage.setItem(POI_FILTER_KEY, JSON.stringify(activePoiFilters));
+      applyPoiFilters();
     });
 
 
@@ -641,6 +658,26 @@ async function updatePOIs() {
   const pois = (await Promise.allSettled(jobs)).flatMap(r => r.status === 'fulfilled' ? r.value : []);
   if (current === seq) renderPOIs(pois.filter(p => b.contains([p.lat, p.lon])), poiLayer);
 }
+const havDist = (lat1, lon1, lat2, lon2) => {
+  const R = 6371000;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180) * Math.cos(lat2*Math.PI/180) * Math.sin(dLon/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+};
+const distToPolyline = (lat, lon, coords) => {
+  let minDist = Infinity;
+  const step = Math.max(1, Math.floor(coords.length / 200));
+  for (let i = 0; i < coords.length - 1; i += step) {
+    const [lat1, lon1] = coords[i];
+    const [lat2, lon2] = coords[Math.min(i + step, coords.length - 1)];
+    const d1 = havDist(lat, lon, lat1, lon1);
+    if (d1 < minDist) minDist = d1;
+    const d2 = havDist(lat, lon, lat2, lon2);
+    if (d2 < minDist) minDist = d2;
+  }
+  return minDist;
+};
 async function updateRoutePOIs(coords) {
       routePoiLayer.clearLayers();
       if (!coords || coords.length < 2) return;
@@ -660,8 +697,11 @@ async function updateRoutePOIs(coords) {
         }
       }
       const pois = (await Promise.allSettled(jobs)).flatMap(r => r.status === "fulfilled" ? r.value : []);
-      const filtered = pois.filter(p => p.lat >= minLat && p.lat <= maxLat && p.lon >= minLon && p.lon <= maxLon);
-      renderPOIs(filtered, routePoiLayer);
+      const bboxOk = pois.filter(p => p.lat >= minLat && p.lat <= maxLat && p.lon >= minLon && p.lon <= maxLon);
+      const filtered = bboxOk.filter(p => distToPolyline(p.lat, p.lon, coords) <= 2000);
+      routePOIs = filtered;
+      applyPoiFilters();
+      
     }
     
     const loadRouteFromURL = async () => {
@@ -1784,7 +1824,7 @@ const calculateRoute = async () => {
           withEle = withEle.map((p, i) => ({ ...p, ele: samples[Math.floor(i / step)].ele }));
         }
         plannedCoords = withEle;
-        updateRoutePOIs(withEle.map(c => [c.lat, c.lng]));
+        await updateRoutePOIs(withEle.map(c => [c.lat, c.lng]));
         updateRoutePOIs(withEle.map(c => [c.lat, c.lng]));
       if (route.legs) renderCuesheet(route.legs);
         drawHotline(withEle, false);
@@ -1841,7 +1881,8 @@ const calculateRoute = async () => {
             inicio: coords[inicioIdx],
             fin: puntoCorte,
             distancia: distAcumulada,
-            nombreLugar: nombreLugar
+            nombreLugar: nombreLugar,
+            coords: coords.slice(inicioIdx, i + 1)
           });
           inicioIdx = i;
           distAcumulada = 0;
@@ -1854,7 +1895,8 @@ const calculateRoute = async () => {
           inicio: coords[inicioIdx],
           fin: coords[coords.length - 1],
           distancia: distAcumulada,
-          nombreLugar: destination?.name || 'Destino'
+          nombreLugar: destination?.name || 'Destino',
+          coords: coords.slice(inicioIdx)
         });
       }
       
@@ -1863,17 +1905,18 @@ const calculateRoute = async () => {
 
     // Función para renderizar etapas con interactividad
     const contarPOIsPorEtapa = (etapa, pois) => {
-      const minLat = Math.min(etapa.inicio.lat, etapa.fin.lat);
-      const maxLat = Math.max(etapa.inicio.lat, etapa.fin.lat);
-      const minLng = Math.min(etapa.inicio.lng, etapa.fin.lng);
-      const maxLng = Math.max(etapa.inicio.lng, etapa.fin.lng);
-      const c = { water: 0, fuel: 0, food: 0, lodging: 0 };
+  const c = { water: 0, food: 0, hotel: 0, hostel: 0, guest_house: 0, camp_site: 0, wilderness_hut: 0 };
+      if (!etapa.coords || etapa.coords.length < 2) return c;
       (pois || []).forEach(p => {
-        if (p.lat >= minLat && p.lat <= maxLat && p.lon >= minLng && p.lon <= maxLng) {
-          if (p.c === 'water') c.water++;
-          else if (p.c === 'fuel') c.fuel++;
-          else if (['supermarket','restaurant','cafe','fast_food'].includes(p.c)) c.food++;
-          else if (['hotel','hostel','guest_house','camp_site','wilderness_hut'].includes(p.c)) c.lodging++;
+        const etapaCoordsNorm = etapa.coords.map(c => [c.lat, c.lng]);
+        if (distToPolyline(p.lat, p.lon, etapaCoordsNorm) <= 2000) {
+          if ((CATEGORY_MAP[p.c] || p.c) === 'water') c.water++;
+                    else if ((CATEGORY_MAP[p.c] || p.c) === 'food') c.food++;
+          else if ((CATEGORY_MAP[p.c] || p.c) === 'hotel') c.hotel++;
+          else if ((CATEGORY_MAP[p.c] || p.c) === 'hostel') c.hostel++;
+          else if ((CATEGORY_MAP[p.c] || p.c) === 'guest_house') c.guest_house++;
+          else if ((CATEGORY_MAP[p.c] || p.c) === 'camp_site') c.camp_site++;
+          else if ((CATEGORY_MAP[p.c] || p.c) === 'wilderness_hut') c.wilderness_hut++;
         }
       });
       return c;
@@ -1907,6 +1950,7 @@ const calculateRoute = async () => {
         etapaMarkers.push(marker);
         
         const conteo = contarPOIsPorEtapa(etapa, poisDisponibles);
+        console.log('ETAPA', etapa.dia, 'poisDisp:', poisDisponibles.length, 'conteo:', JSON.stringify(conteo));
         // Elemento clickeable en la lista
         const div = document.createElement('div');
         div.className = 'p-2 rounded bg-blue-950/30 border border-blue-400/30 cursor-pointer hover:bg-blue-900/40 transition-colors';
@@ -1916,7 +1960,7 @@ const calculateRoute = async () => {
             <span class="font-mono text-xs font-bold text-blue-300">Día ${etapa.dia}</span>
             <span class="font-mono text-xs text-emerald-300">${etapa.distancia.toFixed(1)} km</span>
           </div>
-          <div class="font-mono text-[10px] text-emerald-400/70 mt-1 flex gap-2"><span>💧 ${conteo.water}</span><span>⛽ ${conteo.fuel}</span><span>🍽️ ${conteo.food}</span><span>🏨 ${conteo.lodging}</span></div>
+<div class="font-mono text-[10px] text-emerald-400/70 mt-1 flex gap-2 flex-wrap"><span style="color:#1d4ed8;display:inline-flex;align-items:center;gap:2px">${MAKI_SVGS['drinking-water']} ${conteo.water}</span><span style="color:#059669;display:inline-flex;align-items:center;gap:2px">${MAKI_SVGS['restaurant']} ${conteo.food}</span><span style="color:#ec4899;display:inline-flex;align-items:center;gap:2px">${MAKI_SVGS['lodging']} ${conteo.hotel}</span><span style="color:#6366f1;display:inline-flex;align-items:center;gap:2px">${MAKI_SVGS['lodging']} ${conteo.hostel}</span><span style="color:#14b8a6;display:inline-flex;align-items:center;gap:2px">${MAKI_SVGS['lodging']} ${conteo.guest_house}</span><span style="color:#84cc16;display:inline-flex;align-items:center;gap:2px">${MAKI_SVGS['campsite']} ${conteo.camp_site}</span><span style="color:#f59e0b;display:inline-flex;align-items:center;gap:2px">${MAKI_SVGS['shelter']} ${conteo.wilderness_hut}</span></div>
           <div class="font-mono text-[10px] text-emerald-400/70 mt-1">
             ${etapa.nombreLugar || 'Punto de corte'}
           </div>
@@ -1937,6 +1981,14 @@ const calculateRoute = async () => {
 
     // Event listener para botón de etapas
     document.getElementById('btn-etapas')?.addEventListener('click', async () => {
+      // Activar filtros de POI relevantes para planificación de etapas
+      const filtrosEtapas = ['water', 'food', 'hotel', 'hostel', 'guest_house', 'camp_site', 'wilderness_hut'];
+      filtrosEtapas.forEach(f => { activePoiFilters[f] = true; });
+      localStorage.setItem(POI_FILTER_KEY, JSON.stringify(activePoiFilters));
+      document.querySelectorAll('.poi-filter-cb').forEach(cb => {
+        if (filtrosEtapas.includes(cb.dataset.poiFilter)) cb.checked = true;
+      });
+      applyPoiFilters();
       if (!plannedCoords || plannedCoords.length === 0) {
         alert('Primero calculá una ruta');
         return;
@@ -2023,6 +2075,11 @@ const calculateRoute = async () => {
   routeSeq++;
   updatePOIs();
       if (routePoiLayer) routePoiLayer.clearLayers();
+      if (etapaMarkers) { etapaMarkers.forEach(m => map.removeLayer(m)); etapaMarkers = []; }
+      const etapasPanel = document.getElementById('etapas-panel'); if (etapasPanel) etapasPanel.classList.add('hidden');
+      const etapasLista = document.getElementById('etapas-lista'); if (etapasLista) etapasLista.innerHTML = '';
+      routePOIs = [];
+      const btnE = document.getElementById('btn-etapas'); if (btnE) btnE.disabled = true;
       if (surfaceLines) { surfaceLines.forEach(l => map.removeLayer(l)); surfaceLines = []; }
       if (plannedLine) { map.removeLayer(plannedLine); plannedLine = null; }
       plannedCoords = [];
@@ -2118,6 +2175,21 @@ const calculateRoute = async () => {
 
         document.getElementById('clear-route').addEventListener('click', clearRoute);
     document.getElementById('calc-route').addEventListener('click', calculateRoute);
+    (function(){
+      const card = document.getElementById('poi-card');
+      const tab = document.getElementById('poi-drawer-tab');
+      if (!card || !tab) return;
+      const setOpen = (o) => {
+        card.classList.toggle('open', o);
+        tab.style.right = o ? '300px' : '0';
+        const svg = tab.querySelector('svg');
+        if (svg) svg.style.transform = o ? 'rotate(0deg)' : 'rotate(180deg)';
+        card.setAttribute('aria-hidden', String(!o));
+        tab.setAttribute('aria-expanded', String(o));
+      };
+      tab.addEventListener('click', () => setOpen(!card.classList.contains('open')));
+      setOpen(false);
+    })();
 
     // Handler Editar en gpx.studio
     document.getElementById('edit-gpx-studio')?.addEventListener('click', () => {
@@ -2520,6 +2592,33 @@ document.getElementById('to-remove').addEventListener('click', () => {
 
 
 
+        // Pills de toolbar (estilo Komoot)
+    (function(){
+      const wp = document.getElementById('weather-panel');
+      const pc = document.getElementById('poi-card');
+      const pillAn = document.getElementById('pill-analisis');
+      const pillCo = document.getElementById('pill-contenido');
+      const rot = (btn, open) => { const s = btn.querySelector('svg'); if (s) s.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)'; };
+      if (pillAn && wp) {
+        pillAn.addEventListener('click', () => {
+          wp.classList.toggle('collapsed');
+          if (typeof updatePanelVisibility === 'function') updatePanelVisibility();
+          rot(pillAn, !wp.classList.contains('collapsed'));
+        });
+        rot(pillAn, !wp.classList.contains('collapsed'));
+      }
+      if (pillCo && pc) {
+        pillCo.addEventListener('click', () => {
+          const open = !pc.classList.contains('open');
+          pc.classList.toggle('open', open);
+          const tab = document.getElementById('poi-drawer-tab');
+          if (tab) tab.style.right = open ? '300px' : '0';
+          rot(pillCo, open);
+        });
+        rot(pillCo, pc.classList.contains('open'));
+      }
+    })();
+
     // Colapso del panel de clima con chevron flotante
     const weatherPanel = document.getElementById('weather-panel');
     const weatherPanelToggle = document.getElementById('weather-panel-toggle');
@@ -2674,6 +2773,9 @@ document.getElementById('to-remove').addEventListener('click', () => {
   }
   #weather-panel { transition: all 0.3s ease; }
   #weather-panel.collapsed { width: 0 !important; overflow: hidden; opacity: 0; pointer-events: none; }
+#poi-card { transition: transform .3s ease; }
+#poi-card.open { transform: translateX(0) !important; }
+#poi-drawer-tab { transition: right .3s ease; }
   #weather-panel.collapsed #weather-panel-content,
   #weather-panel.collapsed #weather-panel-cta,
   #weather-panel.collapsed h3 { display: none; }
@@ -2696,7 +2798,48 @@ document.getElementById('to-remove').addEventListener('click', () => {
   .panel-tab:hover { background: rgba(16, 185, 129, 0.3) !important; }
 
   /* Bajar control de capas de Leaflet para no encimar barra superior */
-  .leaflet-control-layers { margin-top: 60px !important; }
+  .leaflet-control-layers {
+  background: rgba(2, 44, 34, 0.95) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(52, 211, 153, 0.3) !important;
+  border-radius: 0.5rem !important;
+  color: #6ee7b7 !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  box-shadow: 0 0 35px rgba(16, 185, 129, 0.2) !important;
+  margin-top: 0 !important;
+  margin-right: 0 !important;
+}
+.leaflet-control-layers-toggle {
+  background-color: rgba(2, 44, 34, 0.95) !important;
+  border: 1px solid rgba(52, 211, 153, 0.3) !important;
+  border-radius: 0.5rem !important;
+  width: 36px !important;
+  height: 36px !important;
+}
+.leaflet-control-layers-toggle::after {
+  content: '▾';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  color: #6ee7b7;
+  font-size: 18px;
+}
+.leaflet-control-layers-toggle img,
+.leaflet-control-layers-toggle svg { display: none !important; }
+.leaflet-control-layers-list {
+  background: transparent !important;
+  color: #6ee7b7 !important;
+  font-size: 11px !important;
+  padding: 8px 12px !important;
+}
+.leaflet-control-layers-list label {
+  display: flex; align-items: center; gap: 6px;
+  padding: 4px 0; cursor: pointer;
+}
+.leaflet-control-layers-list input[type="radio"],
+.leaflet-control-layers-list input[type="checkbox"] {
+  accent-color: #34d399;
+}
 
     /* Scrollbar del panel izquierdo */
     #side-panel div::-webkit-scrollbar { width: 6px; }
