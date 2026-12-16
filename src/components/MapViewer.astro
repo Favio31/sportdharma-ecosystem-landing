@@ -75,6 +75,11 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         <button id="from-remove" class="px-2 py-1 rounded bg-red-400/20 border border-red-400/40 text-red-300 font-mono text-xs hover:bg-red-400 hover:text-[#022c22] transition-colors shrink-0" title="Eliminar origen">&#215;</button>
       </div>
         <div id="from-suggest" class="hidden absolute left-0 right-0 mt-1 rounded border border-emerald-400/30 bg-[#022c22] max-h-24 overflow-y-auto z-10"></div>
+        <div id="waypoints-container"></div>
+        <button id="add-waypoint" class="w-full px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-[10px] uppercase hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-1 flex items-center justify-center gap-1">
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-7-7h14"/></svg>
+          Agregar parada
+        </button>
         <label class="font-mono text-[#ef4444] text-[10px] uppercase tracking-wider block mb-0.5">Hasta</label>
         <div class="flex gap-1 items-center">
         <input id="to-input" type="text" class={inputCls} placeholder="Escribe y pulsa Enter" autocomplete="off" style="flex:1;min-width:0" />
@@ -83,11 +88,6 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         <button id="to-remove" class="px-2 py-1 rounded bg-red-400/20 border border-red-400/40 text-red-300 font-mono text-xs hover:bg-red-400 hover:text-[#022c22] transition-colors shrink-0" title="Eliminar destino">&#215;</button>
       </div>
         <div id="to-suggest" class="hidden absolute left-0 right-0 mt-1 rounded border border-emerald-400/30 bg-[#022c22] max-h-24 overflow-y-auto z-10"></div>
-        <div id="waypoints-container"></div>
-        <button id="add-waypoint" class="w-full px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-[10px] uppercase hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-1 flex items-center justify-center gap-1">
-          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-7-7h14"/></svg>
-          Agregar parada
-        </button>
         <div id="points-status" class="font-mono text-emerald-400/70 text-[10px] mb-1">Origen: — | Destino: —</div>
         <button id="calc-route" class="w-full px-3 py-1.5 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-1">Calcular Ruta</button>
         <button id="edit-gpx-studio" class="w-full px-3 py-1.5 rounded bg-blue-400/20 border border-blue-400/40 text-blue-300 font-mono text-xs uppercase tracking-wider hover:bg-blue-400 hover:text-[#022c22] transition-colors mb-1 hidden">Editar en gpx.studio</button>
@@ -168,6 +168,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 <button id="pill-analisis" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg><span>Análisis</span></button>
     <button id="pill-equipaje" onclick="window.openEquipmentDrawer()" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-1"><span>🎒 Equipaje</span></button>
     <button id="pill-clima" onclick="window.openClimateDrawer()" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-1"><span>📅 Mejor época</span></button>
+    <button id="pill-visa" onclick="window.openVisaDrawer()" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-1"><span>🛂 Visados</span></button>
     </div>
     <input id="import-gpx-input" type="file" accept=".gpx,.geojson,.kml" class="hidden" />
 
@@ -231,6 +232,44 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
   </div>
 </div>
   </div>
+
+<!-- Drawer de visados -->
+<div id="visa-drawer" class="fixed inset-0 z-50 hidden">
+  <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" id="visa-drawer-backdrop"></div>
+  <div class="absolute right-0 top-0 bottom-0 w-96 bg-[#022c22]/95 backdrop-blur-md border-l border-emerald-400/30 overflow-y-auto">
+    <div class="p-4 border-b border-emerald-400/30 flex items-center justify-between">
+      <h3 class="font-mono text-emerald-300 text-sm uppercase tracking-wider">🛂 Visados</h3>
+      <button id="close-visa-drawer" class="text-emerald-400 hover:text-emerald-300">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="p-4">
+      <div id="visa-disclaimer" class="font-mono text-amber-400/80 text-[10px] mb-4 p-2 bg-amber-950/40 rounded border border-amber-400/30">⚠️ Los requisitos de visado cambian con frecuencia. Consultá la web oficial de la embajada o el portal de inmigración antes de viajar. Esta información es orientativa.</div>
+      <div id="visa-loading" class="font-mono text-emerald-400/60 text-xs">Detectando países en la ruta...</div>
+      <div id="visa-list" class="space-y-3"></div>
+      <div id="visa-error" class="font-mono text-red-400 text-xs mt-4 hidden"></div>
+    </div>
+      <div class="mt-4 border-t border-emerald-400/30 pt-3 space-y-2">
+        <div class="font-mono text-emerald-400/60 text-[9px]">
+          <strong class="text-emerald-400/80">📚 Datos curados de:</strong>
+          <ul class="list-disc list-inside ml-1 mt-1">
+            <li>Wikipedia (Visa requirements by nationality)</li>
+            <li>IATA Travel Centre</li>
+            <li>Portales oficiales de inmigración</li>
+          </ul>
+        </div>
+        <div class="font-mono text-emerald-400/60 text-[9px]">
+          <strong class="text-emerald-400/80">👤 Curador:</strong> Fundador SportDharma Ecosystem (120.000 km, 84 países, 11 años de cicloturismo)
+        </div>
+        <div class="font-mono text-emerald-400/60 text-[9px]">
+          <strong class="text-emerald-400/80">📅 Última actualización:</strong> 16/12/2026
+        </div>
+        <div class="font-mono text-emerald-400/60 text-[9px]">
+          <strong class="text-emerald-400/80">⚖️ Licencia:</strong> CC BY-SA 4.0
+        </div>
+      </div>
+  </div>
+</div>
 
     <!-- Contenedor oculto para clima de ruta (usado por weather-panel) -->
     <div id="route-details-content" class="hidden"></div>
@@ -3240,6 +3279,182 @@ document.getElementById('to-remove').addEventListener('click', () => {
       }, 100);
     };
 
+
+    // ========== FEATURE 6: ALERTAS DE VISADO/FRONTERAS ==========
+    let visaData = null;
+
+    const loadVisaData = async () => {
+      if (visaData) return visaData;
+      const res = await fetch(`${import.meta.env.BASE_URL}data/visa-requirements.json`);
+      if (!res.ok) throw new Error('No se pudo cargar datos de visados');
+      visaData = await res.json();
+      return visaData;
+    };
+
+    const detectCountries = async (routeCoords) => {
+      const countryData = new Map();
+      let prevCountry = null;
+      let lastCity = null;
+      const step = Math.max(1, Math.ceil(routeCoords.length / 25));
+      const indices = [];
+      for (let i = 0; i < routeCoords.length; i += step) indices.push(i);
+      if (indices[indices.length - 1] !== routeCoords.length - 1) indices.push(routeCoords.length - 1);
+      const total = indices.length;
+      const loadingEl = document.getElementById('visa-loading');
+      let count = 0;
+      for (const i of indices) {
+        const coord = routeCoords[i];
+        count++;
+        if (loadingEl) loadingEl.textContent = `Detectando países en la ruta... (${count}/${total})`;
+        try {
+          const controller = new AbortController();
+          const t = setTimeout(() => controller.abort(), 4000);
+          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${coord.lat}&lon=${coord.lng}&format=json`, { signal: controller.signal });
+          clearTimeout(t);
+          if (res.ok) {
+            const data = await res.json();
+            const country = data.address?.country_code?.toUpperCase();
+            const city = data.address?.city || data.address?.town || data.address?.village || data.address?.state || 'Frontera';
+            lastCity = city;
+            if (country && country !== prevCountry) {
+              if (prevCountry && countryData.has(prevCountry)) countryData.get(prevCountry).exitCity = city;
+              if (!countryData.has(country)) countryData.set(country, { code: country, entryCity: city, exitCity: null, coords: [] });
+              prevCountry = country;
+            }
+            if (countryData.has(country)) countryData.get(country).coords.push(coord);
+          }
+          await new Promise(r => setTimeout(r, 1100));
+        } catch (e) { console.error('Error:', e); }
+      }
+      const result = [];
+      let lastCode = null;
+      for (const [code] of countryData) { lastCode = code; }
+      if (lastCode && !countryData.get(lastCode).exitCity) countryData.get(lastCode).exitCity = lastCity;
+      for (const [code, data] of countryData) {
+        let km = 0;
+        for (let k = 0; k < data.coords.length - 1; k++) km += window.haversine(data.coords[k], data.coords[k + 1]);
+        result.push({ code, entryCity: data.entryCity, exitCity: data.exitCity || data.entryCity, km: Math.round(km) });
+      }
+      return result;
+    };
+
+    const getVisaStatus = (country) => {
+      if (country.visa_free_days > 0 && !country.visa_on_arrival) return { icon: '✅', color: 'text-emerald-400', label: 'Sin visado' };
+      if (country.visa_on_arrival && country.cost_usd === 0) return { icon: '✅', color: 'text-emerald-400', label: 'Visa on arrival (gratis)' };
+      if (country.visa_on_arrival && country.cost_usd > 0) return { icon: '⚠️', color: 'text-amber-400', label: `Visa on arrival ($${country.cost_usd})` };
+      if (country.requirements.some(r => r.toLowerCase().includes('evisa'))) return { icon: '⚠️', color: 'text-amber-400', label: 'eVisa requerido' };
+      return { icon: '❌', color: 'text-red-400', label: 'Visa obligatorio' };
+    };
+
+    const renderVisaList = (countryData, visaData) => {
+      const listEl = document.getElementById('visa-list');
+      if (!listEl) return;
+      const countries = visaData.countries.filter(c => countryData.some(d => d.code === c.code));
+      if (countries.length === 0) {
+        listEl.innerHTML = '<div class="font-mono text-emerald-400/60 text-xs">No se encontraron datos de visados para los países detectados.</div>';
+        return;
+      }
+      listEl.innerHTML = countries.map(country => {
+        const status = getVisaStatus(country);
+        const data = countryData.find(d => d.code === country.code);
+        const km = data?.km || 0;
+        const days = Math.ceil(km / 80);
+        const entryCity = data?.entryCity || 'Frontera';
+        const exitCity = data?.exitCity || entryCity;
+        const overstay = country.visa_free_days > 0 && days > country.visa_free_days;
+        const stayLabel = status.label === 'Sin visado' ? 'sin visado' : 'de visa';
+        let html = `<div class="p-3 bg-emerald-950/40 rounded border border-emerald-400/20">`;
+        html += `<div class="flex items-center justify-between mb-2">`;
+        html += `<span class="font-mono text-emerald-300 text-sm font-bold">${country.name}</span>`;
+        html += `<span class="font-mono ${status.color} text-xs">${status.icon} ${status.label}</span>`;
+        html += `</div>`;
+        html += `<div class="font-mono text-emerald-400/70 text-[10px] mb-1">📍 ${entryCity} | ${exitCity}  📏 ${km} km | ⏱️ ~${days} días</div>`;
+        if (country.visa_free_days > 0) {
+          html += `<div class="font-mono text-emerald-400/70 text-[10px] mb-2">⏱️ ${country.visa_free_days} días ${stayLabel}</div>`;
+        }
+        if (overstay) {
+          html += `<div class="font-mono text-amber-400 text-[10px] mb-2 p-1 bg-amber-950/40 rounded border border-amber-400/30">⚠️ Duración estimada (${days} días) supera el permiso de ${country.visa_free_days} días ${stayLabel}. Consultá requisitos de extensión.</div>`;
+        }
+        html += `<div class="font-mono text-emerald-400/60 text-[10px] mb-2"><strong>Requisitos:</strong> ${country.requirements.join(', ')}</div>`;
+        html += `<a href="${country.official_source}" target="_blank" rel="noopener" class="font-mono text-emerald-400 text-[10px] hover:text-emerald-300 underline">🔗 Fuente oficial</a>`;
+        html += `</div>`;
+        return html;
+      }).join('');
+    };
+
+    window.openVisaDrawer = async () => {
+      const drawer = document.getElementById('visa-drawer');
+      const loading = document.getElementById('visa-loading');
+      const errorEl = document.getElementById('visa-error');
+      const listEl = document.getElementById('visa-list');
+      
+      if (!drawer) return;
+      
+      drawer.classList.remove('hidden');
+      document.body.classList.add('drawer-open');
+      
+      if (!window.routeCoords || window.routeCoords.length === 0) {
+        if (errorEl) {
+          errorEl.textContent = '⚠️ Calculá una ruta primero para detectar países';
+          errorEl.classList.remove('hidden');
+        }
+        if (loading) loading.classList.add('hidden');
+        return;
+      }
+      
+      if (loading) loading.classList.remove('hidden');
+      if (errorEl) errorEl.classList.add('hidden');
+      if (listEl) listEl.innerHTML = '';
+      
+      try {
+        const data = await loadVisaData();
+        const countryCodes = await detectCountries(window.routeCoords);
+        
+        if (countryCodes.length === 0) {
+          if (errorEl) {
+            errorEl.textContent = '⚠️ No se pudieron detectar países en la ruta';
+            errorEl.classList.remove('hidden');
+          }
+        } else {
+          renderVisaList(countryCodes, data);
+        }
+        
+        if (loading) loading.classList.add('hidden');
+      } catch (e) {
+        console.error('Error cargando visados:', e);
+        if (errorEl) {
+          errorEl.textContent = `❌ Error: ${e.message}`;
+          errorEl.classList.remove('hidden');
+        }
+        if (loading) loading.classList.add('hidden');
+      }
+    };
+
+    const closeVisaDrawer = () => {
+      const drawer = document.getElementById('visa-drawer');
+      if (!drawer) return;
+      drawer.classList.add('hidden');
+      document.body.classList.remove('drawer-open');
+    };
+
+    // Handlers para visa drawer
+    (function() {
+      const backdrop = document.getElementById('visa-drawer-backdrop');
+      const closeBtn = document.getElementById('close-visa-drawer');
+      
+      if (backdrop) backdrop.addEventListener('click', closeVisaDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeVisaDrawer);
+      
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const drawer = document.getElementById('visa-drawer');
+          if (drawer && !drawer.classList.contains('hidden')) {
+            closeVisaDrawer();
+          }
+        }
+      });
+    })();
+    // ========== FIN FEATURE 6 ==========
     // ========== FIN FEATURE 5 ==========
     // ========== FIN FEATURE 7 ==========
 </script>

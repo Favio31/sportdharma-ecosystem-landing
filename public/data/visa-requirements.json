@@ -1,0 +1,41 @@
+﻿{
+  "_meta": {
+    "source": "Wikipedia (Visa requirements by nationality), IATA Travel Centre, embajadas oficiales",
+    "curated_by": "Favio (120.000 km, 84 países, 11 años de cicloturismo)",
+    "last_updated": "2026-12-16",
+    "disclaimer": "⚠️ Los requisitos de visado cambian frecuentemente. Consultá la web oficial de la embajada o el portal de inmigración antes de viajar. Esta información es orientativa.",
+    "license": "CC BY-SA 4.0"
+  },
+  "countries": [
+    {"code": "AR", "name": "Argentina", "visa_free_days": 90, "visa_on_arrival": false, "cost_usd": 0, "requirements": ["Pasaporte vigente"], "official_source": "https://www.cancilleria.gob.ar"},
+    {"code": "BO", "name": "Bolivia", "visa_free_days": 90, "visa_on_arrival": true, "cost_usd": 0, "requirements": ["Pasaporte 6 meses", "Certificado fiebre amarilla (selva)"], "official_source": "https://www.cancilleria.gob.bo"},
+    {"code": "BR", "name": "Brasil", "visa_free_days": 90, "visa_on_arrival": false, "cost_usd": 0, "requirements": ["Pasaporte vigente"], "official_source": "https://www.gov.br/mre"},
+    {"code": "CL", "name": "Chile", "visa_free_days": 90, "visa_on_arrival": false, "cost_usd": 0, "requirements": ["Pasaporte vigente"], "official_source": "https://www.minrel.gob.cl"},
+    {"code": "CO", "name": "Colombia", "visa_free_days": 90, "visa_on_arrival": false, "cost_usd": 0, "requirements": ["Pasaporte vigente"], "official_source": "https://www.cancilleria.gov.co"},
+    {"code": "CR", "name": "Costa Rica", "visa_free_days": 90, "visa_on_arrival": false, "cost_usd": 0, "requirements": ["Pasaporte 6 meses", "Pasaje salida"], "official_source": "https://www.rree.go.cr"},
+    {"code": "EC", "name": "Ecuador", "visa_free_days": 90, "visa_on_arrival": false, "cost_usd": 0, "requirements": ["Pasaporte vigente"], "official_source": "https://www.cancilleria.gob.ec"},
+    {"code": "GT", "name": "Guatemala", "visa_free_days": 90, "visa_on_arrival": false, "cost_usd": 0, "requirements": ["Pasaporte vigente"], "official_source": "https://www.minex.gob.gt"},
+    {"code": "HN", "name": "Honduras", "visa_free_days": 90, "visa_on_arrival": false, "cost_usd": 0, "requirements": ["Pasaporte vigente"], "official_source": "https://www.sre.gob.hn"},
+    {"code": "MX", "name": "México", "visa_free_days": 180, "visa_on_arrival": false, "cost_usd": 0, "requirements": ["Pasaporte vigente", "FMM (formulario migratorio)"], "official_source": "https://www.gob.mx/sre"},
+    {"code": "NI", "name": "Nicaragua", "visa_free_days": 90, "visa_on_arrival": true, "cost_usd": 10, "requirements": ["Pasaporte 6 meses", "Tarjeta de turismo"], "official_source": "https://www.cancilleria.gob.ni"},
+    {"code": "PA", "name": "Panamá", "visa_free_days": 180, "visa_on_arrival": false, "cost_usd": 0, "requirements": ["Pasaporte 6 meses"], "official_source": "https://www.mire.gob.pa"},
+    {"code": "PE", "name": "Perú", "visa_free_days": 90, "visa_on_arrival": false, "cost_usd": 0, "requirements": ["Pasaporte 6 meses"], "official_source": "https://www.gob.pe/rree"},
+    {"code": "PY", "name": "Paraguay", "visa_free_days": 90, "visa_on_arrival": false, "cost_usd": 0, "requirements": ["Pasaporte vigente"], "official_source": "https://www.mre.gov.py"},
+    {"code": "SV", "name": "El Salvador", "visa_free_days": 90, "visa_on_arrival": false, "cost_usd": 0, "requirements": ["Pasaporte vigente"], "official_source": "https://www.rree.gob.sv"},
+    {"code": "UY", "name": "Uruguay", "visa_free_days": 90, "visa_on_arrival": false, "cost_usd": 0, "requirements": ["Pasaporte vigente"], "official_source": "https://www.gub.uy/ministerio-relaciones-exteriores"},
+    {"code": "VE", "name": "Venezuela", "visa_free_days": 90, "visa_on_arrival": false, "cost_usd": 0, "requirements": ["Pasaporte vigente"], "official_source": "https://www.mppre.gob.ve"},
+    {"code": "TH", "name": "Tailandia", "visa_free_days": 30, "visa_on_arrival": true, "cost_usd": 0, "requirements": ["Pasaporte 6 meses", "Pasaje salida"], "official_source": "https://www.thaievisa.go.th"},
+    {"code": "LA", "name": "Laos", "visa_free_days": 30, "visa_on_arrival": true, "cost_usd": 42, "requirements": ["Pasaporte 6 meses", "Foto carnet", "Formulario"], "official_source": "https://laoevisa.gov.la"},
+    {"code": "VN", "name": "Vietnam", "visa_free_days": 15, "visa_on_arrival": false, "cost_usd": 25, "requirements": ["eVisa obligatorio", "Pasaporte 6 meses"], "official_source": "https://www.xuatnhapcanh.gov.vn"},
+    {"code": "KH", "name": "Camboya", "visa_free_days": 30, "visa_on_arrival": true, "cost_usd": 30, "requirements": ["Pasaporte 6 meses", "Foto carnet"], "official_source": "https://www.mfaic.gov.kh"},
+    {"code": "MM", "name": "Myanmar", "visa_free_days": 0, "visa_on_arrival": false, "cost_usd": 50, "requirements": ["eVisa obligatorio", "Pasaporte 6 meses"], "official_source": "https://www.mofa.gov.mm"},
+    {"code": "MY", "name": "Malasia", "visa_free_days": 90, "visa_on_arrival": false, "cost_usd": 0, "requirements": ["Pasaporte 6 meses"], "official_source": "https://www.kln.gov.my"},
+    {"code": "SG", "name": "Singapur", "visa_free_days": 30, "visa_on_arrival": false, "cost_usd": 0, "requirements": ["Pasaporte 6 meses", "Pasaje salida"], "official_source": "https://www.mfa.gov.sg"},
+    {"code": "ID", "name": "Indonesia", "visa_free_days": 30, "visa_on_arrival": true, "cost_usd": 35, "requirements": ["Pasaporte 6 meses", "Pasaje salida"], "official_source": "https://www.kemlu.go.id"},
+    {"code": "PH", "name": "Filipinas", "visa_free_days": 30, "visa_on_arrival": false, "cost_usd": 0, "requirements": ["Pasaporte 6 meses", "Pasaje salida"], "official_source": "https://www.dfa.gov.ph"},
+    {"code": "NP", "name": "Nepal", "visa_free_days": 0, "visa_on_arrival": true, "cost_usd": 30, "requirements": ["Visa on arrival", "Pasaporte 6 meses", "Foto carnet"], "official_source": "https://www.mofa.gov.np"},
+    {"code": "IN", "name": "India", "visa_free_days": 0, "visa_on_arrival": false, "cost_usd": 25, "requirements": ["eVisa obligatorio", "Pasaporte 6 meses"], "official_source": "https://www.mea.gov.in"},
+    {"code": "CN", "name": "China", "visa_free_days": 0, "visa_on_arrival": false, "cost_usd": 140, "requirements": ["Visa obligatorio en embajada", "Pasaporte 6 meses", "Formulario"], "official_source": "https://www.fmprc.gov.cn"},
+    {"code": "MN", "name": "Mongolia", "visa_free_days": 30, "visa_on_arrival": false, "cost_usd": 0, "requirements": ["Pasaporte 6 meses"], "official_source": "https://www.mfa.gov.mn"}
+  ]
+}
