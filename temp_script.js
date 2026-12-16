@@ -3069,6 +3069,198 @@ document.getElementById('to-remove').addEventListener('click', () => {
         }
       });
     })();
+
+    // ========== FEATURE 8: GESTIÓN DE MIS RUTAS ==========
+    const SAVED_ROUTES_KEY = 'sde-saved-routes';
+
+    const loadSavedRoutes = () => {
+      try { return JSON.parse(localStorage.getItem(SAVED_ROUTES_KEY) || '[]'); }
+      catch { return []; }
+    };
+
+    const saveRoutesToStorage = (routes) => {
+      localStorage.setItem(SAVED_ROUTES_KEY, JSON.stringify(routes));
+    };
+
+    window.openSaveRouteModal = () => {
+      const modal = document.getElementById('save-route-modal');
+      const input = document.getElementById('save-route-name');
+      const errorEl = document.getElementById('save-route-error');
+      if (!modal) return;
+
+      if (!window.routeCoords || window.routeCoords.length === 0) {
+        if (errorEl) { errorEl.textContent = '⚠️ Calculá una ruta primero'; errorEl.classList.remove('hidden'); }
+        return;
+      }
+
+      const fromName = document.getElementById('from-input')?.value || 'Origen';
+      const toName = document.getElementById('to-input')?.value || 'Destino';
+      if (input) input.value = `${fromName} → ${toName}`;
+      if (errorEl) errorEl.classList.add('hidden');
+
+      modal.classList.remove('hidden');
+      setTimeout(() => input?.focus(), 100);
+    };
+
+    const closeSaveRouteModal = () => {
+      const modal = document.getElementById('save-route-modal');
+      if (modal) modal.classList.add('hidden');
+    };
+
+    const confirmSaveRoute = () => {
+      const input = document.getElementById('save-route-name');
+      const errorEl = document.getElementById('save-route-error');
+      const name = input?.value?.trim();
+
+      if (!name) {
+        if (errorEl) { errorEl.textContent = '⚠️ Ingresá un nombre para la ruta'; errorEl.classList.remove('hidden'); }
+        return;
+      }
+
+      const fromName = document.getElementById('from-input')?.value || 'Origen';
+      const toName = document.getElementById('to-input')?.value || 'Destino';
+      const fromCoord = window.routeCoords?.[0];
+      const toCoord = window.routeCoords?.[window.routeCoords.length - 1];
+      const statsText = document.getElementById('route-stats')?.textContent || '';
+      const distMatch = statsText.match(/([\d.]+)\s*km/);
+      const distanciaKm = distMatch ? parseFloat(distMatch[1]) : 0;
+      const etapasCount = (window.etapas && Array.isArray(window.etapas)) ? window.etapas.length : 0;
+      const urlParams = window.location.search || '';
+
+      const route = {
+        id: crypto.randomUUID(),
+        nombre: name,
+        fecha: new Date().toISOString().split('T')[0],
+        origen: { lat: fromCoord?.lat, lng: fromCoord?.lng, nombre: fromName },
+        destino: { lat: toCoord?.lat, lng: toCoord?.lng, nombre: toName },
+        distancia_km: distanciaKm,
+        etapas: etapasCount,
+        url_params: urlParams
+      };
+
+      const routes = loadSavedRoutes();
+      routes.push(route);
+      saveRoutesToStorage(routes);
+
+      closeSaveRouteModal();
+      renderSavedRoutes();
+
+      const toast = document.createElement('div');
+      toast.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded bg-emerald-400 text-[#022c22] font-mono text-xs shadow-lg';
+      toast.textContent = '✅ Ruta guardada';
+      document.body.appendChild(toast);
+      setTimeout(() => document.body.removeChild(toast), 2000);
+    };
+
+    const renderSavedRoutes = () => {
+      const listEl = document.getElementById('saved-routes-list');
+      const emptyEl = document.getElementById('saved-routes-empty');
+      if (!listEl) return;
+
+      const routes = loadSavedRoutes();
+
+      if (routes.length === 0) {
+        listEl.innerHTML = '';
+        if (emptyEl) emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      if (emptyEl) emptyEl.classList.add('hidden');
+
+      listEl.innerHTML = routes.map(route => {
+        const fechaFmt = route.fecha ? new Date(route.fecha).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
+        return `
+          <div class="p-3 bg-emerald-950/40 rounded border border-emerald-400/20">
+            <div class="flex items-start justify-between mb-1">
+              <span class="font-mono text-emerald-300 text-sm font-bold">${route.nombre}</span>
+              <button onclick="window.deleteSavedRoute('${route.id}')" class="text-red-400 hover:text-red-300 ml-2 shrink-0" title="Eliminar">🗑️</button>
+            </div>
+            <div class="font-mono text-emerald-400/70 text-[10px] mb-2">${fechaFmt} · ${route.distancia_km} km · ${route.etapas} etapas</div>
+            <button onclick="window.loadSavedRoute('${route.id}')" class="w-full px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/30 text-emerald-300 font-mono text-[10px] uppercase hover:bg-emerald-400 hover:text-[#022c22] transition-colors">📂 Cargar ruta</button>
+          </div>
+        `;
+      }).join('');
+    };
+
+    window.openSavedRoutesDrawer = () => {
+      const drawer = document.getElementById('saved-routes-drawer');
+      if (!drawer) return;
+      // SOLUCIÓN: mover al body para liberarse de ancestros con transform/display:none
+      if (drawer.parentElement !== document.body) {
+        document.body.appendChild(drawer);
+      }
+      renderSavedRoutes();
+      drawer.classList.remove('hidden');
+      document.body.classList.add('drawer-open');
+    };
+
+    const closeSavedRoutesDrawer = () => {
+      const drawer = document.getElementById('saved-routes-drawer');
+      if (!drawer) return;
+      drawer.classList.add('hidden');
+      document.body.classList.remove('drawer-open');
+    };
+
+    window.deleteSavedRoute = (id) => {
+      if (!confirm('¿Eliminar esta ruta guardada? Esta acción no se puede deshacer.')) return;
+      const routes = loadSavedRoutes().filter(r => r.id !== id);
+      saveRoutesToStorage(routes);
+      renderSavedRoutes();
+    };
+
+    window.loadSavedRoute = (id) => {
+      const route = loadSavedRoutes().find(r => r.id === id);
+      if (!route) return;
+      const baseUrl = window.location.pathname;
+      window.location.href = baseUrl + route.url_params;
+    };
+
+    // Handlers
+    (function() {
+      const saveBackdrop = document.getElementById('save-route-backdrop');
+      const saveCancel = document.getElementById('save-route-cancel');
+      const saveConfirm = document.getElementById('save-route-confirm');
+      const saveNameInput = document.getElementById('save-route-name');
+
+      if (saveBackdrop) saveBackdrop.addEventListener('click', closeSaveRouteModal);
+      if (saveCancel) saveCancel.addEventListener('click', closeSaveRouteModal);
+      if (saveConfirm) saveConfirm.addEventListener('click', confirmSaveRoute);
+      if (saveNameInput) saveNameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') confirmSaveRoute(); });
+
+      const srBackdrop = document.getElementById('saved-routes-backdrop');
+      const srClose = document.getElementById('close-saved-routes');
+      if (srBackdrop) srBackdrop.addEventListener('click', closeSavedRoutesDrawer);
+      if (srClose) srClose.addEventListener('click', closeSavedRoutesDrawer);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const modal = document.getElementById('save-route-modal');
+          const drawer = document.getElementById('saved-routes-drawer');
+          if (modal && !modal.classList.contains('hidden')) closeSaveRouteModal();
+          else if (drawer && !drawer.classList.contains('hidden')) closeSavedRoutesDrawer();
+        }
+      });
+
+      // Listeners unificados con stopPropagation
+      const pillRutas = document.getElementById('pill-rutas');
+      if (pillRutas) {
+        pillRutas.addEventListener('click', (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          window.openSavedRoutesDrawer();
+        });
+      }
+
+      const btnSaveRoute = document.getElementById('btn-save-route');
+      if (btnSaveRoute) {
+        btnSaveRoute.addEventListener('click', (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          window.openSaveRouteModal();
+        });
+      }
+    })();
+    // ========== FIN FEATURE 8 ==========
     // ========== FIN FEATURE 6 ==========
     // ========== FIN FEATURE 5 ==========
     // ========== FIN FEATURE 7 ==========
