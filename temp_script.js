@@ -70,6 +70,7 @@ const MAKI_SVGS = {
     L.control.zoom({ position: 'bottomleft' }).addTo(map);
 
     // POIs del viewport via updatePOIs (rotacion endpoints + cache)
+    let etapaMarkers = [];
     let poiTimer = null;
     function schedulePOIs() {
       clearTimeout(poiTimer);
@@ -1552,8 +1553,6 @@ const calculateRoute = async () => {
         const btnEtapas = document.getElementById('btn-etapas');
         if (btnEtapas) btnEtapas.disabled = false;
 
-    // Variable global para marcadores de etapas
-    let etapaMarkers = [];
 
     // Función para calcular etapas con reverse geocoding
     const calcularEtapas = async (coords, kmPorDia) => {
@@ -1769,6 +1768,12 @@ const calculateRoute = async () => {
     };
 
         const clearRoute = () => {
+       // Limpiar SVGs violetas huérfanos del overlay-pane
+       const overlayPane = document.querySelector('.leaflet-overlay-pane');
+       if (overlayPane) {
+         const svgs = overlayPane.querySelectorAll('svg');
+         svgs.forEach(s => { if (s.outerHTML.includes('#8b5cf6')) s.remove(); });
+       }
       if (overpassRoute) map.removeLayer(overpassRoute);
       markersLayer.clearLayers();
       if (poiLayer) poiLayer.clearLayers();
