@@ -1506,38 +1506,26 @@ async function updateRoutePOIs(coords) {
       return { segs, pct, found: true, inferred: false, source: 'ORS' };
     };
 
-    const fetchRouteSurface = async (coords) => {
+    const fetchRouteSurface = async (coords, extras = null) => {
       if (!coords || coords.length < 2) return { segs: [], pct: { paved: 0, cobble: 0, gravel: 0, unpaved: 0, unknown: 100 }, found: false, inferred: false };
-      const N_CHUNKS = 8;
-      const chunkSize = Math.ceil(coords.length / N_CHUNKS);
-      const chunks = [];
-      for (let i = 0; i < coords.length; i += chunkSize) chunks.push(coords.slice(i, i + chunkSize));
-      console.log('Superficie: consultando', chunks.length, 'tramos...');
-      const results = await Promise.allSettled(chunks.map(ch => querySurfaceChunk(ch)));
-      const allWays = [];
-      results.forEach((r, i) => { if (r.status === 'fulfilled' && r.value.length) { allWays.push(...r.value); console.log('  Tramo', i+1, ':', r.value.length, 'ways'); } else if (r.status === 'rejected') { console.warn('  Tramo', i+1, 'falló:', r.reason.message); } });
-      if (!allWays.length) { console.warn('Superficie: sin ways en ningún tramo'); return { segs: coords.filter((_,i) => i % Math.max(1,Math.ceil(coords.length/40))===0).map(p => ({ lat: p.lat, lng: p.lng, surface: 'unknown' })), pct: { paved: 0, cobble: 0, gravel: 0, unpaved: 0, unknown: 100 }, found: false, inferred: false }; }
-      const step = Math.max(1, Math.ceil(coords.length / 80));
-      const segs = coords.filter((_, i) => i % step === 0).map(p => ({ lat: p.lat, lng: p.lng, surface: 'unknown' }));
-      let hasSurfaceData = false;
-      for (const sg of segs) {
-        let best = null, bestD = Infinity;
-        for (const w of allWays) {
-          const dd = turf.distance([sg.lng, sg.lat], [w.center.lon, w.center.lat], { units: 'kilometers' });
-          if (dd < bestD) { bestD = dd; best = w; }
-        }
-        if (best && bestD < 1.5) {
-          if (best.tags && best.tags.surface) { sg.surface = classifySurface(best.tags.surface); hasSurfaceData = true; }
-          else if (best.tags && best.tags.highway) sg.surface = inferSurfaceFromHighway(best.tags.highway);
-      if (best.tags && best.tags.highway) sg.highway = best.tags.highway;
+      // Primero intentar con extras de HeiGIT/ORS
+      if (extras) {
+        const fromExtras = buildSurfaceFromExtras(extras, coords);
+        if (fromExtras) {
+          console.log('Superficie desde extras HeiGIT/ORS');
+          return fromExtras;
         }
       }
+      // Fallback: inferir superficie de los segmentos (sin Overpass)
+      const step = Math.max(1, Math.ceil(coords.length / 80));
+      const segs = coords.filter((_, i) => i % step === 0).map(p => ({ lat: p.lat, lng: p.lng, surface: 'unknown' }));
+      segs.forEach(sg => { sg.surface = 'paved'; }); // Default: asfalto
       const counts = { paved: 0, cobble: 0, gravel: 0, unpaved: 0, unknown: 0 };
       segs.forEach(sg => counts[sg.surface]++);
       const total = segs.length || 1;
       const pct = {};
       for (const kk in counts) pct[kk] = Math.round((counts[kk] / total) * 100);
-      return { segs, pct, found: true, inferred: !hasSurfaceData, source: 'Overpass' };
+      return { segs, pct, found: true, inferred: true, source: 'inferido' };
     };
 
     const querySurfaceChunk = async (chunkCoords) => {
@@ -1639,7 +1627,7 @@ async function updateRoutePOIs(coords) {
           const route = d.features?.[0];
           if (!route) throw new Error('NoRoute');
           const latlngs = route.geometry.coordinates.map(([lng, lat, ele]) => ({ lat, lng, ele }));
-          return { latlngs, meters: route.properties.summary.distance, seconds: route.properties.summary.duration, src: `HeiGIT (${profile})`, legs: route.properties.segments };
+          return { latlngs, meters: route.properties.summary.distance, seconds: route.properties.summary.duration, src: `HeiGIT (${profile})`, extras: route.properties.extras, legs: route.properties.segments };
         } catch (e) { console.warn('HeiGIT falló:', e.message); }
       }
       
@@ -2138,7 +2126,7 @@ const calculateRoute = async () => {
       if (!surfaceData.source) surfaceData.source = 'cache';
               console.log('Superficie desde cache:', surfaceData.pct, 'fuente:', surfaceData.source);
             } else {
-              surfaceData = await fetchRouteSurface(withEle);
+              surfaceData = await fetchRouteSurface(withEle, route.extras);
               if (surfaceData && surfaceData.found) {
                 saveToCache(surfKey, surfaceData, { raw: true });
                 console.log('Superficie analizadas:', surfaceData.pct, 'fuente:', surfaceData.source);
@@ -2841,6 +2829,7 @@ document.getElementById('to-remove').addEventListener('click', () => {
     if (false) {
       const showElevationMarker = (e) => {
         const rect = elevationCanvas.getBoundingClientRect();
+
         const x = e.clientX - rect.left;
         const ratio = x / rect.width;
         const idx = Math.round(ratio * (coords.length - 1));
@@ -3683,8 +3672,26 @@ document.getElementById('to-remove').addEventListener('click', () => {
           e.stopPropagation();
           e.preventDefault();
           window.openSaveRouteModal();
+
         });
       }
+
+    // Toggle panel de elevación
+    const elevationContainer = document.getElementById('elevation-chart-container');
+    const chartTabBtn = document.getElementById('chart-tab-btn');
+    const chartCollapseBtn = document.getElementById('chart-collapse-btn');
+    const toggleElevation = () => {
+      elevationContainer.classList.toggle('collapsed');
+      const isCollapsed = elevationContainer.classList.contains('collapsed');
+      if (chartTabBtn) chartTabBtn.querySelector('svg').style.transform = isCollapsed ? 'rotate(180deg)' : 'rotate(0deg)';
+      localStorage.setItem('sde-elevation-collapsed', isCollapsed ? '1' : '0');
+    };
+    if (chartTabBtn) chartTabBtn.addEventListener('click', toggleElevation);
+    if (chartCollapseBtn) chartCollapseBtn.addEventListener('click', toggleElevation);
+    if (localStorage.getItem('sde-elevation-collapsed') === '1' && elevationContainer) {
+      elevationContainer.classList.add('collapsed');
+      if (chartTabBtn) chartTabBtn.querySelector('svg').style.transform = 'rotate(180deg)';
+    }
     })();
     // ========== FIN FEATURE 8 ==========
     // ========== FIN FEATURE 6 ==========
@@ -3725,7 +3732,6 @@ document.getElementById('to-remove').addEventListener('click', () => {
   #weather-panel.collapsed #weather-panel-cta,
   #weather-panel.collapsed h3 { display: none; }
   #weather-panel-toggle { transition: transform 0.3s ease; }
-  #elevation-chart-container.collapsed #chart-body { display: none; }
   #elevation-chart-container.collapsed #chart-collapse-btn { transform: rotate(180deg); }
   #elevation-chart-container.collapsed #chart-body { display: none; }
   #elevation-chart-container.collapsed { padding-bottom: 6px; }
