@@ -189,41 +189,41 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     </div>
 
     <!-- Popover RUTAS -->
-    <!-- Popover RUTAS con disclosures inline (patrón WAI-ARIA) -->
-    <div id="popover-rutas" popover class="toolbar-menu p-3 rounded-lg bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 shadow-[0_0_35px_rgba(16,185,129,0.4)] min-w-[260px] max-w-[320px]">
-      <div class="flex flex-col gap-2 overflow-y-auto max-h-[70vh]">
-        <!-- Disclosure: Rutas Disponibles -->
-        <section data-disclosure="fixed">
-          <button type="button" data-trigger aria-expanded="false" aria-controls="panel-fixed" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors">
-            <svg class="w-3 h-3 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            <span>Rutas Disponibles</span>
-            <span id="routes-count-badge" class="font-mono text-emerald-400/70 text-[10px] ml-auto">(0)</span>
-          </button>
-          <div id="panel-fixed" data-panel hidden>
-            <p data-status role="status" class="text-emerald-400/60 font-mono text-[10px] px-2 py-1"></p>
-            <ul data-list class="space-y-1"></ul>
-            <button type="button" data-all class="w-full mt-1 px-2 py-1 rounded bg-emerald-400/20 hover:bg-emerald-400/30 text-emerald-300 font-mono text-[10px] text-center transition-colors">Ver todas →</button>
-          </div>
-        </section>
+    <!-- Popover RUTAS con flyout (CSS Anchor Positioning) -->
+    <div id="popover-rutas" popover class="toolbar-menu p-3 rounded-lg bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 shadow-[0_0_35px_rgba(16,185,129,0.4)] min-w-[220px]">
+      <div class="flex flex-col gap-1">
+        <!-- Trigger: Rutas Disponibles (abre flyout a la derecha) -->
+        <button type="button" id="trigger-rutas-disp" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors">
+          <span>Rutas Disponibles</span>
+          <span id="routes-count-badge" class="font-mono text-emerald-400/70 text-[10px] ml-auto">(0)</span>
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
 
-        <!-- Disclosure: Mis rutas -->
-        <section data-disclosure="saved">
-          <button type="button" data-trigger aria-expanded="false" aria-controls="panel-saved" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors">
-            <svg class="w-3 h-3 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            <span>📂 Mis rutas</span>
-          </button>
-          <div id="panel-saved" data-panel hidden>
-            <p data-status role="status" class="text-emerald-400/60 font-mono text-[10px] px-2 py-1"></p>
-            <ul data-list class="space-y-1"></ul>
-            <button type="button" data-all class="w-full mt-1 px-2 py-1 rounded bg-emerald-400/20 hover:bg-emerald-400/30 text-emerald-300 font-mono text-[10px] text-center transition-colors">Ver todas →</button>
-          </div>
-        </section>
+        <!-- Trigger: Mis rutas (abre flyout a la derecha) -->
+        <button type="button" id="trigger-mis-rutas" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors">
+          <span>📂 Mis rutas</span>
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
 
-        <!-- Acción: Guardar ruta (mantiene ID para handler existente) -->
+        <!-- Acción: Guardar ruta -->
         <button type="button" id="btn-save-route" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors">
           <span>💾 Guardar ruta</span>
         </button>
       </div>
+    </div>
+
+    <!-- Flyout: Rutas Disponibles -->
+    <div id="flyout-rutas-disp" popover="manual" class="flyout-menu p-3 rounded-lg bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 shadow-[0_0_35px_rgba(16,185,129,0.4)] min-w-[240px] max-w-[280px] max-h-[400px] overflow-y-auto">
+      <p id="flyout-rutas-disp-status" class="text-emerald-400/60 font-mono text-[10px] mb-2"></p>
+      <ul id="flyout-rutas-disp-list" class="space-y-1"></ul>
+      <button type="button" id="btn-ver-todas-rutas" class="w-full mt-2 px-2 py-1 rounded bg-emerald-400/20 hover:bg-emerald-400/30 text-emerald-300 font-mono text-[10px] text-center transition-colors">Ver todas →</button>
+    </div>
+
+    <!-- Flyout: Mis rutas -->
+    <div id="flyout-mis-rutas" popover="manual" class="flyout-menu p-3 rounded-lg bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 shadow-[0_0_35px_rgba(16,185,129,0.4)] min-w-[240px] max-w-[280px] max-h-[400px] overflow-y-auto">
+      <p id="flyout-mis-rutas-status" class="text-emerald-400/60 font-mono text-[10px] mb-2"></p>
+      <ul id="flyout-mis-rutas-list" class="space-y-1"></ul>
+      <button type="button" id="btn-ver-todas-mis-rutas" class="w-full mt-2 px-2 py-1 rounded bg-emerald-400/20 hover:bg-emerald-400/30 text-emerald-300 font-mono text-[10px] text-center transition-colors">Ver todas →</button>
     </div>
 
     <!-- Popover MÉTRICAS -->
@@ -521,6 +521,7 @@ setWorkerUrl(workerUrl);
 
     const res = await fetch('/data/routes/la-lp-001.geojson');
     const routeData = await res.json();
+    window.routeData = routeData;
 
     const map = L.map('map', { scrollWheelZoom: true, zoomControl: false, maxBounds: [[-85, -180], [85, 180]], maxBoundsViscosity: 1, minZoom: 1 }).setView([19.8856, 102.1347], 10);
     const osm = maplibreGL({ style: 'https://tiles.openfreemap.org/styles/liberty', attribution: '&copy; OpenFreeMap &copy; OpenMapTiles &copy; OpenStreetMap' });
@@ -2760,6 +2761,30 @@ document.getElementById('to-remove').addEventListener('click', () => {
       }
       e.target.value = '';
     });
+      // Listeners unificados con stopPropagation
+      try {
+        const routesPopover = document.getElementById('popover-rutas');
+        if (routesPopover) {
+          initRouteDisclosures(routesPopover, {
+            routeData: routeData,
+            map: map,
+            drawHotline: drawHotline,
+            updateElevationChart: updateElevationChart,
+            loadSavedRoutes: loadSavedRoutes,
+            loadSavedRoute: window.loadSavedRoute,
+            openFixedDrawer: () => {
+              routesDrawer.classList.remove('hidden');
+              document.body.classList.add('drawer-open');
+            },
+            openSavedRoutesDrawer: () => {
+              renderSavedRoutes();
+              window.openSavedRoutesDrawer();
+            },
+          });
+        }
+      } catch (err) {
+        console.error('[rutas] no se pudo inicializar', err);
+      }
   };
 
     
@@ -3736,26 +3761,6 @@ document.getElementById('to-remove').addEventListener('click', () => {
         }
       });
 
-      // Listeners unificados con stopPropagation
-      try {
-        const routesPopover = document.getElementById('popover-rutas');
-        if (routesPopover) {
-          initRouteDisclosures(routesPopover, {
-            loadFixedRoutes: () => loadFixedRoutes(),
-            loadSavedRoutes: () => loadSavedRoutes(),
-            openFixedDrawer: () => {
-              routesDrawer.classList.remove('hidden');
-              document.body.classList.add('drawer-open');
-            },
-            openSavedDrawer: () => {
-              renderSavedRoutes();
-              window.openSavedRoutesDrawer();
-            },
-          });
-        }
-      } catch (err) {
-        console.error('[rutas] no se pudo inicializar', err);
-      }
 
       const btnSaveRoute = document.getElementById('btn-save-route');
       if (btnSaveRoute) {
@@ -3804,6 +3809,7 @@ document.getElementById('to-remove').addEventListener('click', () => {
 </script>
 
 <style>
+
   /* Popover toolbar - posicionado por JS */
   .toolbar-menu {
     position: fixed;

@@ -1,94 +1,145 @@
 ﻿/**
  * route-disclosures.js
- * Patrón Disclosure WAI-ARIA para popover de rutas.
- * Módulo aislado: todas las dependencias se inyectan, scope no contamina el IIFE.
+ * Flyout de rutas con posicionamiento JS + cierre manual (popover=manual)
  */
 
 const km = (d) => (d == null ? '' : ` · ${d} km`);
 
 export function initRouteDisclosures(popover, deps) {
-  const config = {
-    fixed: {
-      load: async () =>
-        (await deps.loadFixedRoutes()).map(r => r.name + km(r.distance)),
-      openAll: deps.openFixedDrawer,
-    },
-    saved: {
-      load: async () =>
-        deps.loadSavedRoutes().map(r => r.nombre + km(r.distancia_km)),
-      openAll: deps.openSavedDrawer,
-    },
+  const flyouts = [];
+
+  const closeAll = () => {
+    flyouts.forEach(f => { try { f.el.hidePopover(); } catch (e) {} });
   };
 
-  const refreshers = [];
+  // Click afuera cierra todos los flyouts
+  document.addEventListener('click', (e) => {
+    const insideFlyout = flyouts.some(f => f.el.contains(e.target) || f.trigger.contains(e.target));
+    if (!insideFlyout) closeAll();
+  });
 
-  for (const key of ['fixed', 'saved']) {
-    const root = popover.querySelector(`[data-disclosure="${key}"]`);
-    const trigger = root?.querySelector('[data-trigger]');
-    const panel = root?.querySelector('[data-panel]');
-    const list = root?.querySelector('[data-list]');
-    const status = root?.querySelector('[data-status]');
-    const all = root?.querySelector('[data-all]');
+  // Escape cierra todos
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAll();
+  });
 
-    if (!trigger || !panel || !list || !status || !all) {
-      console.warn(`[rutas] markup incompleto: ${key}`);
-      continue;
-    }
+  const openFlyout = (el, trigger) => {
+    closeAll();
+    try { el.showPopover(); } catch (e) {}
+    const r = trigger.getBoundingClientRect();
+    el.style.position = 'fixed';
+    el.style.top = `${r.top}px`;
+    el.style.left = `${r.right + 4}px`;
+    el.style.zIndex = '9999';
+  };
 
-    let request = 0;
+  // ===== FLYOUT: Rutas Disponibles =====
+  const flyoutFixed = document.getElementById('flyout-rutas-disp');
+  const fixedList = document.getElementById('flyout-rutas-disp-list');
+  const fixedStatus = document.getElementById('flyout-rutas-disp-status');
+  const btnVerTodasFixed = document.getElementById('btn-ver-todas-rutas');
+  const triggerFixed = document.getElementById('trigger-rutas-disp');
 
-    const render = async () => {
-      const current = ++request;
+  if (flyoutFixed && fixedList && fixedStatus && btnVerTodasFixed && triggerFixed && deps.routeData) {
+    flyouts.push({ el: flyoutFixed, trigger: triggerFixed });
+
+    const renderFixedRoutes = () => {
       try {
-        status.textContent = 'Cargando…';
-        list.replaceChildren();
-        const labels = await config[key].load();
-        if (current !== request) return;
-
-        list.replaceChildren(
-          ...labels.slice(0, 5).map(label => {
-            const li = document.createElement('li');
-            li.textContent = label;
-            return li;
-          }),
-        );
-        status.textContent = labels.length ? '' : 'Sin rutas todavía.';
-        all.hidden = labels.length === 0;
+        const features = deps.routeData.features || [];
+        fixedList.innerHTML = '';
+        const top5 = features.slice(0, 5);
+        if (features.length === 0) {
+          fixedStatus.textContent = 'Sin rutas disponibles.';
+          btnVerTodasFixed.hidden = true;
+          return;
+        }
+        fixedStatus.textContent = '';
+        btnVerTodasFixed.hidden = features.length <= 5;
+        top5.forEach((feature) => {
+          const p = feature.properties;
+          const li = document.createElement('li');
+          li.className = 'p-2 rounded bg-emerald-950/40 border border-emerald-400/20 hover:bg-emerald-900/40 cursor-pointer transition-colors';
+          li.innerHTML = `<div class="font-mono text-emerald-300 text-[11px] font-bold">${p.name || 'Sin nombre'}</div><div class="text-emerald-100/70 text-[9px]">${p.distance_km || '?'} km · ${p.difficulty || '?'} · ${p.surface || '?'}</div>`;
+          li.addEventListener('click', () => {
+            try {
+              const bounds = L.geoJSON(feature).getBounds();
+              deps.map.fitBounds(bounds, { padding: [50, 50] });
+              const coordsWithEle = feature.geometry.coordinates.map(c => ({ lat: c[1], lng: c[0], ele: c[2] || 0 }));
+              deps.drawHotline(coordsWithEle, false);
+              deps.updateElevationChart(coordsWithEle);
+              closeAll();
+            } catch (err) { console.error('[flyout] ruta fija:', err); }
+          });
+          fixedList.appendChild(li);
+        });
       } catch (err) {
-        console.error(`[rutas] error al cargar ${key}`, err);
-        if (current === request) status.textContent = 'No se pudieron cargar las rutas.';
+        console.error('[flyout] render rutas fijas:', err);
+        fixedStatus.textContent = 'No se pudieron cargar las rutas.';
       }
     };
 
-    trigger.addEventListener('click', () => {
-      try {
-        const open = trigger.getAttribute('aria-expanded') !== 'true';
-        trigger.setAttribute('aria-expanded', String(open));
-        panel.hidden = !open;
-        if (open) void render();
-      } catch (err) {
-        console.error(`[rutas] error al expandir ${key}`, err);
-      }
+    triggerFixed.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = flyoutFixed.matches(':popover-open');
+      if (isOpen) { closeAll(); return; }
+      openFlyout(flyoutFixed, triggerFixed);
+      renderFixedRoutes();
     });
 
-    all.addEventListener('click', (event) => {
-      try {
-        event.stopPropagation();
-        popover.hidePopover();
-        config[key].openAll();
-      } catch (err) {
-        console.error(`[rutas] error al abrir drawer ${key}`, err);
-      }
-    });
-
-    refreshers.push(() => {
-      if (!panel.hidden) void render();
+    btnVerTodasFixed.addEventListener('click', () => {
+      try { closeAll(); deps.openFixedDrawer(); } catch (err) { console.error('[flyout] drawer:', err); }
     });
   }
 
-  popover.addEventListener('toggle', (event) => {
-    if (event.newState === 'open') {
-      refreshers.forEach(refresh => refresh());
-    }
-  });
+  // ===== FLYOUT: Mis rutas =====
+  const flyoutSaved = document.getElementById('flyout-mis-rutas');
+  const savedList = document.getElementById('flyout-mis-rutas-list');
+  const savedStatus = document.getElementById('flyout-mis-rutas-status');
+  const btnVerTodasSaved = document.getElementById('btn-ver-todas-mis-rutas');
+  const triggerSaved = document.getElementById('trigger-mis-rutas');
+
+  if (flyoutSaved && savedList && savedStatus && btnVerTodasSaved && triggerSaved) {
+    flyouts.push({ el: flyoutSaved, trigger: triggerSaved });
+
+    const renderSavedRoutes = () => {
+      try {
+        const routes = deps.loadSavedRoutes();
+        savedList.innerHTML = '';
+        const top5 = routes.slice(0, 5);
+        if (routes.length === 0) {
+          savedStatus.textContent = 'Sin rutas guardadas.';
+          btnVerTodasSaved.hidden = true;
+          return;
+        }
+        savedStatus.textContent = '';
+        btnVerTodasSaved.hidden = routes.length <= 5;
+        top5.forEach((route) => {
+          const fechaFmt = route.fecha ? new Date(route.fecha).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
+          const li = document.createElement('li');
+          li.className = 'p-2 rounded bg-emerald-950/40 border border-emerald-400/20 hover:bg-emerald-900/40 transition-colors';
+          li.innerHTML = `<div class="font-mono text-emerald-300 text-[11px] font-bold">${route.nombre}</div><div class="text-emerald-100/70 text-[9px] mb-1">${fechaFmt} · ${route.distancia_km} km</div><button class="w-full px-2 py-1 rounded bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-400/20 text-emerald-300 font-mono text-[10px]">CARGAR</button>`;
+          li.querySelector('button').addEventListener('click', (e) => {
+            e.stopPropagation();
+            try { deps.loadSavedRoute(route.id); closeAll(); } catch (err) { console.error('[flyout] ruta guardada:', err); }
+          });
+          savedList.appendChild(li);
+        });
+      } catch (err) {
+        console.error('[flyout] render rutas guardadas:', err);
+        savedStatus.textContent = 'No se pudieron cargar las rutas.';
+      }
+    };
+
+    triggerSaved.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = flyoutSaved.matches(':popover-open');
+      if (isOpen) { closeAll(); return; }
+      openFlyout(flyoutSaved, triggerSaved);
+      renderSavedRoutes();
+    });
+
+    btnVerTodasSaved.addEventListener('click', () => {
+      try { closeAll(); deps.openSavedRoutesDrawer(); } catch (err) { console.error('[flyout] drawer guardadas:', err); }
+    });
+  }
 }
