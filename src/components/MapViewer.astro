@@ -146,31 +146,83 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     </div>
 
     <!-- Barra flotante de acciones -->
-    <div class="fixed top-4 left-96 z-30 flex items-center gap-2 px-4 py-2 rounded-full bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 shadow-[0_0_35px_rgba(16,185,129,0.4)]">
-      <button id="export-gpx" class="px-4 py-2 rounded-full bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-2">
+    <!-- Toolbar agrupado estilo Komoot -->
+    <div class="fixed top-4 left-96 z-30 flex items-center gap-2">
+      <button id="btn-intercambiar" popovertarget="popover-intercambiar" class="px-4 py-2 rounded-full bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors shadow-[0_0_35px_rgba(16,185,129,0.4)] flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+        <span>INTERCAMBIAR</span>
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <button id="btn-rutas" popovertarget="popover-rutas" class="px-4 py-2 rounded-full bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors shadow-[0_0_35px_rgba(16,185,129,0.4)] flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+        <span>RUTAS</span>
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <button id="btn-metricas" popovertarget="popover-metricas" class="px-4 py-2 rounded-full bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors shadow-[0_0_35px_rgba(16,185,129,0.4)] flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        <span>MÉTRICAS</span>
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <button id="btn-preparativos" popovertarget="popover-preparativos" class="px-4 py-2 rounded-full bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors shadow-[0_0_35px_rgba(16,185,129,0.4)] flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span>PREPARATIVOS</span>
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+    </div>
+
+    <!-- Popover INTERCAMBIAR -->
+    <div id="popover-intercambiar" popover class="toolbar-menu p-3 rounded-lg bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 shadow-[0_0_35px_rgba(16,185,129,0.4)] min-w-[180px]">
+      <button id="export-gpx" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
         {ex.export}
       </button>
-      <button id="import-gpx" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-2">
+      <button id="import-gpx" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors mt-1">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
         Importar GPX
       </button>
-      <button id="share-gpx" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-2">
+      <button id="share-gpx" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors mt-1">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
         {ex.share}
       </button>
-      <button id="toggle-routes" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-2">
+    </div>
+
+    <!-- Popover RUTAS -->
+    <div id="popover-rutas" popover class="toolbar-menu p-3 rounded-lg bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 shadow-[0_0_35px_rgba(16,185,129,0.4)] min-w-[180px]">
+      <button id="toggle-routes" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors">
         <span>Rutas Disponibles</span>
-        <span id="routes-count-badge" class="font-mono text-emerald-400/70 text-[10px]">(0)</span>
-        <svg class="w-3 h-3 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        <span id="routes-count-badge" class="font-mono text-emerald-400/70 text-[10px] ml-auto">(0)</span>
       </button>
-<button id="pill-contenido" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg><span>Contenido</span></button>
-<button id="pill-analisis" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg><span>Análisis</span></button>
-    <button id="pill-equipaje" onclick="window.openEquipmentDrawer()" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-1"><span>🎒 Equipaje</span></button>
-    <button id="pill-clima" onclick="window.openClimateDrawer()" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-1"><span>📅 Mejor época</span></button>
-    <button id="pill-visa" onclick="window.openVisaDrawer()" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-1"><span>🛂 Visados</span></button>
-    <button id="pill-rutas" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-1"><span>📂 Mis rutas</span></button>
-    <button id="btn-save-route" class="px-4 py-2 rounded-full bg-emerald-950/40 border border-emerald-400/20 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center gap-1"><span>💾 Guardar ruta</span></button>
+      <button id="pill-rutas" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors mt-1">
+        <span>📂 Mis rutas</span>
+      </button>
+      <button id="btn-save-route" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors mt-1">
+        <span>💾 Guardar ruta</span>
+      </button>
+    </div>
+
+    <!-- Popover MÉTRICAS -->
+    <div id="popover-metricas" popover class="toolbar-menu p-3 rounded-lg bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 shadow-[0_0_35px_rgba(16,185,129,0.4)] min-w-[180px]">
+      <button id="pill-contenido" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors">
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+        <span>Contenido</span>
+      </button>
+      <button id="pill-analisis" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors mt-1">
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+        <span>Análisis</span>
+      </button>
+    </div>
+
+    <!-- Popover PREPARATIVOS -->
+    <div id="popover-preparativos" popover class="toolbar-menu p-3 rounded-lg bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 shadow-[0_0_35px_rgba(16,185,129,0.4)] min-w-[180px]">
+      <button id="pill-equipaje" onclick="window.openEquipmentDrawer()" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors">
+        <span>🎒 Equipaje</span>
+      </button>
+      <button id="pill-clima" onclick="window.openClimateDrawer()" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors mt-1">
+        <span>📅 Mejor época</span>
+      </button>
+      <button id="pill-visa" onclick="window.openVisaDrawer()" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors mt-1">
+        <span>🛂 Visados</span>
+      </button>
     </div>
     <input id="import-gpx-input" type="file" accept=".gpx,.geojson,.kml" class="hidden" />
 
@@ -3692,6 +3744,19 @@ document.getElementById('to-remove').addEventListener('click', () => {
       elevationContainer.classList.add('collapsed');
       if (chartTabBtn) chartTabBtn.querySelector('svg').style.transform = 'rotate(180deg)';
     }
+
+    // Posicionar popovers debajo de sus botones
+    document.querySelectorAll('button[popovertarget]').forEach((btn) => {
+      const pop = document.getElementById(btn.getAttribute('popovertarget'));
+      if (!pop) return;
+      pop.addEventListener('toggle', (e) => {
+        if (e.newState === 'open') {
+          const r = btn.getBoundingClientRect();
+          pop.style.top = (r.bottom + 8) + 'px';
+          pop.style.left = r.left + 'px';
+        }
+      });
+    });
     })();
     // ========== FIN FEATURE 8 ==========
     // ========== FIN FEATURE 6 ==========
@@ -3700,6 +3765,17 @@ document.getElementById('to-remove').addEventListener('click', () => {
 </script>
 
 <style>
+  /* Popover toolbar - posicionado por JS */
+  .toolbar-menu {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    z-index: 100;
+  }
+  .toolbar-menu::backdrop {
+    background: transparent;
+  }
+
   #side-panel.panel-hidden {
     transform: translateX(-100%);
   }
