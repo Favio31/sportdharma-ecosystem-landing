@@ -2074,7 +2074,7 @@ const calculateRoute = async () => {
           if (remoteZones.remoteCoords && remoteZones.remoteCoords.length > 1) {
             if (!map.getPane('remote-zone-pane')) {
               const pane = map.createPane('remote-zone-pane');
-              pane.style.zIndex = 700;
+              pane.style.zIndex = 450;
             }
             window.remoteZoneLayer = L.polyline(
               remoteZones.remoteCoords.map(c => [c.lat, c.lng]),
