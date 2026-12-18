@@ -143,10 +143,10 @@ export async function getPOIs(coords) {
 
 // Calcular zonas remotas (segmentos de 10km sin servicios)
 export function calculateRemoteZones(coords, pois) {
-  if (!coords || coords.length < 2) return { maxRemoteKm: 0, remotePercentage: 0 };
+  if (!coords || coords.length < 2) return { maxRemoteKm: 0, remotePercentage: 0, remoteCoords: [], worstSegment: null };
   
   const segmentKm = 10;
-  const serviceRadius = 2; // km
+  const serviceRadius = 2;
   const totalKm = coords.reduce((acc, c, i) => {
     if (i === 0) return 0;
     return acc + haversine(coords[i-1], c);
@@ -156,6 +156,11 @@ export function calculateRemoteZones(coords, pois) {
   let currentRemoteKm = 0;
   let remoteSegments = 0;
   let totalSegments = Math.ceil(totalKm / segmentKm);
+  let remoteCoords = [];
+  let currentRemoteCoords = [];
+  let worstSegment = null;
+  let worstStart = 0;
+  let currentStart = 0;
   
   for (let i = 0; i < totalSegments; i++) {
     const segmentStart = (i * segmentKm) / totalKm * coords.length;
@@ -175,17 +180,41 @@ export function calculateRemoteZones(coords, pois) {
     if (!hasService) {
       currentRemoteKm += segmentKm;
       remoteSegments++;
+      currentRemoteCoords.push(...segmentCoords);
+      if (currentRemoteKm === segmentKm) currentStart = i;
     } else {
-      if (currentRemoteKm > maxRemoteKm) maxRemoteKm = currentRemoteKm;
+      if (currentRemoteKm > maxRemoteKm) {
+        maxRemoteKm = currentRemoteKm;
+        remoteCoords = [...currentRemoteCoords];
+        worstSegment = {
+          startIdx: currentStart,
+          endIdx: i,
+          km: currentRemoteKm,
+          center: { lat: centerLat, lng: centerLng }
+        };
+      }
       currentRemoteKm = 0;
+      currentRemoteCoords = [];
     }
   }
   
-  if (currentRemoteKm > maxRemoteKm) maxRemoteKm = currentRemoteKm;
+  if (currentRemoteKm > maxRemoteKm) {
+    maxRemoteKm = currentRemoteKm;
+    remoteCoords = currentRemoteCoords;
+    worstSegment = {
+      startIdx: currentStart,
+      endIdx: totalSegments,
+      km: currentRemoteKm,
+      center: { lat: currentRemoteCoords[Math.floor(currentRemoteCoords.length/2)]?.lat || 0,
+                lng: currentRemoteCoords[Math.floor(currentRemoteCoords.length/2)]?.lng || 0 }
+    };
+  }
   
   return {
     maxRemoteKm: Math.round(maxRemoteKm * 10) / 10,
-    remotePercentage: Math.round((remoteSegments / totalSegments) * 100)
+    remotePercentage: Math.round((remoteSegments / totalSegments) * 100),
+    remoteCoords,
+    worstSegment
   };
 }
 

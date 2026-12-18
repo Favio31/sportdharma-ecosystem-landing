@@ -94,6 +94,15 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         <button id="calc-route" class="w-full px-3 py-1.5 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-1">Calcular Ruta</button>
         <button id="edit-gpx-studio" class="w-full px-3 py-1.5 rounded bg-blue-400/20 border border-blue-400/40 text-blue-300 font-mono text-xs uppercase tracking-wider hover:bg-blue-400 hover:text-[#022c22] transition-colors mb-1 hidden">Editar en gpx.studio</button>
         <div id="route-stats" class="font-mono text-emerald-300 text-xs mb-1 p-1.5 bg-emerald-950/40 rounded border border-emerald-400/20">Distancia: 0 km | Ascenso: 0 m</div>
+<div id="remote-zone-alert" class="hidden p-2 rounded bg-amber-950/40 border border-amber-400/40 text-amber-300 font-mono text-xs mb-1">
+  <div class="flex items-start gap-2">
+    <span class="text-lg">⚠️</span>
+    <div class="flex-1">
+      <div class="font-bold">Zona remota detectada</div>
+      <div id="remote-alert-text" class="text-amber-200/80 text-[10px] mt-0.5"></div>
+    </div>
+  </div>
+</div>
         <div class="flex gap-2 mb-1">
           <input id="km-por-dia" type="number" value="80" min="20" max="150" 
                  class="w-20 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/40 text-emerald-300 text-xs" 
@@ -517,6 +526,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 import { maplibreGL } from '@maplibre/maplibre-gl-leaflet';
 import { initRouteDisclosures } from '../scripts/route-disclosures';
 import { renderComparisonTable, renderComparisonChart, exportComparisonImage, exportComparisonPDF } from '../scripts/route-comparison';
+import { calculateRemoteZones, countPOIsByCategory } from '../scripts/poi-cache';
 import { setWorkerUrl } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 setWorkerUrl(workerUrl);
@@ -525,6 +535,12 @@ setWorkerUrl(workerUrl);
   import Chart from 'chart.js/auto';
   import 'leaflet-overpass-layer';
   const WORKER_URL = 'https://sportdharma-ors-proxy.faviosuenosapedal.workers.dev';
+const OVERPASS_ENDPOINTS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://overpass.kumi.systems/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter'
+];
+let currentOverpassIdx = 0;
   hotline(L);
 
   const initVisor = async (el) => {
@@ -2036,6 +2052,56 @@ const calculateRoute = async () => {
         plannedCoords = withEle;
         await updateRoutePOIs(withEle.map(c => [c.lat, c.lng]));
         updateRoutePOIs(withEle.map(c => [c.lat, c.lng]));
+
+        // Feature 9.1: Alertas de zonas remotas
+        const SERVICE_CATS = ['water','food','accommodation','bicycle','hotel','hostel','guest_house','camp_site','wilderness_hut','supermarket','restaurant','cafe','fuel','pharmacy','hospital','clinic'];
+        const servicePois = routePOIs.filter(p => SERVICE_CATS.includes(p.c)).map(p => ({ lat: p.lat, lng: p.lon }));
+        const routeCoords = withEle.map(c => ({ lat: c.lat, lng: c.lng }));
+        const remoteZones = calculateRemoteZones(routeCoords, servicePois);
+        const poiCounts = countPOIsByCategory(routePOIs);
+        
+        // Limpiar capa remota anterior
+        if (window.remoteZoneLayer) { map.removeLayer(window.remoteZoneLayer); window.remoteZoneLayer = null; }
+        if (window.remoteMarker) { map.removeLayer(window.remoteMarker); window.remoteMarker = null; }
+        
+        const alertBox = document.getElementById('remote-zone-alert');
+        const alertText = document.getElementById('remote-alert-text');
+        if (remoteZones.maxRemoteKm > 20) {
+          alertText.textContent = remoteZones.maxRemoteKm + ' km sin servicios | Agua: ' + poiCounts.water + ' | Comida: ' + poiCounts.food + ' | Alojamiento: ' + poiCounts.accommodation;
+          alertBox.classList.remove('hidden');
+          
+          // Dibujar tramo remoto en rojo intenso encima del hotline
+          if (remoteZones.remoteCoords && remoteZones.remoteCoords.length > 1) {
+            if (!map.getPane('remote-zone-pane')) {
+              const pane = map.createPane('remote-zone-pane');
+              pane.style.zIndex = 700;
+            }
+            window.remoteZoneLayer = L.polyline(
+              remoteZones.remoteCoords.map(c => [c.lat, c.lng]),
+              { color: '#ff0033', weight: 8, opacity: 0.9, lineCap: 'round', lineJoin: 'round', pane: 'remote-zone-pane', className: 'remote-zone-line' }
+            ).addTo(map);
+          }
+          
+          // Marcador de alerta permanente en el punto medio del tramo más largo
+          if (remoteZones.worstSegment && remoteZones.worstSegment.center) {
+            const w = remoteZones.worstSegment.center;
+            const icon = L.divIcon({
+              className: 'remote-alert-icon',
+              html: '<div class="remote-alert-pulse">⚠️</div>',
+              iconSize: [32, 32],
+              iconAnchor: [16, 16]
+            });
+            window.remoteMarker = L.marker([w.lat, w.lng], { icon: icon, pane: 'remote-zone-pane' })
+              .addTo(map)
+              .bindTooltip('⚠️ ' + remoteZones.maxRemoteKm + ' km sin servicios<br>Agua: ' + poiCounts.water + ' | Comida: ' + poiCounts.food + ' | Alojamiento: ' + poiCounts.accommodation, {
+                permanent: true,
+                direction: 'top',
+                className: 'remote-alert-tooltip'
+              });
+          }
+        } else {
+          alertBox.classList.add('hidden');
+        }
       if (route.legs) renderCuesheet(route.legs);
         drawHotline(withEle, false);
         lastRouteWeather = await fetchRouteWeather(withEle);
@@ -2276,6 +2342,11 @@ const calculateRoute = async () => {
     };
 
         const clearRoute = () => {
+      // Limpiar capa de zona remota
+      if (window.remoteZoneLayer) { map.removeLayer(window.remoteZoneLayer); window.remoteZoneLayer = null; }
+      if (window.remoteMarker) { map.removeLayer(window.remoteMarker); window.remoteMarker = null; }
+      const alertBox = document.getElementById('remote-zone-alert');
+      if (alertBox) alertBox.classList.add('hidden');
        // Limpiar SVGs violetas huérfanos del overlay-pane
        const overlayPane = document.querySelector('.leaflet-overlay-pane');
        if (overlayPane) {
@@ -3994,6 +4065,46 @@ document.getElementById('export-comparison-pdf')?.addEventListener('click', expo
   .equipment-cb { accent-color: black !important; }
   .font-mono { color: black !important; }
   .text-emerald-300, .text-emerald-100\/90 { color: black !important; }
+
+/* Feature 9.1: Estilo de zona remota */
+.remote-zone-line {
+  filter: drop-shadow(0 0 6px #ff0033) drop-shadow(0 0 12px #ff0033);
+}
+.remote-alert-icon {
+  background: transparent;
+  border: none;
+}
+.remote-alert-pulse {
+  width: 32px;
+  height: 32px;
+  background: #ff0033;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  animation: remotePulse 1.5s ease-in-out infinite;
+  box-shadow: 0 0 0 0 rgba(255, 0, 51, 0.7);
+}
+@keyframes remotePulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 0, 51, 0.7); transform: scale(1); }
+  50% { box-shadow: 0 0 0 12px rgba(255, 0, 51, 0); transform: scale(1.1); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 0, 51, 0); transform: scale(1); }
+}
+.remote-alert-tooltip {
+  background: #ff0033 !important;
+  color: white !important;
+  border: 2px solid #ff4466 !important;
+  border-radius: 6px !important;
+  padding: 8px 12px !important;
+  font-family: monospace !important;
+  font-weight: bold !important;
+  font-size: 12px !important;
+  box-shadow: 0 0 20px rgba(255, 0, 51, 0.6) !important;
+}
+.remote-alert-tooltip::before {
+  border-top-color: #ff0033 !important;
+}
 </style>
 
 <!-- Modal de comparación (Feature 9) -->
