@@ -197,14 +197,16 @@ export function initRouteDisclosures(popover, deps) {
       const routes = Array.from(selectedRoutes.values());
       if (routes.length < 2) return;
       closeAll();
+      const loadingModal = document.getElementById('loading-comparison-modal');
+      if (loadingModal) loadingModal.classList.remove('hidden');
       try {
-        const metrics = [];
-        for (const route of routes) {
-          const m = await calculateRouteMetrics(route);
-          metrics.push(m);
-        }
+        const metrics = await Promise.all(routes.map(route => calculateRouteMetrics(route)));
+        if (loadingModal) loadingModal.classList.add('hidden');
         window.showComparisonModal(metrics);
-      } catch (err) { console.error('[Comparar] Error:', err); }
+      } catch (err) {
+        if (loadingModal) loadingModal.classList.add('hidden');
+        console.error('[Comparar] Error:', err);
+      }
     });
   }
 }

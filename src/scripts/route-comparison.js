@@ -20,10 +20,16 @@ const lon2x = lon => Math.floor((lon + 180) / 360 * n);
 const lat2y = lat => Math.floor((1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * n);
 const base = 'https://pub-f9f23e7fd782436c9983ea0e766f48d4.r2.dev/pois';
 
+const poiCache = new Map();
+
 async function getPOIsFromTiles(coords) {
   const lats = coords.map(c => c.lat), lons = coords.map(c => c.lng);
   const minLat = Math.min(...lats) - 0.05, maxLat = Math.max(...lats) + 0.05;
   const minLon = Math.min(...lons) - 0.05, maxLon = Math.max(...lons) + 0.05;
+  const cacheKey = minLat.toFixed(2) + ',' + minLon.toFixed(2) + ',' + maxLat.toFixed(2) + ',' + maxLon.toFixed(2);
+  
+  if (poiCache.has(cacheKey)) return poiCache.get(cacheKey);
+  
   const jobs = [];
   for (let x = lon2x(minLon); x <= lon2x(maxLon); x++) {
     for (let y = lat2y(maxLat); y <= lat2y(minLat); y++) {
@@ -31,7 +37,9 @@ async function getPOIsFromTiles(coords) {
     }
   }
   const pois = (await Promise.allSettled(jobs)).flatMap(r => r.status === 'fulfilled' ? r.value : []);
-  return pois.filter(p => p.lat >= minLat && p.lat <= maxLat && p.lon >= minLon && p.lon <= maxLon);
+  const filtered = pois.filter(p => p.lat >= minLat && p.lat <= maxLat && p.lon >= minLon && p.lon <= maxLon);
+  poiCache.set(cacheKey, filtered);
+  return filtered;
 }
 
 function smoothElevation(coords) {
@@ -113,7 +121,27 @@ export async function calculateRouteMetrics(route) {
     distance = route.distancia_km || 0;
   }
 
-  // Enriquecer con elevación usando terrarium tiles (paralelo)
+  // Muestrear a ~100 puntos ANTES de elevación (evita miles de fetch)
+  if (coords.length > 100) {
+    const step = Math.ceil(coords.length / 100);
+    const sampled = [];
+    for (let i = 0; i < coords.length; i += step) sampled.push(coords[i]);
+    const last = coords[coords.length - 1];
+    if (sampled[sampled.length - 1] !== last) sampled.push(last);
+    coords = sampled;
+  }
+
+  // Muestrear a ~100 puntos ANTES de elevación (evita 7000+ requests)
+  if (coords.length > 100) {
+    const step = Math.ceil(coords.length / 100);
+    const sampled = [];
+    for (let i = 0; i < coords.length; i += step) sampled.push(coords[i]);
+    const last = coords[coords.length - 1];
+    if (sampled[sampled.length - 1] !== last) sampled.push(last);
+    coords = sampled;
+  }
+
+  // Enriquecer con elevación usando terrarium tiles (~100 fetch paralelos)
   if (coords.length > 1 && coords.some(c => c.ele === 0) && window.elevationAt) {
     await Promise.all(coords.map(async (c) => {
       if (c.ele === 0) c.ele = await window.elevationAt(c.lat, c.lng);

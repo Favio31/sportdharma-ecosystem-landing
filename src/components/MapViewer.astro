@@ -1,4 +1,4 @@
-﻿---
+---
 import 'leaflet/dist/leaflet.css';
 
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -4111,6 +4111,17 @@ document.getElementById('export-comparison-pdf')?.addEventListener('click', expo
 </style>
 
 <!-- Modal de comparación (Feature 9) -->
+<!-- Modal de carga para comparación -->
+<div id="loading-comparison-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-[9999] hidden">
+  <div class="bg-emerald-950 border-2 border-emerald-400/50 rounded-lg p-8 max-w-sm w-full mx-4 shadow-2xl">
+    <div class="flex flex-col items-center gap-4">
+      <div class="w-16 h-16 border-4 border-emerald-400/30 border-t-emerald-400 rounded-full animate-spin"></div>
+      <div class="text-emerald-300 font-mono text-lg font-bold">Calculando métricas...</div>
+      <div class="text-emerald-400/70 font-mono text-xs text-center">Analizando elevación, servicios y zonas remotas</div>
+      <div class="text-emerald-500/50 font-mono text-[10px] mt-2">Esto puede tardar 10-20 segundos</div>
+    </div>
+  </div>
+</div>
 <div id="comparison-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50 backdrop-blur-sm">
   <div id="comparison-content" class="bg-[#022c22] border border-emerald-400/30 rounded-lg p-6 max-w-4xl w-full mx-4">
     <div class="flex justify-between items-center mb-4">
