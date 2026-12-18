@@ -1,0 +1,25 @@
+﻿  // Calcular POIs y zonas remotas si hay coords
+  let remoteZones = { maxRemoteKm: 0, remotePercentage: 0 };
+  let poiCounts = { water: 0, food: 0, accommodation: 0, bicycle: 0, other: 0 };
+  
+  if (coords.length > 1) {
+    try {
+      const pois = await getPOIs(coords.map(c => [c.lat, c.lng]));
+      remoteZones = calculateRemoteZones(coords, pois);
+      poiCounts = countPOIsByCategory(pois);
+    } catch (e) {
+      console.warn('[Comparación] POIs no disponibles:', e.message);
+    }
+  }
+
+  return {
+    name: route.nombre || 'Sin nombre',
+    distance: Math.round(distance * 10) / 10,
+    ascent: Math.round(ascent),
+    time: Math.round(timeHours * 10) / 10,
+    gradient: Math.round(avgGradient * 10) / 10,
+    maxRemoteKm: remoteZones.maxRemoteKm,
+    remotePercentage: remoteZones.remotePercentage,
+    totalPOIs: poiCounts.water + poiCounts.food + poiCounts.accommodation + poiCounts.bicycle
+  };
+}

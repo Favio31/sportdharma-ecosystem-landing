@@ -1,0 +1,9 @@
+﻿  const rows = [
+    { label: 'Distancia', key: 'distance', unit: 'km', lower: true },
+    { label: 'Ascenso', key: 'ascent', unit: 'm', lower: true },
+    { label: 'Tiempo estimado', key: 'time', unit: 'h', lower: true },
+    { label: 'Pendiente promedio', key: 'gradient', unit: '%', lower: true },
+    { label: '⚠️ Km máx. sin servicios', key: 'maxRemoteKm', unit: 'km', lower: true },
+    { label: '🏜️ % zona remota', key: 'remotePercentage', unit: '%', lower: true },
+    { label: '🔧 POIs totales', key: 'totalPOIs', unit: '', lower: false }
+  ];

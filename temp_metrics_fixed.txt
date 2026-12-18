@@ -1,0 +1,87 @@
+﻿export async function calculateRouteMetrics(route) {
+  let coords = [];
+  let ascent = 0;
+  let distance = 0;
+
+  if (route.geometry && route.geometry.coordinates) {
+    coords = route.geometry.coordinates.map(c => ({ lat: c[1], lng: c[0], ele: c[2] || 0 }));
+  } else if (route.origen && route.destino) {
+    const body = JSON.stringify({
+      coordinates: [[route.origen.lng, route.origen.lat], [route.destino.lng, route.destino.lat]]
+    });
+    
+    // 1. Intentar ORS con cycling-electric (el que usa el visor)
+    try {
+      const url = ${WORKER_URL}/v2/directions/cycling-electric/geojson?instructions=false&elevation=true;
+      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+      if (r.ok) {
+        const d = await r.json();
+        const feat = d.features?.[0];
+        if (feat) {
+          coords = feat.geometry.coordinates.map(c => ({ lat: c[1], lng: c[0], ele: c[2] || 0 }));
+          distance = feat.properties.summary.distance / 1000;
+        }
+      }
+    } catch (e) { console.warn('[Comparación] ORS cycling-electric falló:', e.message); }
+    
+    // 2. Fallback a OSRM si ORS falló
+    if (coords.length === 0) {
+      try {
+        const osrmUrl = https://router.project-osrm.org/route/v1/cycling/,;,?overview=full&geometries=geojson;
+        const r = await fetch(osrmUrl);
+        if (r.ok) {
+          const d = await r.json();
+          const osrmRoute = d.routes?.[0];
+          if (osrmRoute) {
+            coords = osrmRoute.geometry.coordinates.map(c => ({ lat: c[1], lng: c[0], ele: 0 }));
+            distance = osrmRoute.distance / 1000;
+          }
+        }
+      } catch (e) { console.warn('[Comparación] OSRM falló:', e.message); }
+    }
+  }
+
+  if (coords.length === 0) {
+    distance = route.distancia_km || 0;
+  }
+
+  if (coords.length > 1) {
+    for (let i = 1; i < coords.length; i++) {
+      const diff = coords[i].ele - coords[i-1].ele;
+      if (diff > 0) ascent += diff;
+    }
+    if (distance === 0) {
+      for (let i = 1; i < coords.length; i++) {
+        distance += haversine(coords[i-1], coords[i]);
+      }
+    }
+  }
+
+  const timeHours = distance / 15 + ascent / 500;
+  const avgGradient = distance > 0 ? (ascent / distance) * 100 : 0;
+
+  // Calcular POIs y zonas remotas si hay coords
+  let remoteZones = { maxRemoteKm: 0, remotePercentage: 0 };
+  let poiCounts = { water: 0, food: 0, accommodation: 0, bicycle: 0, other: 0 };
+  
+  if (coords.length > 1) {
+    try {
+      const pois = await getPOIs(coords.map(c => [c.lat, c.lng]));
+      remoteZones = calculateRemoteZones(coords, pois);
+      poiCounts = countPOIsByCategory(pois);
+    } catch (e) {
+      console.warn('[Comparación] POIs no disponibles:', e.message);
+    }
+  }
+
+  return {
+    name: route.nombre || 'Sin nombre',
+    distance: Math.round(distance * 10) / 10,
+    ascent: Math.round(ascent),
+    time: Math.round(timeHours * 10) / 10,
+    gradient: Math.round(avgGradient * 10) / 10,
+    maxRemoteKm: remoteZones.maxRemoteKm,
+    remotePercentage: remoteZones.remotePercentage,
+    totalPOIs: poiCounts.water + poiCounts.food + poiCounts.accommodation + poiCounts.bicycle
+  };
+}

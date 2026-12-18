@@ -1695,6 +1695,9 @@ async function updateRoutePOIs(coords) {
       const sampled = sampleLine(latlngs);
       return await Promise.all(sampled.map(async (p) => { const ele = await elevationAt(p.lat, p.lng); return { lat: p.lat, lng: p.lng, ele }; }));
     };
+    // Exponer para uso en route-comparison.js
+    window.elevationAt = elevationAt;
+    window.buildElevationProfile = buildElevationProfile;
 
     // Línea coloreada por elevación con Leaflet.hotline (BSD-2).
     const drawHotline = (withEle, dashed) => {
