@@ -1,4 +1,4 @@
-﻿import { defineConfig } from 'astro/config';
+import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import sitemap from '@astrojs/sitemap';
@@ -27,6 +27,7 @@ export default defineConfig({
     plugins: [
       tailwindcss(),
       VitePWA({
+          devOptions: { enabled: false },
         registerType: 'autoUpdate',
         manifest: {
           name: 'SportDharma Ecosystem',
@@ -60,3 +61,4 @@ export default defineConfig({
     ]
   }
 });
+

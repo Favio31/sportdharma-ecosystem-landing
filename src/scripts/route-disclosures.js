@@ -1,9 +1,13 @@
-﻿/**
+﻿import { calculateRouteMetrics, renderComparisonTable, renderComparisonChart } from '../scripts/route-comparison.js';
+
+/**
  * route-disclosures.js
  * Flyout de rutas con posicionamiento JS + cierre manual (popover=manual)
+ * Feature 9: Comparar rutas
  */
 
 const km = (d) => (d == null ? '' : ` · ${d} km`);
+const selectedRoutes = new Map();
 
 export function initRouteDisclosures(popover, deps) {
   const flyouts = [];
@@ -12,13 +16,11 @@ export function initRouteDisclosures(popover, deps) {
     flyouts.forEach(f => { try { f.el.hidePopover(); } catch (e) {} });
   };
 
-  // Click afuera cierra todos los flyouts
   document.addEventListener('click', (e) => {
     const insideFlyout = flyouts.some(f => f.el.contains(e.target) || f.trigger.contains(e.target));
     if (!insideFlyout) closeAll();
   });
 
-  // Escape cierra todos
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeAll();
   });
@@ -82,8 +84,8 @@ export function initRouteDisclosures(popover, deps) {
       e.stopPropagation();
       const isOpen = flyoutFixed.matches(':popover-open');
       if (isOpen) { closeAll(); return; }
-      openFlyout(flyoutFixed, triggerFixed);
       renderFixedRoutes();
+      openFlyout(flyoutFixed, triggerFixed);
     });
 
     btnVerTodasFixed.addEventListener('click', () => {
@@ -134,12 +136,75 @@ export function initRouteDisclosures(popover, deps) {
       e.stopPropagation();
       const isOpen = flyoutSaved.matches(':popover-open');
       if (isOpen) { closeAll(); return; }
-      openFlyout(flyoutSaved, triggerSaved);
       renderSavedRoutes();
+      openFlyout(flyoutSaved, triggerSaved);
     });
 
     btnVerTodasSaved.addEventListener('click', () => {
       try { closeAll(); deps.openSavedRoutesDrawer(); } catch (err) { console.error('[flyout] drawer guardadas:', err); }
+    });
+  }
+
+  // ===== FLYOUT: Comparar rutas (Feature 9) =====
+  const flyoutComparar = document.getElementById('flyout-comparar');
+  const compararList = document.getElementById('flyout-comparar-list');
+  const compararStatus = document.getElementById('flyout-comparar-status');
+  const btnCompararAhora = document.getElementById('btn-comparar-ahora');
+  const triggerComparar = document.getElementById('trigger-comparar-rutas');
+
+  if (flyoutComparar && compararList && compararStatus && btnCompararAhora && triggerComparar) {
+    flyouts.push({ el: flyoutComparar, trigger: triggerComparar });
+
+    const renderCompararRoutes = () => {
+      try {
+        const routes = deps.loadSavedRoutes();
+        compararList.innerHTML = '';
+        if (routes.length === 0) {
+          compararStatus.textContent = 'Sin rutas guardadas.';
+          btnCompararAhora.classList.add('hidden');
+          return;
+        }
+        compararStatus.textContent = 'Seleccioná 2-3 rutas para comparar';
+        btnCompararAhora.classList.add('hidden');
+        selectedRoutes.clear();
+
+        routes.forEach((route) => {
+          const li = document.createElement('li');
+          li.className = 'p-2 rounded bg-emerald-950/40 border border-emerald-400/20 hover:bg-emerald-900/40 transition-colors';
+          li.innerHTML = `<div class="flex items-start gap-2"><input type="checkbox" data-route-id="${route.id}" class="mt-1 accent-emerald-400 comparar-cb"><div class="flex-1"><div class="font-mono text-emerald-300 text-[11px] font-bold">${route.nombre}</div><div class="text-emerald-100/70 text-[9px]">${route.distancia_km} km</div></div></div>`;
+          const chk = li.querySelector('.comparar-cb');
+          chk.addEventListener('change', () => {
+            if (chk.checked) {
+              if (selectedRoutes.size >= 3) { chk.checked = false; alert('Máximo 3 rutas'); return; }
+              selectedRoutes.set(route.id, route);
+            } else { selectedRoutes.delete(route.id); }
+            btnCompararAhora.classList.toggle('hidden', selectedRoutes.size < 2);
+          });
+          compararList.appendChild(li);
+        });
+      } catch (err) { console.error('[Comparar] Error:', err); }
+    };
+
+    triggerComparar.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = flyoutComparar.matches(':popover-open');
+      if (isOpen) { closeAll(); return; }
+      renderCompararRoutes();
+      openFlyout(flyoutComparar, triggerComparar);
+    });
+
+    btnCompararAhora.addEventListener('click', async () => {
+      const routes = Array.from(selectedRoutes.values());
+      if (routes.length < 2) return;
+      closeAll();
+      try {
+        const metrics = [];
+        for (const route of routes) {
+          const m = await calculateRouteMetrics(route);
+          metrics.push(m);
+        }
+        window.showComparisonModal(metrics);
+      } catch (err) { console.error('[Comparar] Error:', err); }
     });
   }
 }
