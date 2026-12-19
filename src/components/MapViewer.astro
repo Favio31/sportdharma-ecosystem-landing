@@ -259,13 +259,21 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 </div>
 <div id="flyout-contenido-content"></div>
 </div>
+
+<!-- Flyout: Análisis (patrón RUTAS) -->
+<div id="flyout-analisis" style="position:fixed;z-index:60;display:none" class="flyout-menu p-3 rounded-lg bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 shadow-[0_0_35px_rgba(16,185,129,0.4)] min-w-[320px] max-w-[360px] max-h-[500px] overflow-y-auto">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-mono text-emerald-300 text-sm uppercase tracking-wider">Análisis</h3>
+<button id="close-analisis-flyout" class="text-emerald-400 hover:text-emerald-300">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+</button>
+</div>
+<div id="flyout-analisis-content"></div>
+</div>
 <!-- Popover MÉTRICAS -->
     <div id="popover-metricas" popover class="toolbar-menu p-3 rounded-lg bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 shadow-[0_0_35px_rgba(16,185,129,0.4)] min-w-[180px]">
       <button type="button" id="trigger-contenido" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors"><span>Contenido</span><svg class="w-3 h-3 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
-      <button id="pill-analisis" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors mt-1">
-        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
-        <span>Análisis</span>
-      </button>
+      <button type="button" id="trigger-analisis" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors mt-1"><span>Análisis</span><svg class="w-3 h-3 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
 
 <button type="button" id="trigger-supervivencia" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors mt-1">
 <span>⚠️ Supervivencia</span>
@@ -616,9 +624,9 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     </div>
 
     <!-- Panel derecho: Clima en ruta (desktop) -->
-    <div id="weather-panel" class="fixed z-40 bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 rounded-lg shadow-[0_0_35px_rgba(16,185,129,0.2)] transition-all duration-300 hidden md:block" style="right: 0; top: 60px; bottom: 0; width: 380px;">
+    <div id="weather-panel" style="display:none" class="fixed z-40 bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 rounded-lg shadow-[0_0_35px_rgba(16,185,129,0.2)] transition-all duration-300 hidden md:block" style="right: 0; top: 60px; bottom: 0; width: 380px;">
       <!-- Pestaña espejada para colapsar panel Clima -->
-      <button id="weather-panel-tab" class="fixed z-50 hidden top-1/2 -translate-y-1/2 w-6 h-10 rounded-l-md bg-[#022c22]/95 border border-r-0 border-emerald-400/30 text-emerald-400 hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center justify-center shadow-lg" style="right: 300px;" title="Ocultar panel de clima">
+      <button id="weather-panel-tab" style="display:none" class="fixed z-50 hidden top-1/2 -translate-y-1/2 w-6 h-10 rounded-l-md bg-[#022c22]/95 border border-r-0 border-emerald-400/30 text-emerald-400 hover:bg-emerald-400 hover:text-[#022c22] transition-colors flex items-center justify-center shadow-lg" style="right: 300px;" title="Ocultar panel de clima">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
       </button>
       <div class="flex items-center justify-between p-2 border-b border-emerald-400/30">
@@ -3108,7 +3116,7 @@ document.getElementById('to-remove').addEventListener('click', () => {
       const pillAn = document.getElementById('pill-analisis');
       const pillCo = document.getElementById('pill-contenido');
       const rot = (btn, open) => { const s = btn.querySelector('svg'); if (s) s.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)'; };
-      if (pillAn && wp) {
+      if (false && pillAn && wp) {
         pillAn.addEventListener('click', () => {
           wp.classList.toggle('collapsed');
           if (typeof updatePanelVisibility === 'function') updatePanelVisibility();
@@ -4473,6 +4481,43 @@ else initSupervivencia();
       moved.push({el: el, parent: el.parentElement, next: el.nextSibling});
       dst.appendChild(el);
     }
+    var pop = document.getElementById("popover-metricas");
+    if (pop) { var r = pop.getBoundingClientRect(); flyout.style.top = r.top + "px"; flyout.style.left = (r.right + 8) + "px"; }
+    flyout.style.display = "block";
+  }
+  function close(){
+    moved.forEach(function(m){ if (m.parent) { if (m.next) m.parent.insertBefore(m.el, m.next); else m.parent.appendChild(m.el); } });
+    moved = [];
+    flyout.style.display = "none";
+  }
+  trigger.addEventListener("click", function(e){ e.stopPropagation(); flyout.style.display === "none" ? open() : close(); });
+  if (closeBtn) closeBtn.addEventListener("click", close);
+})();
+
+
+// Feature 9.2: Flyout Análisis (patrón RUTAS, mueve TODOS los tabs)
+(function(){
+  var trigger = document.getElementById("trigger-analisis");
+  var flyout = document.getElementById("flyout-analisis");
+  var closeBtn = document.getElementById("close-analisis-flyout");
+  if (!trigger || !flyout) return;
+  var moved = [];
+  function grab(id){ return document.getElementById(id); }
+  function open(){
+    var dst = document.getElementById("flyout-analisis-content");
+    if (!dst) return;
+    // Mover botones de tabs
+    var tabBtns = ["tab-clima","tab-perfil","tab-superficie","tab-indicaciones","tab-tranquilidad"];
+    tabBtns.forEach(function(id){
+      var el = grab(id);
+      if (el && el.parentElement !== dst) { moved.push({el: el, parent: el.parentElement, next: el.nextSibling}); dst.appendChild(el); }
+    });
+    // Mover contenedores de contenido
+    var tabContents = ["tab-content-clima","tab-content-perfil","tab-content-superficie","tab-content-indicaciones","tab-content-tranquilidad"];
+    tabContents.forEach(function(id){
+      var el = grab(id);
+      if (el && el.parentElement !== dst) { moved.push({el: el, parent: el.parentElement, next: el.nextSibling}); dst.appendChild(el); }
+    });
     var pop = document.getElementById("popover-metricas");
     if (pop) { var r = pop.getBoundingClientRect(); flyout.style.top = r.top + "px"; flyout.style.left = (r.right + 8) + "px"; }
     flyout.style.display = "block";
