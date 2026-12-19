@@ -710,6 +710,9 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 
 
 
+<style is:global>
+  #chart-tab-btn { display: none !important; }
+</style>
 <script>
   
   import L from 'leaflet';
@@ -4828,6 +4831,10 @@ else initSupervivencia();
 .remote-alert-tooltip::before {
   border-top-color: #ff0033 !important;
 }
+
+#poi-drawer-tab, #weather-panel-tab, #weather-panel-chevron { display: none !important; }
+
+#chart-tab-btn { display: none !important; }
 </style>
 
 <!-- Modal de comparación (Feature 9) -->
