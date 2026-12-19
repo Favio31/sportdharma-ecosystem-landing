@@ -383,17 +383,55 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 </div>
 </div>
 </div>
+
+<!-- Flyout: Equipaje (patrón RUTAS) -->
+<div id="flyout-equipaje" style="position:fixed;z-index:60;display:none" class="flyout-menu p-3 rounded-lg bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 shadow-[0_0_35px_rgba(16,185,129,0.4)] min-w-[320px] max-w-[360px] max-h-[500px] overflow-y-auto">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-mono text-emerald-300 text-sm uppercase tracking-wider">🎒 Equipaje</h3>
+<button id="close-equipaje-flyout" class="text-emerald-400 hover:text-emerald-300">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+</button>
+</div>
+<div id="flyout-equipaje-content"></div>
+</div>
+
+<!-- Flyout: Equipaje (patrón RUTAS) -->
+<div id="flyout-equipaje" style="position:fixed;z-index:60;display:none" class="flyout-menu p-3 rounded-lg bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 shadow-[0_0_35px_rgba(16,185,129,0.4)] min-w-[320px] max-w-[360px] max-h-[500px] overflow-y-auto">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-mono text-emerald-300 text-sm uppercase tracking-wider">🎒 Equipaje</h3>
+<button id="close-equipaje-flyout" class="text-emerald-400 hover:text-emerald-300">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+</button>
+</div>
+<div id="flyout-equipaje-content"></div>
+</div>
+
+<!-- Flyout: Mejor época (patrón RUTAS) -->
+<div id="flyout-clima" style="position:fixed;z-index:60;display:none" class="flyout-menu p-3 rounded-lg bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 shadow-[0_0_35px_rgba(16,185,129,0.4)] min-w-[320px] max-w-[360px] max-h-[500px] overflow-y-auto">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-mono text-emerald-300 text-sm uppercase tracking-wider">📅 Mejor época</h3>
+<button id="close-clima-flyout" class="text-emerald-400 hover:text-emerald-300">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+</button>
+</div>
+<div id="flyout-clima-content"></div>
+</div>
+
+<!-- Flyout: Visados (patrón RUTAS) -->
+<div id="flyout-visa" style="position:fixed;z-index:60;display:none" class="flyout-menu p-3 rounded-lg bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 shadow-[0_0_35px_rgba(16,185,129,0.4)] min-w-[320px] max-w-[360px] max-h-[500px] overflow-y-auto">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-mono text-emerald-300 text-sm uppercase tracking-wider">🛂 Visados</h3>
+<button id="close-visa-flyout" class="text-emerald-400 hover:text-emerald-300">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+</button>
+</div>
+<div id="flyout-visa-content"></div>
+</div>
 <!-- Popover PREPARATIVOS -->
     <div id="popover-preparativos" popover class="toolbar-menu p-3 rounded-lg bg-[#022c22]/95 backdrop-blur-md border border-emerald-400/30 shadow-[0_0_35px_rgba(16,185,129,0.4)] min-w-[180px]">
-      <button id="pill-equipaje" onclick="window.openEquipmentDrawer()" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors">
-        <span>🎒 Equipaje</span>
-      </button>
-      <button id="pill-clima" onclick="window.openClimateDrawer()" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors mt-1">
-        <span>📅 Mejor época</span>
-      </button>
-      <button id="pill-visa" onclick="window.openVisaDrawer()" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors mt-1">
-        <span>🛂 Visados</span>
-      </button>
+      <button type="button" id="trigger-equipaje" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors"><span>🎒 Equipaje</span><svg class="w-3 h-3 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" id="trigger-clima" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors mt-1"><span>📅 Mejor época</span><svg class="w-3 h-3 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" id="trigger-visa" class="w-full px-3 py-2 rounded bg-emerald-950/40 hover:bg-emerald-400/20 text-emerald-300 font-mono text-xs text-left flex items-center gap-2 transition-colors mt-1"><span>🛂 Visados</span><svg class="w-3 h-3 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <input id="import-gpx-input" type="file" accept=".gpx,.geojson,.kml" class="hidden" />
 
@@ -3670,40 +3708,50 @@ document.getElementById('to-remove').addEventListener('click', () => {
     };
 
     const detectCountries = async (routeCoords) => {
+      const cacheKey = 'visa-' + routeCoords.length + '-' + routeCoords[0].lat.toFixed(3) + '-' + routeCoords[routeCoords.length-1].lat.toFixed(3);
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) { console.log('[Visados] cache hit'); return JSON.parse(cached); }
+      
       const countryData = new Map();
       let prevCountry = null;
       let lastCity = null;
-      const step = Math.max(1, Math.ceil(routeCoords.length / 25));
+      const step = Math.max(1, Math.ceil(routeCoords.length / 10));
       const indices = [];
       for (let i = 0; i < routeCoords.length; i += step) indices.push(i);
       if (indices[indices.length - 1] !== routeCoords.length - 1) indices.push(routeCoords.length - 1);
       const total = indices.length;
       const loadingEl = document.getElementById('visa-loading');
       let count = 0;
-      for (const i of indices) {
-        const coord = routeCoords[i];
-        count++;
-        if (loadingEl) loadingEl.textContent = `Detectando países en la ruta... (${count}/${total})`;
-        try {
-          const controller = new AbortController();
-          const t = setTimeout(() => controller.abort(), 4000);
-          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${coord.lat}&lon=${coord.lng}&format=json`, { signal: controller.signal });
-          clearTimeout(t);
-          if (res.ok) {
-            const data = await res.json();
-            const country = data.address?.country_code?.toUpperCase();
-            const city = data.address?.city || data.address?.town || data.address?.village || data.address?.state || 'Frontera';
-            lastCity = city;
-            if (country && country !== prevCountry) {
-              if (prevCountry && countryData.has(prevCountry)) countryData.get(prevCountry).exitCity = city;
-              if (!countryData.has(country)) countryData.set(country, { code: country, entryCity: city, exitCity: null, coords: [] });
-              prevCountry = country;
+      
+      const promises = indices.map((i, idx) => {
+        return new Promise(async (resolve) => {
+          const coord = routeCoords[i];
+          count++;
+          if (loadingEl) loadingEl.textContent = `Detectando países... (${count}/${total})`;
+          try {
+            const controller = new AbortController();
+            const t = setTimeout(() => controller.abort(), 4000);
+            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${coord.lat}&lon=${coord.lng}&format=json`, { signal: controller.signal });
+            clearTimeout(t);
+            if (res.ok) {
+              const data = await res.json();
+              const country = data.address?.country_code?.toUpperCase();
+              const city = data.address?.city || data.address?.town || data.address?.village || data.address?.state || 'Frontera';
+              if (country && country !== prevCountry) {
+                if (prevCountry && countryData.has(prevCountry)) countryData.get(prevCountry).exitCity = city;
+                if (!countryData.has(country)) countryData.set(country, { code: country, entryCity: city, exitCity: null, coords: [] });
+                prevCountry = country;
+              }
+              if (countryData.has(country)) countryData.get(country).coords.push(coord);
+              lastCity = city;
             }
-            if (countryData.has(country)) countryData.get(country).coords.push(coord);
-          }
-          await new Promise(r => setTimeout(r, 1100));
-        } catch (e) { console.error('Error:', e); }
-      }
+          } catch (e) { console.error('Error:', e); }
+          resolve();
+        });
+      });
+      
+      await Promise.all(promises);
+      
       const result = [];
       let lastCode = null;
       for (const [code] of countryData) { lastCode = code; }
@@ -3713,6 +3761,8 @@ document.getElementById('to-remove').addEventListener('click', () => {
         for (let k = 0; k < data.coords.length - 1; k++) km += window.haversine(data.coords[k], data.coords[k + 1]);
         result.push({ code, entryCity: data.entryCity, exitCity: data.exitCity || data.entryCity, km: Math.round(km) });
       }
+      
+      localStorage.setItem(cacheKey, JSON.stringify(result));
       return result;
     };
 
@@ -4273,6 +4323,129 @@ else initSupervivencia();
     }
   });
   if (closeBtn) closeBtn.addEventListener('click', function() { flyout.hidePopover(); });
+})();
+
+
+// Feature 9.2: Flyout Equipaje (patrón RUTAS, carga datos)
+(function(){
+  var trigger = document.getElementById("trigger-equipaje");
+  var flyout = document.getElementById("flyout-equipaje");
+  var closeBtn = document.getElementById("close-equipaje-flyout");
+  if (!trigger || !flyout) return;
+  async function populate(){
+    try {
+      if (typeof loadEquipmentData === 'function') await loadEquipmentData();
+      if (typeof buildEquipmentContext === 'function' && typeof renderEquipmentList === 'function') {
+        renderEquipmentList(buildEquipmentContext());
+      }
+    } catch(e) { console.warn("[Equipaje] carga:", e); }
+    var src = document.getElementById("equipment-list");
+    var dst = document.getElementById("flyout-equipaje-content");
+    if (src && dst) dst.innerHTML = src.innerHTML;
+  }
+  function pos(){
+    var pop = document.getElementById("popover-preparativos");
+    if (!pop) return;
+    var r = pop.getBoundingClientRect();
+    flyout.style.top = r.top + "px";
+    flyout.style.left = (r.right + 8) + "px";
+  }
+  function open(){ pos(); flyout.style.display = "block"; populate(); }
+  function close(){ flyout.style.display = "none"; }
+  trigger.addEventListener("click", function(e){ e.stopPropagation(); flyout.style.display === "none" ? open() : close(); });
+  if (closeBtn) closeBtn.addEventListener("click", close);
+})();
+
+
+// Feature 9.2: Flyout Equipaje (patrón RUTAS, IIFE anónimo)
+(function(){
+  var trigger = document.getElementById("trigger-equipaje");
+  var flyout = document.getElementById("flyout-equipaje");
+  var closeBtn = document.getElementById("close-equipaje-flyout");
+  if (!trigger || !flyout) return;
+  function populate(){
+    var src = document.getElementById("equipment-list");
+    var dst = document.getElementById("flyout-equipaje-content");
+    if (src && dst) dst.innerHTML = src.innerHTML;
+  }
+  function pos(){
+    var pop = document.getElementById("popover-preparativos");
+    if (!pop) return;
+    var r = pop.getBoundingClientRect();
+    flyout.style.top = r.top + "px";
+    flyout.style.left = (r.right + 8) + "px";
+  }
+  function open(){ populate(); pos(); flyout.classList.remove("hidden"); }
+  function close(){ flyout.classList.add("hidden"); }
+  trigger.addEventListener("click", function(e){ e.stopPropagation(); flyout.classList.contains("hidden") ? open() : close(); });
+  if (closeBtn) closeBtn.addEventListener("click", close);
+})();
+
+
+// Feature 9.2: Flyout Mejor época (mueve el WRAPPER del canvas + texto)
+(function(){
+  var trigger = document.getElementById("trigger-clima");
+  var flyout = document.getElementById("flyout-clima");
+  var closeBtn = document.getElementById("close-clima-flyout");
+  if (!trigger || !flyout) return;
+  var moved = [];
+  function grab(id){ return document.getElementById(id); }
+  function open(){
+    var dst = document.getElementById("flyout-clima-content");
+    if (!dst) return;
+    var chartEl = grab("climate-chart");
+    var wrap = chartEl ? chartEl.parentElement : null;
+    var order = [grab("climate-loading"), grab("climate-error"), wrap, grab("climate-recommendation"), grab("climate-print")];
+    order.forEach(function(el){
+      if (el && el.parentElement !== dst) { moved.push({el: el, parent: el.parentElement, next: el.nextSibling}); dst.appendChild(el); }
+    });
+    if (typeof window.openClimateDrawer === "function") window.openClimateDrawer();
+    var drawer = grab("climate-drawer");
+    if (drawer) { drawer.classList.add("hidden"); document.body.classList.remove("drawer-open"); }
+    var pop = document.getElementById("popover-preparativos");
+    if (pop) { var r = pop.getBoundingClientRect(); flyout.style.top = r.top + "px"; flyout.style.left = (r.right + 8) + "px"; }
+    flyout.style.display = "block";
+  }
+  function close(){
+    moved.forEach(function(m){ if (m.parent) { if (m.next) m.parent.insertBefore(m.el, m.next); else m.parent.appendChild(m.el); } });
+    moved = [];
+    flyout.style.display = "none";
+  }
+  trigger.addEventListener("click", function(e){ e.stopPropagation(); flyout.style.display === "none" ? open() : close(); });
+  if (closeBtn) closeBtn.addEventListener("click", close);
+})();
+
+
+// Feature 9.2: Flyout Visados (patrón RUTAS, mueve nodos)
+(function(){
+  var trigger = document.getElementById("trigger-visa");
+  var flyout = document.getElementById("flyout-visa");
+  var closeBtn = document.getElementById("close-visa-flyout");
+  if (!trigger || !flyout) return;
+  var IDS = ["visa-disclaimer","visa-loading","visa-list","visa-error"];
+  var moved = [];
+  function grab(id){ return document.getElementById(id); }
+  function open(){
+    var dst = document.getElementById("flyout-visa-content");
+    if (!dst) return;
+    IDS.forEach(function(id){
+      var el = grab(id);
+      if (el) { moved.push({el: el, parent: el.parentElement, next: el.nextSibling}); dst.appendChild(el); }
+    });
+    if (typeof window.openVisaDrawer === "function") window.openVisaDrawer();
+    var drawer = grab("visa-drawer");
+    if (drawer) { drawer.classList.add("hidden"); document.body.classList.remove("drawer-open"); }
+    var pop = document.getElementById("popover-preparativos");
+    if (pop) { var r = pop.getBoundingClientRect(); flyout.style.top = r.top + "px"; flyout.style.left = (r.right + 8) + "px"; }
+    flyout.style.display = "block";
+  }
+  function close(){
+    moved.forEach(function(m){ if (m.parent) { if (m.next) m.parent.insertBefore(m.el, m.next); else m.parent.appendChild(m.el); } });
+    moved = [];
+    flyout.style.display = "none";
+  }
+  trigger.addEventListener("click", function(e){ e.stopPropagation(); flyout.style.display === "none" ? open() : close(); });
+  if (closeBtn) closeBtn.addEventListener("click", close);
 })();
 </script>
 
