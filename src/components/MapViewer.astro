@@ -2,6 +2,8 @@
 import 'leaflet/dist/leaflet.css';
 
 import 'maplibre-gl/dist/maplibre-gl.css';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/geist-mono';
 
 const { lang, layer_osm = 'OpenStreetMap', layer_cycle = 'Ciclorutas', layer_hike = 'Senderos', layer_cyclosm = 'CyclOSM', filterLabels = '{}', exportLabels = '{}' } = Astro.props;
 const labels = JSON.stringify({ osm: layer_osm, cycle: layer_cycle, hike: layer_hike, cyclosm: layer_cyclosm });
@@ -13,64 +15,19 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 ---
 
 <div data-sde-visor data-labels={labels} data-filters={filterLabels} data-export={exportLabels} class="relative w-full h-full">
+<div id="logo-card" class="fixed top-3 left-[150px] w-40 bg-[#f4f2ed] border border-[#e5e0d5] rounded-lg shadow-lg p-2 z-40 transition-opacity duration-200"><img src="/logo.png" alt="SportDharma Ecosystem" class="w-full h-auto" /></div>
   <aside id="side-panel" class="absolute left-0 top-0 bottom-0 w-80 bg-[#022c22]/95 backdrop-blur-md border-r border-emerald-400/30 z-20 flex flex-col overflow-hidden transition-transform duration-300"><div class="flex-1 overflow-y-auto">
 
         <div class="p-3 border-b border-emerald-400/30">
-            <div id="explore-panel">
-        <div class="mb-2">
-          <label class="font-mono text-emerald-400 text-[10px] uppercase tracking-wider block mb-1">{fl.difficulty}</label>
-          <div class="flex flex-wrap gap-1">
-            <button data-filter="difficulty" data-value="all" class={btnActive}>{fl.all}</button>
-            <button data-filter="difficulty" data-value="easy" class={btn}>{fl.easy}</button>
-            <button data-filter="difficulty" data-value="medium" class={btn}>{fl.medium}</button>
-            <button data-filter="difficulty" data-value="hard" class={btn}>{fl.hard}</button>
-          </div>
-        </div>
-        <div class="mb-2">
-          <label class="font-mono text-emerald-400 text-[10px] uppercase tracking-wider block mb-1">{fl.surface}</label>
-          <div class="flex flex-wrap gap-1">
-            <button data-filter="surface" data-value="all" class={btnActive}>{fl.all}</button>
-            <button data-filter="surface" data-value="paved" class={btn}>{fl.paved}</button>
-            <button data-filter="surface" data-value="unpaved" class={btn}>{fl.unpaved}</button>
-            <button data-filter="surface" data-value="mixed" class={btn}>{fl.mixed}</button>
-          </div>
-        </div>
-        <div class="mb-2">
-          <label class="font-mono text-emerald-400 text-[10px] uppercase tracking-wider block mb-1">{fl.distance}</label>
-          <div class="flex flex-wrap gap-1">
-            <button data-filter="distance" data-value="all" class={btnActive}>{fl.all}</button>
-            <button data-filter="distance" data-value="short" class={btn}>{fl.short}</button>
-            <button data-filter="distance" data-value="medium" class={btn}>{fl.medium_dist}</button>
-            <button data-filter="distance" data-value="long" class={btn}>{fl.long}</button>
-          </div>
-        </div>
-        <button id="clear-filters" class="w-full px-3 py-1.5 rounded bg-emerald-400/10 border border-emerald-400/30 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors">{fl.clear}</button>
-      </div>
-
-      <div id="planning-panel" class="relative">
-        <div class="flex gap-1 mb-2">
-          <button type="button" data-mode="car" class="mode-btn flex-1 p-1.5 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 hover:text-emerald-300 transition-colors" title="Coche">
-            <svg class="w-5 h-5 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/></svg>
-          </button>
-          <button type="button" data-mode="foot" class="mode-btn flex-1 p-1.5 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 hover:text-emerald-300 transition-colors" title="A pie">
-            <svg class="w-5 h-5 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M11 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M7 21l3 -4"/><path d="M16 21l-2 -4l-3 -3l1 -6"/><path d="M6 12l2 -3l4 -1l3 3l3 1"/></svg>
-          </button>
-          <button type="button" data-mode="bike" class="mode-btn flex-1 p-1.5 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-400 ring-2 ring-emerald-400 hover:text-emerald-300 transition-colors" title="Bicicleta">
-            <svg class="w-5 h-5 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 18a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M16 18a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M12 19v-4l-3 -3l5 -4l2 3h3"/><path d="M13.007 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg>
-          </button>
-          </div>
-        <!-- Sub-panel de perfiles de bici -->
-        <div id="bike-profiles" class="mb-2 p-2 rounded bg-emerald-950/20 border border-emerald-400/20">
-          <p class="font-mono text-emerald-400 text-[10px] uppercase tracking-wider mb-1">Perfil de bicicleta</p>
-          <div class="flex flex-wrap gap-1">
-            <button type="button" data-bike-profile="cycling-regular" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Ciclismo</button>
-            <button type="button" data-bike-profile="cycling-road" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Carrera</button>
-            <button type="button" data-bike-profile="cycling-mountain" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">MTB</button>
-            <button type="button" data-bike-profile="cycling-tour" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">Touring</button>
-            <button type="button" data-bike-profile="cycling-electric" class="bike-profile-btn flex-1 px-2 py-1 rounded bg-emerald-950/40 border border-emerald-400/20 text-emerald-400 font-mono text-[10px] hover:bg-emerald-400 hover:text-[#022c22] transition-colors">E-Bike</button>
-          </div>
-        </div>
-        <label class="font-mono text-[#00d4ff] text-[10px] uppercase tracking-wider block mb-0.5">Desde</label>
+            <div id="explore-panel" class="flex flex-col gap-1.5 items-start">
+  <div class="relative"><button type="button" class="dd-trigger flex w-32 items-center gap-1.5 px-2 py-1 rounded-lg bg-white border border-gray-200 hover:border-gray-300 transition-colors" aria-expanded="false"><svg class="w-4 h-4 text-gray-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h-3l-2 4-3-2-2 3M9 17h3l2-4 3 2h2"/></svg><span id="dd-bike-label" class="text-[11px] font-medium text-gray-800">Ciclismo</span><svg class="w-3.5 h-3.5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div id="dd-bike" class="dd-menu hidden fixed w-28 bg-[#f4f1ea] border border-[#e5e0d5] rounded-lg shadow-lg p-1 z-[100]"><button type="button" data-bike-profile="cycling-regular" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h-3l-2 4-3-2-2 3M9 17h3l2-4 3 2h2"/></svg><span>Ciclismo</span></button><button type="button" data-bike-profile="cycling-road" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 5h-3l-2 5-3-2-2 3M9 17h3l2-5 3 2h2M14 5c1 0 2 .5 2 1.5"/></svg><span>Carrera</span></button><button type="button" data-bike-profile="cycling-mountain" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h-3l-2 4-3-2-2 3M9 17h3l2-4 3 2h2M13 6v2m-1-1h2"/></svg><span>MTB</span></button><button type="button" data-bike-profile="cycling-tour" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h-3l-2 4-3-2-2 3M9 17h3l2-4 3 2h2"/><rect x="17" y="10" width="3" height="5" rx=".5"/></svg><span>Touring</span></button><button type="button" data-bike-profile="cycling-electric" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h-3l-2 4-3-2-2 3M9 17h3l2-4 3 2h2M12 10l1 2-1 2"/></svg><span>E-Bike</span></button></div></div>
+  <div class="relative"><button type="button" class="dd-trigger flex w-32 items-center gap-1.5 px-2 py-1 rounded-lg bg-white border border-gray-200 hover:border-gray-300 transition-colors" aria-expanded="false"><svg class="w-4 h-4 text-gray-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg><span id="dd-diff-label" class="text-[11px] font-medium text-gray-800">{fl.difficulty}</span><svg class="w-3.5 h-3.5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div id="dd-diff" class="dd-menu hidden fixed w-28 bg-[#f4f1ea] border border-[#e5e0d5] rounded-lg shadow-lg p-1 z-[100]"><button type="button" data-filter="difficulty" data-value="all" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">⚪</span><span>{fl.all}</span></button><button type="button" data-filter="difficulty" data-value="easy" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">🟢</span><span>{fl.easy}</span></button><button type="button" data-filter="difficulty" data-value="medium" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">🟡</span><span>{fl.medium}</span></button><button type="button" data-filter="difficulty" data-value="hard" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">🔴</span><span>{fl.hard}</span></button></div></div>
+  <div class="relative"><button type="button" class="dd-trigger flex w-32 items-center gap-1.5 px-2 py-1 rounded-lg bg-white border border-gray-200 hover:border-gray-300 transition-colors" aria-expanded="false"><svg class="w-4 h-4 text-gray-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M4 20V8l8-6 8 6v12"/></svg><span id="dd-surf-label" class="text-[11px] font-medium text-gray-800">{fl.surface}</span><svg class="w-3.5 h-3.5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div id="dd-surf" class="dd-menu hidden fixed w-28 bg-[#f4f1ea] border border-[#e5e0d5] rounded-lg shadow-lg p-1 z-[100]"><button type="button" data-filter="surface" data-value="all" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">⚪</span><span>{fl.all}</span></button><button type="button" data-filter="surface" data-value="paved" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">🛣️</span><span>{fl.paved}</span></button><button type="button" data-filter="surface" data-value="unpaved" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">🪨</span><span>{fl.unpaved}</span></button><button type="button" data-filter="surface" data-value="mixed" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">🔀</span><span>{fl.mixed}</span></button></div></div>
+  <div class="relative"><button type="button" class="dd-trigger flex w-32 items-center gap-1.5 px-2 py-1 rounded-lg bg-white border border-gray-200 hover:border-gray-300 transition-colors" aria-expanded="false"><svg class="w-4 h-4 text-gray-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 12l4-4m-4 4l4 4M21 12l-4-4m4 4l-4 4"/></svg><span id="dd-dist-label" class="text-[11px] font-medium text-gray-800">{fl.distance}</span><svg class="w-3.5 h-3.5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div id="dd-dist" class="dd-menu hidden fixed w-28 bg-[#f4f1ea] border border-[#e5e0d5] rounded-lg shadow-lg p-1 z-[100]"><button type="button" data-filter="distance" data-value="all" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">⚪</span><span>{fl.all}</span></button><button type="button" data-filter="distance" data-value="short" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">📏</span><span>{fl.short}</span></button><button type="button" data-filter="distance" data-value="medium" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">📐</span><span>{fl.medium_dist}</span></button><button type="button" data-filter="distance" data-value="long" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">🗺️</span><span>{fl.long}</span></button></div></div>
+  <button id="clear-filters" type="button" class="px-3 py-1 rounded-lg bg-gray-50 border border-gray-200 text-[11px] font-medium text-gray-700 hover:bg-gray-100 transition-colors">{fl.clear}</button>
+  <div class="hidden" id="legacy-filters"><button data-filter="difficulty" data-value="all" class="filter-btn"></button><button data-filter="difficulty" data-value="easy" class="filter-btn"></button><button data-filter="difficulty" data-value="medium" class="filter-btn"></button><button data-filter="difficulty" data-value="hard" class="filter-btn"></button><button data-filter="surface" data-value="all" class="filter-btn"></button><button data-filter="surface" data-value="paved" class="filter-btn"></button><button data-filter="surface" data-value="unpaved" class="filter-btn"></button><button data-filter="surface" data-value="mixed" class="filter-btn"></button><button data-filter="distance" data-value="all" class="filter-btn"></button><button data-filter="distance" data-value="short" class="filter-btn"></button><button data-filter="distance" data-value="medium" class="filter-btn"></button><button data-filter="distance" data-value="long" class="filter-btn"></button><button data-bike-profile="cycling-regular" class="bike-profile-btn"></button><button data-bike-profile="cycling-road" class="bike-profile-btn"></button><button data-bike-profile="cycling-mountain" class="bike-profile-btn"></button><button data-bike-profile="cycling-tour" class="bike-profile-btn"></button><button data-bike-profile="cycling-electric" class="bike-profile-btn"></button></div>
+</div>
+<label class="font-mono text-[#00d4ff] text-[10px] uppercase tracking-wider block mb-0.5">Desde</label>
         <div class="flex gap-1 items-center">
         <input id="from-input" type="text" class={inputCls} placeholder="Escribe y pulsa Enter" autocomplete="off" style="flex:1;min-width:0" />
         <button id="from-down" class="px-2 py-1 rounded bg-cyan-400/20 border border-cyan-400/40 text-cyan-300 font-mono text-xs hover:bg-cyan-400 hover:text-[#022c22] transition-colors shrink-0" title="Intercambiar con Parada 1">&#8595;</button>
@@ -711,6 +668,39 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 
 
 <style is:global>
+/* FASE-2-COMPLEMENTO */
+[data-sde-visor] label,[data-sde-visor] h2,[data-sde-visor] h3,[data-sde-visor] button,[data-sde-visor] p,[data-sde-visor] span:not(.font-mono){font-family:var(--font-ui)!important}
+[data-sde-visor] #route-stats,[data-sde-visor] #chart-summary,[data-sde-visor] #points-status,[data-sde-visor] #from-input,[data-sde-visor] #to-input,[data-sde-visor] #km-por-dia{font-family:var(--font-mono)!important;font-variant-numeric:tabular-nums}
+[data-sde-visor] .border-emerald-400\/30,[data-sde-visor] .border-emerald-400\/20,[data-sde-visor] .border-emerald-400\/40{border-color:#d1d5db!important}
+[data-sde-visor] .text-emerald-400\/70,[data-sde-visor] .text-emerald-400\/60,[data-sde-visor] .text-emerald-400\/50,[data-sde-visor] .text-emerald-400\/40{color:#6b7280!important}
+[data-sde-visor] .text-emerald-300,[data-sde-visor] .text-emerald-200{color:#111827!important}
+[data-sde-visor] .text-emerald-400{color:#374151!important}
+[data-sde-visor] .text-\[#00d4ff\],.text-\[#ef4444\]{color:#374151!important}
+[data-sde-visor] #side-panel input::placeholder{color:#9ca3af!important}
+[data-sde-visor] #side-panel .bg-emerald-950\/40,[data-sde-visor] #side-panel .bg-emerald-950\/60,[data-sde-visor] #side-panel .bg-emerald-950\/20{background:#fff!important}
+[data-sde-visor] #btn-etapas,[data-sde-visor] #edit-gpx-studio,[data-sde-visor] #add-stop,[data-sde-visor] #add-waypoint{background:#fff!important;border:1px solid #d1d5db!important;color:#374151!important;text-transform:none!important;font-weight:600!important;font-size:12px!important;box-shadow:none!important}
+[data-sde-visor] #btn-etapas:hover,[data-sde-visor] #edit-gpx-studio:hover,[data-sde-visor] #add-stop:hover,[data-sde-visor] #add-waypoint:hover{background:#f3f4f6!important;border-color:#9ca3af!important}
+[data-sde-visor] #calc-route{text-transform:none!important;font-size:13px!important}
+[data-sde-visor] .mode-btn{background:#fff!important;border:1px solid #d1d5db!important;color:#374151!important}
+[data-sde-visor] .mode-btn.active,[data-sde-visor] .mode-btn.ring-2{background:#111827!important;border-color:#111827!important;color:#fff!important}
+[data-sde-visor] #weather-panel,#poi-drawer,[data-sde-visor] .toolbar-menu,[data-sde-visor] [id^="flyout-"]{background:#f4f2ed!important;border-color:#e5e0d5!important;color:#1f2937!important;box-shadow:0 8px 32px rgba(0,0,0,.12)!important;backdrop-filter:none!important}
+[data-sde-visor] .panel-tab{background:#f4f2ed!important;border-color:#e5e0d5!important;color:#1f2937!important}
+[data-sde-visor] #elevation-panel{background:#f4f2ed!important;border-color:#e5e0d5!important}
+[data-sde-visor] #elevation-panel .text-emerald-400{color:#374151!important}
+
+:root{--font-ui:"Inter Variable",system-ui,sans-serif;--font-mono:"Geist Mono Variable",ui-monospace,monospace}
+[data-sde-visor]{font-family:var(--font-ui)}
+[data-sde-visor] .font-mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+[data-sde-visor] .text-\[9px\]{font-size:11px}
+[data-sde-visor] .text-\[10px\]{font-size:12px}
+[data-sde-visor] #side-panel{background:#f4f2ed!important;color:#1f2937!important;border-color:#e5e0d5!important;box-shadow:0 8px 32px rgba(0,0,0,.12)!important;backdrop-filter:none!important;font-family:var(--font-ui)!important}
+[data-sde-visor] #side-panel label,[data-sde-visor] #side-panel span,[data-sde-visor] #side-panel div{color:#1f2937!important}
+[data-sde-visor] #side-panel .text-emerald-400\/70,[data-sde-visor] #side-panel .text-emerald-400\/60,[data-sde-visor] #side-panel .text-emerald-400\/50,[data-sde-visor] #side-panel .text-emerald-400\/40,[data-sde-visor] #side-panel .text-emerald-300,[data-sde-visor] #side-panel .text-emerald-400{color:#6b7280!important}
+[data-sde-visor] #side-panel input{background:#fff!important;border:1px solid #d1d5db!important;border-radius:10px!important;color:#111827!important;font-family:var(--font-ui)!important}
+[data-sde-visor] #calc-route{background:#111827!important;color:#fff!important;border-color:#111827!important;box-shadow:none!important;font-weight:600}
+[data-sde-visor] #side-panel .filter-btn,[data-sde-visor] #side-panel .bike-profile-btn{border-radius:9999px!important;border-color:#d1d5db!important;background:#fff!important;color:#374151!important;box-shadow:none!important}
+[data-sde-visor] #side-panel .filter-btn.active,[data-sde-visor] #side-panel .bike-profile-btn.active,[data-sde-visor] #side-panel .border-emerald-400\/40.bg-emerald-400\/20{background:#111827!important;border-color:#111827!important;color:#fff!important}
+
   #chart-tab-btn, #poi-drawer-tab, #weather-panel-tab, #weather-panel-chevron { display: none !important; }
 </style>
 <script>
@@ -4663,6 +4653,17 @@ else initSupervivencia();
   
   // Exponer función para re-iniciar tutorial
   window.restartTutorial = startTutorial;
+})();
+// ddFlyoutInit
+(function(){
+  function positionMenu(t){const m=t.parentElement.querySelector('.dd-menu');if(!m)return;const r=t.getBoundingClientRect();m.style.left=(r.right+6)+'px';m.style.top=r.top+'px';}
+  document.querySelectorAll('.dd-trigger').forEach(t=>{t.addEventListener('click',e=>{e.stopPropagation();const m=t.parentElement.querySelector('.dd-menu');const was=m.classList.contains('hidden');document.querySelectorAll('.dd-menu').forEach(x=>x.classList.add('hidden'));if(was){positionMenu(t);m.classList.remove('hidden');}});});
+  document.addEventListener('click',()=>{document.querySelectorAll('.dd-menu').forEach(m=>m.classList.add('hidden'));const l=document.getElementById('logo-card');if(l){l.style.opacity='1';l.style.pointerEvents='auto';}});
+  document.querySelectorAll('.dd-menu').forEach(m=>m.addEventListener('click',e=>e.stopPropagation()));
+  document.querySelectorAll('.dd-option[data-filter]').forEach(b=>{b.addEventListener('click',()=>{const f=b.dataset.filter,v=b.dataset.value;const leg=document.querySelector(`#legacy-filters .filter-btn[data-filter="${f}"][data-value="${v}"]`);if(leg)leg.click();const map={difficulty:'diff',surface:'surf',distance:'dist'};const lab=document.getElementById('dd-'+map[f]+'-label');if(lab)lab.textContent=b.querySelector('span:last-child').textContent.trim();});});
+  document.querySelectorAll('.dd-option[data-bike-profile]').forEach(b=>{b.addEventListener('click',()=>{const leg=document.querySelector(`#legacy-filters .bike-profile-btn[data-bike-profile="${b.dataset.bikeProfile}"]`);if(leg)leg.click();const lab=document.getElementById('dd-bike-label');if(lab)lab.textContent=b.querySelector('span:last-child').textContent;});});
+  function updateLogoVisibility(){const logo=document.getElementById('logo-card');if(!logo)return;const anyOpen=Array.from(document.querySelectorAll('.dd-menu')).some(m=>!m.classList.contains('hidden'));logo.style.opacity=anyOpen?'0':'1';logo.style.pointerEvents=anyOpen?'none':'auto';}
+  document.querySelectorAll('.dd-trigger').forEach(t=>t.addEventListener('click',()=>setTimeout(updateLogoVisibility,10)));
 })();
 </script>
 
