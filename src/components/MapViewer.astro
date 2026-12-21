@@ -24,30 +24,35 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
   <div class="relative"><button type="button" class="dd-trigger flex w-32 items-center gap-1.5 px-2 py-1 rounded-lg bg-white border border-gray-200 hover:border-gray-300 transition-colors" aria-expanded="false"><svg class="w-4 h-4 text-gray-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg><span id="dd-diff-label" class="text-[11px] font-medium text-gray-800">{fl.difficulty}</span><svg class="w-3.5 h-3.5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div id="dd-diff" class="dd-menu hidden fixed w-28 bg-[#f4f1ea] border border-[#e5e0d5] rounded-lg shadow-lg p-1 z-[100]"><button type="button" data-filter="difficulty" data-value="all" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">⚪</span><span>{fl.all}</span></button><button type="button" data-filter="difficulty" data-value="easy" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">🟢</span><span>{fl.easy}</span></button><button type="button" data-filter="difficulty" data-value="medium" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">🟡</span><span>{fl.medium}</span></button><button type="button" data-filter="difficulty" data-value="hard" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">🔴</span><span>{fl.hard}</span></button></div></div>
   <div class="relative"><button type="button" class="dd-trigger flex w-32 items-center gap-1.5 px-2 py-1 rounded-lg bg-white border border-gray-200 hover:border-gray-300 transition-colors" aria-expanded="false"><svg class="w-4 h-4 text-gray-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M4 20V8l8-6 8 6v12"/></svg><span id="dd-surf-label" class="text-[11px] font-medium text-gray-800">{fl.surface}</span><svg class="w-3.5 h-3.5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div id="dd-surf" class="dd-menu hidden fixed w-28 bg-[#f4f1ea] border border-[#e5e0d5] rounded-lg shadow-lg p-1 z-[100]"><button type="button" data-filter="surface" data-value="all" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">⚪</span><span>{fl.all}</span></button><button type="button" data-filter="surface" data-value="paved" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">🛣️</span><span>{fl.paved}</span></button><button type="button" data-filter="surface" data-value="unpaved" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">🪨</span><span>{fl.unpaved}</span></button><button type="button" data-filter="surface" data-value="mixed" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">🔀</span><span>{fl.mixed}</span></button></div></div>
   <div class="relative"><button type="button" class="dd-trigger flex w-32 items-center gap-1.5 px-2 py-1 rounded-lg bg-white border border-gray-200 hover:border-gray-300 transition-colors" aria-expanded="false"><svg class="w-4 h-4 text-gray-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 12l4-4m-4 4l4 4M21 12l-4-4m4 4l-4 4"/></svg><span id="dd-dist-label" class="text-[11px] font-medium text-gray-800">{fl.distance}</span><svg class="w-3.5 h-3.5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div id="dd-dist" class="dd-menu hidden fixed w-28 bg-[#f4f1ea] border border-[#e5e0d5] rounded-lg shadow-lg p-1 z-[100]"><button type="button" data-filter="distance" data-value="all" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">⚪</span><span>{fl.all}</span></button><button type="button" data-filter="distance" data-value="short" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">📏</span><span>{fl.short}</span></button><button type="button" data-filter="distance" data-value="medium" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">📐</span><span>{fl.medium_dist}</span></button><button type="button" data-filter="distance" data-value="long" class="dd-option w-full flex items-center gap-2 px-2 py-1 rounded-md text-xs text-gray-700 hover:bg-[#ebe7dd]"><span class="w-4 text-center">🗺️</span><span>{fl.long}</span></button></div></div>
-  <button id="clear-filters" type="button" class="px-3 py-1 rounded-lg bg-gray-50 border border-gray-200 text-[11px] font-medium text-gray-700 hover:bg-gray-100 transition-colors">{fl.clear}</button>
   <div class="hidden" id="legacy-filters"><button data-filter="difficulty" data-value="all" class="filter-btn"></button><button data-filter="difficulty" data-value="easy" class="filter-btn"></button><button data-filter="difficulty" data-value="medium" class="filter-btn"></button><button data-filter="difficulty" data-value="hard" class="filter-btn"></button><button data-filter="surface" data-value="all" class="filter-btn"></button><button data-filter="surface" data-value="paved" class="filter-btn"></button><button data-filter="surface" data-value="unpaved" class="filter-btn"></button><button data-filter="surface" data-value="mixed" class="filter-btn"></button><button data-filter="distance" data-value="all" class="filter-btn"></button><button data-filter="distance" data-value="short" class="filter-btn"></button><button data-filter="distance" data-value="medium" class="filter-btn"></button><button data-filter="distance" data-value="long" class="filter-btn"></button><button data-bike-profile="cycling-regular" class="bike-profile-btn"></button><button data-bike-profile="cycling-road" class="bike-profile-btn"></button><button data-bike-profile="cycling-mountain" class="bike-profile-btn"></button><button data-bike-profile="cycling-tour" class="bike-profile-btn"></button><button data-bike-profile="cycling-electric" class="bike-profile-btn"></button></div>
 </div>
-<label class="font-mono text-[#00d4ff] text-[10px] uppercase tracking-wider block mb-0.5">Desde</label>
-        <div class="flex gap-1 items-center">
-        <input id="from-input" type="text" class={inputCls} placeholder="Escribe y pulsa Enter" autocomplete="off" style="flex:1;min-width:0" />
-        <button id="from-down" class="px-2 py-1 rounded bg-cyan-400/20 border border-cyan-400/40 text-cyan-300 font-mono text-xs hover:bg-cyan-400 hover:text-[#022c22] transition-colors shrink-0" title="Intercambiar con Parada 1">&#8595;</button>
-        <button id="from-remove" class="px-2 py-1 rounded bg-red-400/20 border border-red-400/40 text-red-300 font-mono text-xs hover:bg-red-400 hover:text-[#022c22] transition-colors shrink-0" title="Eliminar origen">&#215;</button>
+<div id="waypoints-list" class="space-y-2">
+  <div class="relative">
+    <div class="waypoint-row flex items-center gap-2 p-2 rounded-lg bg-white border border-gray-200">
+      <span class="badge w-6 h-6 rounded-full bg-[#111827] text-white text-xs font-bold flex items-center justify-center shrink-0">A</span>
+      <input id="from-input" type="text" placeholder="Punto A" class="flex-1 min-w-0 px-2 py-1 text-sm border-0 bg-transparent focus:outline-none" autocomplete="off" />
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="from-down" class="wp-move" title="Bajar">&#8595;</button>
+        <button id="from-remove" class="wp-del" title="Eliminar">&#10005;</button>
       </div>
-        <div id="from-suggest" class="hidden absolute left-0 right-0 mt-1 rounded border border-emerald-400/30 bg-[#022c22] max-h-24 overflow-y-auto z-10"></div>
-        <div id="waypoints-container"></div>
-        <button id="add-waypoint" class="w-full px-2 py-1 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-[10px] uppercase hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-1 flex items-center justify-center gap-1">
-          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-7-7h14"/></svg>
-          Agregar parada
-        </button>
-        <label class="font-mono text-[#ef4444] text-[10px] uppercase tracking-wider block mb-0.5">Hasta</label>
-        <div class="flex gap-1 items-center">
-        <input id="to-input" type="text" class={inputCls} placeholder="Escribe y pulsa Enter" autocomplete="off" style="flex:1;min-width:0" />
-        <button id="to-up" class="px-2 py-1 rounded bg-red-400/20 border border-red-400/40 text-red-300 font-mono text-xs hover:bg-red-400 hover:text-[#022c22] transition-colors shrink-0" title="Intercambiar con ultima Parada">&#8593;</button>
-        <button id="to-down" class="px-2 py-1 rounded bg-red-400/20 border border-red-400/40 text-red-300 font-mono text-xs hover:bg-red-400 hover:text-[#022c22] transition-colors shrink-0" title="Intercambiar con Parada 1">&#8595;</button>
-        <button id="to-remove" class="px-2 py-1 rounded bg-red-400/20 border border-red-400/40 text-red-300 font-mono text-xs hover:bg-red-400 hover:text-[#022c22] transition-colors shrink-0" title="Eliminar destino">&#215;</button>
+    </div>
+    <div id="from-suggest" class="hidden absolute left-0 right-0 top-full mt-1 rounded-lg border border-gray-200 bg-white max-h-24 overflow-y-auto z-20 shadow-lg"></div>
+  </div>
+  <div id="waypoints-container"></div>
+  <div class="relative">
+    <div class="waypoint-row flex items-center gap-2 p-2 rounded-lg bg-white border border-gray-200">
+      <span class="badge w-6 h-6 rounded-full bg-[#111827] text-white text-xs font-bold flex items-center justify-center shrink-0">B</span>
+      <input id="to-input" type="text" placeholder="Punto B" class="flex-1 min-w-0 px-2 py-1 text-sm border-0 bg-transparent focus:outline-none" autocomplete="off" />
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="to-up" class="wp-move" title="Subir">&#8593;</button>
+        <button id="to-remove" class="wp-del" title="Eliminar">&#10005;</button>
       </div>
-        <div id="to-suggest" class="hidden absolute left-0 right-0 mt-1 rounded border border-emerald-400/30 bg-[#022c22] max-h-24 overflow-y-auto z-10"></div>
-        <div id="points-status" class="font-mono text-emerald-400/70 text-[10px] mb-1">Origen: — | Destino: —</div>
+    </div>
+    <div id="to-suggest" class="hidden absolute left-0 right-0 top-full mt-1 rounded-lg border border-gray-200 bg-white max-h-24 overflow-y-auto z-20 shadow-lg"></div>
+  </div>
+  <button id="add-waypoint" type="button" class="w-full text-center text-xs text-gray-500 hover:text-gray-700 py-2">+ Agregar punto</button>
+</div>
+<div id="points-status" class="text-xs text-gray-500 text-center">Origen: — | Destino: —</div>
         <button id="calc-route" class="w-full px-3 py-1.5 rounded bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs uppercase tracking-wider hover:bg-emerald-400 hover:text-[#022c22] transition-colors mb-1">Calcular Ruta</button>
         <button id="edit-gpx-studio" class="w-full px-3 py-1.5 rounded bg-blue-400/20 border border-blue-400/40 text-blue-300 font-mono text-xs uppercase tracking-wider hover:bg-blue-400 hover:text-[#022c22] transition-colors mb-1 hidden">Editar en gpx.studio</button>
         <div id="route-stats" class="font-mono text-emerald-300 text-xs mb-1 p-1.5 bg-emerald-950/40 rounded border border-emerald-400/20">Distancia: 0 km | Ascenso: 0 m</div>
@@ -668,6 +673,20 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 
 
 <style is:global>
+[data-sde-visor] #from-suggest,[data-sde-visor] #to-suggest{z-index:50!important;pointer-events:auto!important}
+[data-sde-visor] #from-suggest:not(.hidden),[data-sde-visor] #to-suggest:not(.hidden){display:block!important}
+[data-sde-visor] #add-waypoint{pointer-events:auto!important;z-index:10!important;cursor:pointer!important}
+
+[data-sde-visor] .waypoint-row{font-family:var(--font-ui)}
+[data-sde-visor] .badge{font-family:var(--font-ui)}
+[data-sde-visor] .wp-move,[data-sde-visor] .wp-del{background:transparent;border:none;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:6px;font-size:13px;cursor:pointer}
+[data-sde-visor] .wp-move{color:#6b7280}
+[data-sde-visor] .wp-move:hover{background:#f3f4f6;color:#111827}
+[data-sde-visor] .wp-del{color:#dc2626}
+[data-sde-visor] .wp-del:hover{background:#fee2e2}
+[data-sde-visor] #add-waypoint{background:transparent;border:none;font-weight:400;font-size:12px;text-transform:none;box-shadow:none}
+[data-sde-visor] #add-waypoint:hover{background:#f9fafb}
+
 /* FASE-2-COMPLEMENTO */
 [data-sde-visor] label,[data-sde-visor] h2,[data-sde-visor] h3,[data-sde-visor] button,[data-sde-visor] p,[data-sde-visor] span:not(.font-mono){font-family:var(--font-ui)!important}
 [data-sde-visor] #route-stats,[data-sde-visor] #chart-summary,[data-sde-visor] #points-status,[data-sde-visor] #from-input,[data-sde-visor] #to-input,[data-sde-visor] #km-por-dia{font-family:var(--font-mono)!important;font-variant-numeric:tabular-nums}
@@ -2646,7 +2665,7 @@ const calculateRoute = async () => {
       });
     });
 
-    document.getElementById('clear-filters').addEventListener('click', () => {
+    document.getElementById('clear-filters')?.addEventListener('click', () => {
       filters.difficulty = 'all'; filters.surface = 'all'; filters.distance = 'all';
       document.querySelectorAll('.filter-btn').forEach(b => { if (b.dataset.value === 'all') { b.classList.remove('bg-emerald-950/40','border-emerald-400/20'); b.classList.add('bg-emerald-400/20','border-emerald-400/40'); } else { b.classList.remove('bg-emerald-400/20','border-emerald-400/40'); b.classList.add('bg-emerald-950/40','border-emerald-400/20'); } });
       applyFilters();
@@ -4664,6 +4683,39 @@ else initSupervivencia();
   document.querySelectorAll('.dd-option[data-bike-profile]').forEach(b=>{b.addEventListener('click',()=>{const leg=document.querySelector(`#legacy-filters .bike-profile-btn[data-bike-profile="${b.dataset.bikeProfile}"]`);if(leg)leg.click();const lab=document.getElementById('dd-bike-label');if(lab)lab.textContent=b.querySelector('span:last-child').textContent;});});
   function updateLogoVisibility(){const logo=document.getElementById('logo-card');if(!logo)return;const anyOpen=Array.from(document.querySelectorAll('.dd-menu')).some(m=>!m.classList.contains('hidden'));logo.style.opacity=anyOpen?'0':'1';logo.style.pointerEvents=anyOpen?'none':'auto';}
   document.querySelectorAll('.dd-trigger').forEach(t=>t.addEventListener('click',()=>setTimeout(updateLogoVisibility,10)));
+})();
+(function(){
+  function attachWaypointControls(){
+    var rows = document.querySelectorAll('#waypoints-container .waypoint-row');
+    rows.forEach(function(row, idx){
+      if (row.dataset.attached) return; row.dataset.attached = '1';
+      var up = row.querySelector('.wp-up'), dn = row.querySelector('.wp-down');
+      if (up) up.addEventListener('click', function(){ if (typeof swapAt==='function') swapAt(idx+1, idx); });
+      if (dn) dn.addEventListener('click', function(){ if (typeof swapAt==='function') swapAt(idx+1, idx+2); });
+    });
+  }
+  var cont = document.getElementById('waypoints-container');
+  if (cont) { new MutationObserver(attachWaypointControls).observe(cont, {childList:true, subtree:true}); attachWaypointControls(); }
+})();
+// Fix: re-atachar wireSearch y add-waypoint si se perdieron
+(function(){
+  var fromInput = document.getElementById('from-input');
+  var toInput = document.getElementById('to-input');
+  var addBtn = document.getElementById('add-waypoint');
+  console.log('Waypoints fix: fromInput=' + !!fromInput + ', toInput=' + !!toInput + ', addBtn=' + !!addBtn);
+  if (fromInput && typeof wireSearch === 'function') {
+    wireSearch('from-input', 'from-suggest', 'from');
+  }
+  if (toInput && typeof wireSearch === 'function') {
+    wireSearch('to-input', 'to-suggest', 'to');
+  }
+  if (addBtn && !addBtn.dataset.reattached) {
+    addBtn.dataset.reattached = '1';
+    addBtn.addEventListener('click', function(){
+      console.log('Add waypoint clicked');
+      if (typeof addWaypoint === 'function') addWaypoint();
+    });
+  }
 })();
 </script>
 
