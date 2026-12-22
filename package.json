@@ -29,7 +29,9 @@
     "leaflet-overpass-layer": "^2.9.0",
     "leaflet-routing-machine": "^3.2.12",
     "maplibre-gl": "^6.22.0",
+    "osm-pbf-parser": "^2.3.0",
     "tailwindcss": "^4.3.3",
+    "through2": "^5.0.14",
     "vite-plugin-pwa": "^2.0.0",
     "web-push": "^3.6.7"
   },
