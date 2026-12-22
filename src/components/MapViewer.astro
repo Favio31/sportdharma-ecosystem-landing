@@ -3323,7 +3323,7 @@ document.getElementById('to-remove')?.addEventListener('click', () => {
       makeMarker(e.latlng, '#E8530E', `Punto ${waypoints.length}`);
     });
 
-        document.getElementById('export-gpx').addEventListener('click', () => {
+        document.getElementById('export-gpx')?.addEventListener('click', () => {
       if (plannedCoords.length > 0) { downloadGPX(geoJSONtoGPX(plannedCoords, 'SportDharma Plan'), `sportdharma-plan-${Date.now()}.gpx`); }
       else if (routeCoords && routeCoords.length > 0) { downloadGPX(geoJSONtoGPX(routeCoords, 'SportDharma Import'), `sportdharma-import-${Date.now()}.gpx`); }
       else if (filteredFeatures.length > 0) {
@@ -3333,7 +3333,7 @@ document.getElementById('to-remove')?.addEventListener('click', () => {
       } else { alert('No hay ruta para exportar. Calculá o importá una ruta.'); }
     });
 
-    document.getElementById('share-gpx').addEventListener('click', () => {
+    document.getElementById('share-gpx')?.addEventListener('click', () => {
       if (plannedCoords.length > 0) { shareGPX(geoJSONtoGPX(plannedCoords, 'SportDharma Plan'), `sportdharma-plan-${Date.now()}.gpx`); }
       else if (routeCoords && routeCoords.length > 0) { shareGPX(geoJSONtoGPX(routeCoords, 'SportDharma Import'), `sportdharma-import-${Date.now()}.gpx`); }
       else if (filteredFeatures.length > 0) {
