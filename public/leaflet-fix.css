@@ -1,0 +1,10 @@
+.leaflet-control-layers{background:#4a3c2e!important;border:1px solid #3d3126!important;color:#fff!important;box-shadow:none!important;backdrop-filter:none!important;position:fixed!important;top:auto!important;bottom:76px!important;right:10px!important;margin:0!important;padding:0!important;z-index:1000!important}
+.leaflet-control-layers-toggle{width:36px!important;height:36px!important;background:#4a3c2e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 3 3 8l9 5 9-5z'/%3E%3Cpath d='m3 12 9 5 9-5M3 16l9 5 9-5'/%3E%3C/svg%3E") center/22px no-repeat!important;border:1px solid #3d3126!important;border-radius:.5rem!important}
+.leaflet-control-layers-toggle img,.leaflet-control-layers-toggle svg{display:none!important}
+.leaflet-control-layers-list,.leaflet-control-layers-expanded{background:#4a3c2e!important;color:#fff!important}
+.leaflet-control-layers-list label,.leaflet-control-layers-list span{color:#fff!important}
+.leaflet-control-layers-list input[type=radio],.leaflet-control-layers-list input[type=checkbox]{accent-color:#fff!important}
+#btn-restart-tutorial{background:#4a3c2e!important;border:1px solid #3d3126!important;color:#fff!important;box-shadow:none!important;animation:none!important;width:36px!important;height:36px!important;border-radius:.5rem!important;position:fixed!important;bottom:40px!important;right:10px!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
+#btn-restart-tutorial svg{width:20px!important;height:20px!important;stroke:#fff!important;fill:none!important}
+#btn-restart-tutorial::before,#btn-restart-tutorial::after{animation:none!important;box-shadow:none!important;content:none!important}
+.leaflet-control-attribution,.leaflet-control-attribution a{background:#4a3c2e!important;color:#e8e0d5!important}

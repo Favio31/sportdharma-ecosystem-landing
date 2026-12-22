@@ -854,6 +854,91 @@ body{background:#f4f2ed!important}
 
 [data-sde-visor] button[title*="info"],[data-sde-visor] button[title*="Info"],[data-sde-visor] .info-circle,[data-sde-visor] .info-icon,[data-sde-visor] .info-button{background:#4a3c2e!important;color:#fff!important;border-color:#3d3126!important;box-shadow:none!important}
 [data-sde-visor] button[title*="info"]::before,[data-sde-visor] button[title*="info"]::after,[data-sde-visor] .info-circle::before,[data-sde-visor] .info-circle::after{box-shadow:none!important;border-color:#3d3126!important;background:transparent!important}
+/* capas-blanco-definitivo */
+html body .leaflet-container .leaflet-control-layers a.leaflet-control-layers-toggle {
+  width:36px!important; height:36px!important;
+  background:#4a3c2e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 3 3 8l9 5 9-5z'/%3E%3Cpath d='m3 12 9 5 9-5M3 16l9 5 9-5'/%3E%3C/svg%3E") center/22px no-repeat!important;
+  border:1px solid #3d3126!important; border-radius:.5rem!important;
+}
+html body .leaflet-container .leaflet-control-layers a.leaflet-control-layers-toggle img,
+html body .leaflet-container .leaflet-control-layers a.leaflet-control-layers-toggle svg {
+  display:block!important; filter:none!important;
+}
+html body .leaflet-container .leaflet-control-layers a.leaflet-control-layers-toggle::before,
+html body .leaflet-container .leaflet-control-layers a.leaflet-control-layers-toggle::after,
+html body .leaflet-container .leaflet-control-layers::before,
+html body .leaflet-container .leaflet-control-layers::after,
+html body .leaflet-container .leaflet-control-layers .leaflet-control-layers-list::before,
+html body .leaflet-container .leaflet-control-layers .leaflet-control-layers-list::after {
+  content:none!important; display:none!important; box-shadow:none!important;
+}
+html body .leaflet-container div.leaflet-control-layers.leaflet-control-layers-expanded,
+html body .leaflet-container .leaflet-control-layers .leaflet-control-layers-list {
+  background:#4a3c2e!important; color:#fff!important; border:1px solid #3d3126!important;
+}
+html body .leaflet-container .leaflet-control-layers .leaflet-control-layers-list label,
+html body .leaflet-container .leaflet-control-layers .leaflet-control-layers-list span {
+  color:#fff!important;
+}
+html body .leaflet-container .leaflet-control-attribution {
+  background:transparent!important;
+}
+/* atribucion-sin-fondo */
+html body .leaflet-container .leaflet-control-attribution{background:transparent!important}
+/* atribucion-marron-completa */
+html body .leaflet-container .leaflet-control-attribution,
+html body .leaflet-container .leaflet-control-attribution a{
+  background:#4a3c2e!important;color:#e8e0d5!important;
+}
+/* separar-capas-i */
+html body .leaflet-container .leaflet-bottom .leaflet-control-layers{margin-bottom:52px!important}
+
+/* simetria-botones */
+html body .leaflet-container .leaflet-bottom .leaflet-control-layers{margin-bottom:52px!important}
+html body .leaflet-container .leaflet-control-locate{margin-bottom:52px!important}
+/* capas-nuclear */
+html body .leaflet-container .leaflet-control-layers{background:#4a3c2e!important;color:#fff!important;border:1px solid #3d3126!important;box-shadow:none!important}
+html body .leaflet-container .leaflet-control-layers::before,
+html body .leaflet-container .leaflet-control-layers::after,
+html body .leaflet-container .leaflet-control-layers a.leaflet-control-layers-toggle::before,
+html body .leaflet-container .leaflet-control-layers a.leaflet-control-layers-toggle::after,
+html body .leaflet-container .leaflet-control-layers .leaflet-control-layers-list::before,
+html body .leaflet-container .leaflet-control-layers .leaflet-control-layers-list::after,
+html body .leaflet-container .leaflet-control-layers .leaflet-control-layers-base::before,
+html body .leaflet-container .leaflet-control-layers .leaflet-control-layers-base::after,
+html body .leaflet-container .leaflet-control-layers .leaflet-control-layers-overlays::before,
+html body .leaflet-container .leaflet-control-layers .leaflet-control-layers-overlays::after{content:none!important;display:none!important;box-shadow:none!important}
+html body .leaflet-container .leaflet-control-layers *{color:#fff!important;box-shadow:none!important;border-color:#3d3126!important}
+html body .leaflet-container .leaflet-control-layers a.leaflet-control-layers-toggle{background:#4a3c2e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 3 3 8l9 5 9-5z'/%3E%3Cpath d='m3 12 9 5 9-5M3 16l9 5 9-5'/%3E%3C/svg%3E") center/22px no-repeat!important;border:1px solid #3d3126!important;border-radius:.5rem!important;width:36px!important;height:36px!important}
+/* i-blanco-nuclear */
+html body .leaflet-container .leaflet-control-layers::before,
+html body .leaflet-container .leaflet-control-layers::after,
+html body .leaflet-container .leaflet-control-layers .leaflet-control-layers-list::before,
+html body .leaflet-container .leaflet-control-layers .leaflet-control-layers-list::after,
+html body .leaflet-container .leaflet-control-attribution::before,
+html body .leaflet-container .leaflet-control-attribution::after{
+  border-color:#3d3126!important; box-shadow:none!important; color:#fff!important; background:#4a3c2e!important;
+}
+html body .leaflet-container .leaflet-control-layers::before svg,
+html body .leaflet-container .leaflet-control-layers::after svg,
+html body .leaflet-container .leaflet-control-attribution::before svg,
+html body .leaflet-container .leaflet-control-attribution::after svg{
+  stroke:#fff!important; fill:#fff!important;
+}
+/* i-marron-simetrico */
+html body .leaflet-container .leaflet-control-layers::before,
+html body .leaflet-container .leaflet-control-layers::after,
+html body .leaflet-container .leaflet-control-layers a.leaflet-control-layers-toggle::before,
+html body .leaflet-container .leaflet-control-layers a.leaflet-control-layers-toggle::after{
+  border-color:#3d3126!important; box-shadow:none!important; color:#fff!important;
+}
+html body .leaflet-container .leaflet-control-layers .leaflet-control-layers-toggle{
+  border-color:#3d3126!important; box-shadow:none!important;
+}
+/* simetria-i-capas */
+html body .leaflet-container .leaflet-control-locate{margin-bottom:10px!important}
+/* ocultar-ubicacion-original */
+html body .leaflet-container .leaflet-control-locate{display:none!important}
 </style>
 <script>
   
@@ -954,8 +1039,8 @@ const MAKI_SVGS = {
       options: { position: 'bottomleft' },
       onAdd: () => {
         const btn = L.DomUtil.create('button', 'leaflet-control-locate');
-        btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
-        btn.style.cssText = 'width:34px;height:34px;background:rgba(2,44,34,.95);border:1px solid rgba(16,185,129,.4);border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 12px rgba(16,185,129,.15);';
+        btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
+        btn.style.cssText = 'width:36px;height:36px;background:#4a3c2e;border:1px solid #3d3126;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:none;';
         btn.title = 'Mi ubicación';
         btn.addEventListener('click', () => {
           if (!navigator.geolocation) { alert('Geolocalización no disponible'); return; }
@@ -4971,23 +5056,7 @@ else initSupervivencia();
   margin-top: 0 !important;
   margin-right: 0 !important;
 }
-.leaflet-control-layers-toggle {
-  background-color: rgba(74, 60, 46, 0.95) !important;
-  border: 1px solid rgba(52, 211, 153, 0.3) !important;
-  border-radius: 0.5rem !important;
-  width: 36px !important;
-  height: 36px !important;
-}
-.leaflet-control-layers-toggle::after {
-  content: '▾';
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  color: #6ee7b7;
-  font-size: 18px;
-}
-.leaflet-control-layers-toggle img,
-.leaflet-control-layers-toggle svg { display: none !important; }
+
 .leaflet-control-layers-list {
   background: transparent !important;
   color: #6ee7b7 !important;
@@ -5096,3 +5165,21 @@ else initSupervivencia();
     </div>
   </div>
 </div>
+
+<link rel="stylesheet" href="/leaflet-fix.css">
+
+<script>
+  // Modificar botón de ubicación: verde → marrón
+  setTimeout(() => {
+    const locateBtn = document.querySelector('.leaflet-control-locate');
+    if (locateBtn) {
+      locateBtn.style.background = '#4a3c2e';
+      locateBtn.style.border = '1px solid #3d3126';
+      locateBtn.style.boxShadow = 'none';
+      const svg = locateBtn.querySelector('svg');
+      if (svg) {
+        svg.setAttribute('stroke', '#ffffff');
+      }
+    }
+  }, 1000);
+</script>
