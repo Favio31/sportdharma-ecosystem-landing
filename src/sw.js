@@ -1,8 +1,9 @@
 import { precacheAndRoute, cleanupOutdatedCaches } from 'workbox-precaching';
-import { registerRoute, NavigationRoute } from 'workbox-routing';
+import { registerRoute } from 'workbox-routing';
 import { CacheFirst, NetworkFirst, StaleWhileRevalidate, NetworkOnly } from 'workbox-strategies';
 import { CacheableResponsePlugin } from 'workbox-cacheable-response';
 import { ExpirationPlugin } from 'workbox-expiration';
+import { clientsClaim } from 'workbox-core';
 
 // Precache de assets de build (inyectado automáticamente)
 precacheAndRoute(self.__WB_MANIFEST);
@@ -10,12 +11,16 @@ precacheAndRoute(self.__WB_MANIFEST);
 // Limpieza de cachés outdated
 cleanupOutdatedCaches();
 
-// Navegación offline (fallback a index.html)
+// Navegación offline (NetworkFirst para HTML)
 registerRoute(
-  new NavigationRoute(
-    createHandlerBoundToURL('/index.html'),
-    { denylist: [/^\/api/] }
-  )
+  ({ request }) => request.mode === 'navigate',
+  new NetworkFirst({
+    cacheName: 'pages',
+    plugins: [
+      new CacheableResponsePlugin({ statuses: [0, 200] }),
+      new ExpirationPlugin({ maxEntries: 50, maxAgeSeconds: 7 * 24 * 60 * 60 })
+    ]
+  })
 );
 
 // 1. Teselas de mapa (CacheFirst, 500 tiles, 30 días)
@@ -83,3 +88,8 @@ registerRoute(
     ]
   })
 );
+
+// Activación inmediata
+self.addEventListener('activate', (event) => {
+  event.waitUntil(clientsClaim());
+});

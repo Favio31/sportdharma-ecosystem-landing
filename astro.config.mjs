@@ -27,7 +27,11 @@ export default defineConfig({
     plugins: [
       tailwindcss(),
       VitePWA({
-          devOptions: { enabled: false },
+        strategies: 'injectManifest',
+        srcDir: 'src/',
+        filename: 'sw.js',
+        experimental: { directoryAndTrailingSlashHandler: true },
+          devOptions: { enabled: true },
         registerType: 'autoUpdate',
         manifest: {
           name: 'SportDharma Ecosystem',
