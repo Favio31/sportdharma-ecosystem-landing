@@ -2981,8 +2981,8 @@ const calculateRoute = async () => {
       applyFilters();
     });
 
-        document.getElementById('clear-route').addEventListener('click', clearRoute);
-    document.getElementById('calc-route').addEventListener('click', calculateRoute);
+        document.getElementById('clear-route')?.addEventListener('click', clearRoute);
+    document.getElementById('calc-route')?.addEventListener('click', calculateRoute);
     (function(){
       const card = document.getElementById('poi-card');
       const tab = document.getElementById('poi-drawer-tab');
@@ -3206,7 +3206,7 @@ const calculateRoute = async () => {
         if (kind === 'from') debFrom = t; else debTo = t;
       });
   };
-    document.getElementById('hide-panel').addEventListener('click', () => {
+    document.getElementById('hide-panel')?.addEventListener('click', () => {
       const panel = document.getElementById('side-panel');
       const mapContainer = document.getElementById('map');
       const btn = document.getElementById('hide-panel');
@@ -3220,8 +3220,8 @@ const calculateRoute = async () => {
     wireSearch('from-input', 'from-suggest', 'from');
 
 // Botones DESDE
-document.getElementById('from-down').addEventListener('click', () => { swapAt(0, waypoints.length + 1); });
-document.getElementById('from-remove').addEventListener('click', () => {
+document.getElementById('from-down')?.addEventListener('click', () => { swapAt(0, waypoints.length + 1); });
+document.getElementById('from-remove')?.addEventListener('click', () => {
   origin = null;
   document.getElementById('from-input').value = '';
   renderAllMarkers();
@@ -3231,11 +3231,11 @@ document.getElementById('from-remove').addEventListener('click', () => {
     wireSearch('to-input', 'to-suggest', 'to');
 
 // Botones HASTA
-document.getElementById('to-up').addEventListener('click', () => { swapAt(waypoints.length + 1, 0); });
+document.getElementById('to-up')?.addEventListener('click', () => { swapAt(waypoints.length + 1, 0); });
 
-      document.getElementById('to-down').addEventListener('click', () => { swapAt(waypoints.length + 1, 1); });
+      document.getElementById('to-down')?.addEventListener('click', () => { swapAt(waypoints.length + 1, 1); });
 
-document.getElementById('to-remove').addEventListener('click', () => {
+document.getElementById('to-remove')?.addEventListener('click', () => {
   destination = null;
   document.getElementById('to-input').value = '';
   renderAllMarkers();
