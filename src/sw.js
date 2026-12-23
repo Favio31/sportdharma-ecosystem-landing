@@ -14,7 +14,7 @@ cleanupOutdatedCaches();
 // Navegación offline (NetworkFirst para HTML)
 registerRoute(
   ({ request }) => request.mode === 'navigate',
-  new NetworkFirst({
+  new StaleWhileRevalidate({
     cacheName: 'pages',
     plugins: [
       new CacheableResponsePlugin({ statuses: [0, 200] }),
