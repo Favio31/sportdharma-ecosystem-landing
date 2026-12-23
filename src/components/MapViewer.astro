@@ -9,9 +9,9 @@ const { lang, layer_osm = 'OpenStreetMap', layer_cycle = 'Ciclorutas', layer_hik
 const labels = JSON.stringify({ osm: layer_osm, cycle: layer_cycle, hike: layer_hike, cyclosm: layer_cyclosm });
 const fl = JSON.parse(filterLabels);
 const ex = JSON.parse(exportLabels);
-const btn = 'filter-btn px-2 py-1 rounded bg-white border border-slate-200 text-emerald-300 font-mono text-xs hover:bg-slate-100 transition-colors';
-const btnActive = 'filter-btn px-2 py-1 rounded bg-slate-100 border border-slate-300 text-emerald-300 font-mono text-xs hover:bg-slate-100 transition-colors';
-const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emerald-400/30 text-emerald-200 font-mono text-xs mb-1 placeholder:text-emerald-400/40 focus:outline-none focus:border-emerald-400';
+const btn = 'filter-btn px-2 py-1 rounded bg-white border border-slate-200 text-slate-900 font-mono text-xs hover:bg-slate-100 transition-colors';
+const btnActive = 'filter-btn px-2 py-1 rounded bg-slate-100 border border-slate-300 text-slate-900 font-mono text-xs hover:bg-slate-100 transition-colors';
+const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emerald-400/30 text-slate-900 font-mono text-xs mb-1 placeholder:text-slate-700/40 focus:outline-none focus:border-emerald-400';
 ---
 
 <div data-sde-visor data-labels={labels} data-filters={filterLabels} data-export={exportLabels} class="relative w-full h-full">
@@ -74,12 +74,12 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
           </button>
         </div>
         <div id="etapas-panel" class="hidden mb-2">
-          <h3 class="text-xs font-mono text-emerald-300 mb-1">Etapas:</h3>
+          <h3 class="text-xs font-mono text-slate-900 mb-1">Etapas:</h3>
           <div id="etapas-lista" class="space-y-1"></div>
         </div>
-        <button id="clear-route" class="w-full px-3 py-1.5 rounded bg-red-400/10 border border-red-400/30 text-red-300 font-mono text-xs uppercase tracking-wider hover:bg-red-400 hover:text-[#022c22] transition-colors mb-1">Limpiar Ruta</button>
+        <button id="clear-route" class="w-full px-3 py-1.5 rounded bg-red-400/10 border border-red-400/30 text-white font-mono text-xs uppercase tracking-wider hover:bg-red-400 hover:text-[#022c22] transition-colors mb-1">Limpiar Ruta</button>
         <div id="etapas-panel" class="hidden mb-2">
-          <h3 class="text-xs font-mono text-emerald-300 mb-1">Etapas:</h3>
+          <h3 class="text-xs font-mono text-slate-900 mb-1">Etapas:</h3>
           <div id="etapas-lista" class="space-y-1"></div>
         </div>
         <div id="bike-profile-widget" class="mt-2 p-2 rounded bg-emerald-950/30 border border-emerald-400/20 flex items-center justify-between">
@@ -101,13 +101,13 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     <!-- Gráfico de elevación grande centrado -->
     <div id="elevation-chart-container" class="fixed bottom-4 left-4 right-4 md:left-[380px] md:right-[80px] z-30 bg-[#f4f2ed] backdrop-blur-md border border-emerald-400/30 rounded-lg shadow-[0_0_35px_rgba(16,185,129,0.3)] p-2 transition-all duration-300">
       <!-- Pestaña para colapsar gráfico -->
-      <button id="chart-tab-btn" class="absolute -top-10 left-1/2 -translate-x-1/2 w-6 h-10 rounded-t-md bg-[#f4f2ed] border border-b-0 border-emerald-400/30 text-emerald-400 hover:bg-slate-100 transition-colors flex items-center justify-center shadow-lg" title="Colapsar gráfico">
+      <button id="chart-tab-btn" class="absolute -top-10 left-1/2 -translate-x-1/2 w-6 h-10 rounded-t-md bg-[#f4f2ed] border border-b-0 border-emerald-400/30 text-slate-700 hover:bg-slate-100 transition-colors flex items-center justify-center shadow-lg" title="Colapsar gráfico">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9l-7 7-7-7"/></svg>
       </button>
       <div class="flex items-center justify-between mb-1">
         <div class="flex items-center gap-3 min-w-0">
           <span class="font-mono text-slate-700 text-[10px] uppercase tracking-wider whitespace-nowrap">Perfil de elevacion</span>
-          <span id="chart-summary" class="font-mono text-emerald-300 text-[10px] truncate"></span>
+          <span id="chart-summary" class="font-mono text-slate-900 text-[10px] truncate"></span>
         </div>
         <button id="chart-collapse-btn" class="text-slate-500 hover:text-slate-700 transition-transform duration-300 shrink-0" title="Colapsar grafico">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -233,7 +233,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     <div id="flyout-comparar" popover="manual" class="flyout-menu p-3 rounded-lg bg-[#f4f2ed] backdrop-blur-md border border-emerald-400/30 shadow-[0_0_35px_rgba(16,185,129,0.4)] min-w-[280px] max-w-[320px] max-h-[400px] overflow-y-auto">
       <p id="flyout-comparar-status" class="text-slate-600 font-mono text-[10px] mb-2">Seleccioná 2-3 rutas para comparar</p>
       <ul id="flyout-comparar-list" class="space-y-1"></ul>
-      <button type="button" id="btn-comparar-ahora" class="w-full mt-2 px-3 py-2 rounded bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-400/30 text-emerald-300 font-mono text-xs uppercase transition-colors hidden">⚖️ Comparar seleccionadas</button>
+      <button type="button" id="btn-comparar-ahora" class="w-full mt-2 px-3 py-2 rounded bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-400/30 text-slate-900 font-mono text-xs uppercase transition-colors hidden">⚖️ Comparar seleccionadas</button>
     </div>
 
     
@@ -472,8 +472,8 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       <div id="equipment-list" class="space-y-3"></div>
       <div class="flex gap-2 mt-4 pt-4 border-t border-emerald-400/30">
       <button id="climate-print" onclick="window.printClimateChart()" class="flex-1 px-3 py-2 rounded bg-slate-100 border border-slate-300 text-slate-900 font-mono text-xs uppercase tracking-wider hover:bg-slate-100 transition-colors">📄 PDF</button>
-        <button id="equipment-print" class="flex-1 px-3 py-2 rounded bg-slate-100 border border-slate-300 text-emerald-300 font-mono text-xs uppercase hover:bg-slate-100 transition-colors">📄 PDF</button>
-        <button id="equipment-reset" class="flex-1 px-3 py-2 rounded bg-red-400/20 border border-red-400/40 text-red-300 font-mono text-xs uppercase hover:bg-red-400 hover:text-[#022c22] transition-colors">🔄 Reset</button>
+        <button id="equipment-print" class="flex-1 px-3 py-2 rounded bg-slate-100 border border-slate-300 text-slate-900 font-mono text-xs uppercase hover:bg-slate-100 transition-colors">📄 PDF</button>
+        <button id="equipment-reset" class="flex-1 px-3 py-2 rounded bg-red-400/20 border border-red-400/40 text-white font-mono text-xs uppercase hover:bg-red-400 hover:text-[#022c22] transition-colors">🔄 Reset</button>
       </div>
     </div>
 
@@ -490,7 +490,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       </button>
     </div>
     <div class="p-4">
-      <div id="climate-recommendation" class="font-mono text-emerald-300 text-sm mb-4 p-3 bg-white rounded border border-slate-200 hidden"></div>
+      <div id="climate-recommendation" class="font-mono text-slate-900 text-sm mb-4 p-3 bg-white rounded border border-slate-200 hidden"></div>
       <div style="position:relative;height:240px;width:100%"><canvas id="climate-chart"></canvas></div>
       <div id="climate-loading" class="font-mono text-slate-600 text-xs mt-4">Cargando datos climáticos...</div>
       <div id="climate-error" class="font-mono text-red-400 text-xs mt-4 hidden"></div>
@@ -518,7 +518,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     </div>
       <div class="mt-4 border-t border-emerald-400/30 pt-3 space-y-2">
         <div class="font-mono text-slate-600 text-[9px]">
-          <strong class="text-emerald-400/80">📚 Datos curados de:</strong>
+          <strong class="text-slate-600">📚 Datos curados de:</strong>
           <ul class="list-disc list-inside ml-1 mt-1">
             <li>Wikipedia (Visa requirements by nationality)</li>
             <li>IATA Travel Centre</li>
@@ -526,13 +526,13 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
           </ul>
         </div>
         <div class="font-mono text-slate-600 text-[9px]">
-          <strong class="text-emerald-400/80">👤 Curador:</strong> Fundador SportDharma Ecosystem (120.000 km, 84 países, 11 años de cicloturismo)
+          <strong class="text-slate-600">👤 Curador:</strong> Fundador SportDharma Ecosystem (120.000 km, 84 países, 11 años de cicloturismo)
         </div>
         <div class="font-mono text-slate-600 text-[9px]">
-          <strong class="text-emerald-400/80">📅 Última actualización:</strong> 16/12/2026
+          <strong class="text-slate-600">📅 Última actualización:</strong> 16/12/2026
         </div>
         <div class="font-mono text-slate-600 text-[9px]">
-          <strong class="text-emerald-400/80">⚖️ Licencia:</strong> CC BY-SA 4.0
+          <strong class="text-slate-600">⚖️ Licencia:</strong> CC BY-SA 4.0
         </div>
       </div>
   </div>
@@ -546,11 +546,11 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     <div class="w-full max-w-md bg-[#f4f2ed] backdrop-blur-md border border-emerald-400/30 rounded-lg shadow-2xl p-6">
       <h3 class="font-mono text-slate-900 text-sm uppercase tracking-wider mb-4">💾 Guardar ruta</h3>
       <label class="font-mono text-slate-500 text-[10px] uppercase tracking-wider block mb-1">Nombre de la ruta</label>
-      <input id="save-route-name" type="text" class="w-full px-3 py-2 rounded bg-emerald-950/60 border border-emerald-400/30 text-emerald-300 font-mono text-sm focus:outline-none focus:border-emerald-400" placeholder="Ej: Ruta Mekong 2026" />
+      <input id="save-route-name" type="text" class="w-full px-3 py-2 rounded bg-emerald-950/60 border border-emerald-400/30 text-slate-900 font-mono text-sm focus:outline-none focus:border-emerald-400" placeholder="Ej: Ruta Mekong 2026" />
       <div id="save-route-error" class="font-mono text-red-400 text-[10px] mt-2 hidden"></div>
       <div class="flex gap-2 mt-4">
-        <button id="save-route-cancel" class="flex-1 px-3 py-2 rounded bg-white border border-slate-200 text-emerald-300 font-mono text-xs uppercase hover:bg-slate-100 transition-colors">Cancelar</button>
-        <button id="save-route-confirm" class="flex-1 px-3 py-2 rounded bg-slate-100 border border-slate-300 text-emerald-300 font-mono text-xs uppercase hover:bg-slate-100 transition-colors">Guardar</button>
+        <button id="save-route-cancel" class="flex-1 px-3 py-2 rounded bg-white border border-slate-200 text-slate-900 font-mono text-xs uppercase hover:bg-slate-100 transition-colors">Cancelar</button>
+        <button id="save-route-confirm" class="flex-1 px-3 py-2 rounded bg-slate-100 border border-slate-300 text-slate-900 font-mono text-xs uppercase hover:bg-slate-100 transition-colors">Guardar</button>
       </div>
     </div>
   </div>
@@ -561,7 +561,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
   <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" id="saved-routes-backdrop"></div>
   <div class="absolute right-0 top-0 bottom-0 w-96 bg-[#f4f2ed] backdrop-blur-md border-l border-emerald-400/30 overflow-y-auto">
     <div class="p-4 border-b border-emerald-400/30 flex items-center justify-between">
-      <h3 class="font-mono text-slate-900 text-sm uppercase tracking-wider">📂 Mis rutas</h3><button id="btn-comparar-rutas" class="ml-2 px-3 py-1 rounded bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-400/30 text-emerald-300 font-mono text-xs uppercase transition-colors hidden">⚖️ Comparar (<span id="comparar-count">0</span>)</button>
+      <h3 class="font-mono text-slate-900 text-sm uppercase tracking-wider">📂 Mis rutas</h3><button id="btn-comparar-rutas" class="ml-2 px-3 py-1 rounded bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-400/30 text-slate-900 font-mono text-xs uppercase transition-colors hidden">⚖️ Comparar (<span id="comparar-count">0</span>)</button>
       <button id="close-saved-routes" class="text-slate-500 hover:text-slate-700">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
@@ -578,31 +578,31 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 
 
 
-    <button id="poi-drawer-tab" style="display:none" class="fixed z-50 top-1/2 -translate-y-1/2 w-7 h-12 rounded-l-md bg-[#f4f2ed] border border-r-0 border-emerald-400/30 text-emerald-400 hover:bg-slate-100 transition-colors flex items-center justify-center shadow-lg" style="right: 0" title="Mostrar/ocultar puntos de interés" aria-expanded="false" aria-controls="poi-card">
+    <button id="poi-drawer-tab" style="display:none" class="fixed z-50 top-1/2 -translate-y-1/2 w-7 h-12 rounded-l-md bg-[#f4f2ed] border border-r-0 border-emerald-400/30 text-slate-700 hover:bg-slate-100 transition-colors flex items-center justify-center shadow-lg" style="right: 0" title="Mostrar/ocultar puntos de interés" aria-expanded="false" aria-controls="poi-card">
   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="transform: rotate(180deg)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 18l6-6-6-6"/></svg>
 </button>
 <!-- Tarjeta PUNTOS DE INTERES (drawer derecha) -->
     <div id="poi-card" style="display:none" class="fixed z-50 bg-[#f4f2ed] backdrop-blur-md border border-emerald-400/30 rounded-l-lg shadow-[0_0_35px_rgba(16,185,129,0.2)] block" style="right: 0; top: 60px; bottom: 0; width: 300px; transform: translateX(110%);">
       <div class="flex items-center justify-between p-2 border-b border-emerald-400/30">
-        <span class="font-mono text-emerald-400 text-[11px] uppercase tracking-wider">Puntos de interes</span>
+        <span class="font-mono text-slate-700 text-[11px] uppercase tracking-wider">Puntos de interes</span>
         <button id="poi-card-toggle" class="text-slate-500 hover:text-slate-700 transition-transform duration-300">
           <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
       
         </button>
       </div>
       <div id="poi-card-content" class="p-2 space-y-1">
-        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="fuel" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="m14 6v5.5c0 .2761-.2239.5-.5.5s-.5-.2239-.5-.5v-2c0-.8284-.6716-1.5-1.5-1.5h-1.5v-6c0-.5523-.4477-1-1-1h-6c-.5523 0-1 .4477-1 1v11c0 .5523.4477 1 1 1h6c.5523 0 1-.4477 1-1v-4h1.5c.2761 0 .5.2239.5.5v2c0 .8284.6716 1.5 1.5 1.5s1.5-.6716 1.5-1.5v-6.5c0-.5523-.4477-1-1-1v-1.51c-.0054-.2722-.2277-.4901-.5-.49-.2816.0047-.5062.2367-.5015.5184.0002.0105.0007.0211.0015.0316v2.45c0 .5523.4477 1 1 1s1-.4477 1-1-.4477-1-1-1zm-5 .5c0 .2761-.2239.5-.5.5h-5c-.2761 0-.5-.2239-.5-.5v-3c0-.2761.2239-.5.5-.5h5c.2761 0 .5.2239.5.5z" fill="#d97706"/></svg><span class="font-mono text-emerald-300 text-[11px]">Combustible</span></label>
-        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="water" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M6,1A2,2,0,0,0,4,3V6.5a.5.5,0,0,0,.5.5h2A.5.5,0,0,0,7,6.5v-2A.5.5,0,0,1,7.5,4H14V1ZM7,15H4a.5.5,0,0,1-.48-.38L2,8.62a.5.5,0,0,1,.365-.606A.558.558,0,0,1,2.5,8h6a.5.5,0,0,1,.514.485A.47.47,0,0,1,9,8.62l-1.5,6A.5.5,0,0,1,7,15ZM3.65,11H7.36l.5-2H3.14Z" fill="#1d4ed8"/></svg><span class="font-mono text-emerald-300 text-[11px]">Agua potable</span></label>
-        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="bike" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M7.5,2c-0.6761-0.01-0.6761,1.0096,0,1H9v1.2656l-2.8027,2.334L5.2226,4H5.5c0.6761,0.01,0.6761-1.0096,0-1h-2c-0.6761-0.01-0.6761,1.0096,0,1h0.6523L5.043,6.375C4.5752,6.1424,4.0559,6,3.5,6C1.5729,6,0,7.5729,0,9.5S1.5729,13,3.5,13S7,11.4271,7,9.5c0-0.6699-0.2003-1.2911-0.5293-1.8242L9.291,5.3262l0.4629,1.1602C8.7114,7.0937,8,8.2112,8,9.5c0,1.9271,1.5729,3.5,3.5,3.5S15,11.4271,15,9.5S13.4271,6,11.5,6c-0.2831,0-0.5544,0.0434-0.8184,0.1074L10,4.4023V2.5c0-0.2761-0.2239-0.5-0.5-0.5H7.5z M3.5,7c0.5923,0,1.1276,0.2119,1.5547,0.5527l-1.875,1.5625c-0.5109,0.4273,0.1278,1.1945,0.6406,0.7695l1.875-1.5625C5.8835,8.674,6,9.0711,6,9.5C6,10.8866,4.8866,12,3.5,12S1,10.8866,1,9.5S2.1133,7,3.5,7L3.5,7z M11.5,7C12.8866,7,14,8.1134,14,9.5S12.8866,12,11.5,12S9,10.8866,9,9.5c0-0.877,0.4468-1.6421,1.125-2.0879l0.9102,2.2734c0.246,0.6231,1.1804,0.2501,0.9297-0.3711l-0.9082-2.2695C11.2009,7.0193,11.3481,7,11.5,7L11.5,7z" fill="#475569"/></svg><span class="font-mono text-emerald-300 text-[11px]">Taller de bicis</span></label>
-        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="pharmacy" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M9.5,4l1.07-1.54c0.0599,0.0046,0.1201,0.0046,0.18,0c0.6904-0.0004,1.2497-0.5603,1.2494-1.2506C11.999,0.519,11.4391-0.0404,10.7487-0.04C10.0584-0.0396,9.499,0.5203,9.4994,1.2106c0,0.0131,0.0002,0.0262,0.0006,0.0394c0,0,0,0.07,0,0.1L7,4H9.5z M12,6V5H3v1l1.5,3.5L3,13v1h9v-1l-1-3.5L12,6z M10,10H8v2H7v-2H5V9h2V7h1v2h2V10z" fill="#dc2626"/></svg><span class="font-mono text-emerald-300 text-[11px]">Farmacia</span></label>
-        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="hospital" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M7,1C6.4,1,6,1.4,6,2v4H2C1.4,6,1,6.4,1,7v1c0,0.6,0.4,1,1,1h4v4c0,0.6,0.4,1,1,1h1c0.6,0,1-0.4,1-1V9h4c0.6,0,1-0.4,1-1V7c0-0.6-0.4-1-1-1H9V2c0-0.6-0.4-1-1-1H7z" fill="#b91c1c"/></svg><span class="font-mono text-emerald-300 text-[11px]">Hospital</span></label>
-      <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="food" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M3.5,0l-1,5.5c-0.1464,0.805,1.7815,1.181,1.75,2L4,14c-0.0384,0.9993,1,1,1,1s1.0384-0.0007,1-1L5.75,7.5c-0.0314-0.8176,1.7334-1.1808,1.75-2L6.5,0H6l0.25,4L5.5,4.5L5.25,0h-0.5L4.5,4.5L3.75,4L4,0H3.5z M12,0c-0.7364,0-1.9642,0.6549-2.4551,1.6367C9.1358,2.3731,9,4.0182,9,5v2.5c0,0.8182,1.0909,1,1.5,1L10,14c-0.0905,0.9959,1,1,1,1s1,0,1-1V0z" fill="#059669"/></svg><span class="font-mono text-emerald-300 text-[11px]">Comida</span></label>
-        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="hotel" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M0.5,2.5C0.2,2.5,0,2.7,0,3v7.5v2C0,12.8,0.2,13,0.5,13S1,12.8,1,12.5V11h13v1.5c0,0.3,0.2,0.5,0.5,0.5s0.5-0.2,0.5-0.5v-2c0-0.3-0.2-0.5-0.5-0.5H1V3C1,2.7,0.8,2.5,0.5,2.5z M3.5,3C2.7,3,2,3.7,2,4.5l0,0C2,5.3,2.7,6,3.5,6l0,0C4.3,6,5,5.3,5,4.5l0,0C5,3.7,4.3,3,3.5,3L3.5,3z M7,4C5.5,4,5.5,5.5,5.5,5.5V7h-3C2.2,7,2,7.2,2,7.5v1C2,8.8,2.2,9,2.5,9H6h9V6.5C15,4,12.5,4,12.5,4H7z" fill="#ec4899"/></svg><span class="font-mono text-emerald-300 text-[11px]">Hotel</span></label>
-        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="hostel" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M0.5,2.5C0.2,2.5,0,2.7,0,3v7.5v2C0,12.8,0.2,13,0.5,13S1,12.8,1,12.5V11h13v1.5c0,0.3,0.2,0.5,0.5,0.5s0.5-0.2,0.5-0.5v-2c0-0.3-0.2-0.5-0.5-0.5H1V3C1,2.7,0.8,2.5,0.5,2.5z M3.5,3C2.7,3,2,3.7,2,4.5l0,0C2,5.3,2.7,6,3.5,6l0,0C4.3,6,5,5.3,5,4.5l0,0C5,3.7,4.3,3,3.5,3L3.5,3z M7,4C5.5,4,5.5,5.5,5.5,5.5V7h-3C2.2,7,2,7.2,2,7.5v1C2,8.8,2.2,9,2.5,9H6h9V6.5C15,4,12.5,4,12.5,4H7z" fill="#6366f1"/></svg><span class="font-mono text-emerald-300 text-[11px]">Albergue</span></label>
-        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="guest_house" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M0.5,2.5C0.2,2.5,0,2.7,0,3v7.5v2C0,12.8,0.2,13,0.5,13S1,12.8,1,12.5V11h13v1.5c0,0.3,0.2,0.5,0.5,0.5s0.5-0.2,0.5-0.5v-2c0-0.3-0.2-0.5-0.5-0.5H1V3C1,2.7,0.8,2.5,0.5,2.5z M3.5,3C2.7,3,2,3.7,2,4.5l0,0C2,5.3,2.7,6,3.5,6l0,0C4.3,6,5,5.3,5,4.5l0,0C5,3.7,4.3,3,3.5,3L3.5,3z M7,4C5.5,4,5.5,5.5,5.5,5.5V7h-3C2.2,7,2,7.2,2,7.5v1C2,8.8,2.2,9,2.5,9H6h9V6.5C15,4,12.5,4,12.5,4H7z" fill="#14b8a6"/></svg><span class="font-mono text-emerald-300 text-[11px]">Casa de huespedes</span></label>
-        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="camp_site" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M14 10V11C14 11.5523 13.5523 12 13 12H2C1.44772 12 1 11.5523 1 11V10C1 9.44772 1.44772 9.00001 2 9.00001H2.25L7.03206 1.25762C7.24699 0.90965 7.75302 0.909651 7.96794 1.25762L12.75 9.00001H13C13.5523 9.00001 14 9.44772 14 10ZM10.5 9.00001L7.5 4.00001L4.5 9.00001H10.5Z" fill="#84cc16"/></svg><span class="font-mono text-emerald-300 text-[11px]">Camping</span></label>
-        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="wilderness_hut" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M13 2L1 6V8L2 7.66667V13H12V11H4V7L13 4V2Z" fill="#f59e0b"/></svg><span class="font-mono text-emerald-300 text-[11px]">Refugio</span></label>
-        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="attraction" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M7.5 1l2 4 4.5.7-3.25 3.15.75 4.5-4-2.1-4 2.1.75-4.5L1 5.7 5.5 5z" fill="#06b6d4"/></svg><span class="font-mono text-emerald-300 text-[11px]">Atracciones turísticas</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="fuel" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="m14 6v5.5c0 .2761-.2239.5-.5.5s-.5-.2239-.5-.5v-2c0-.8284-.6716-1.5-1.5-1.5h-1.5v-6c0-.5523-.4477-1-1-1h-6c-.5523 0-1 .4477-1 1v11c0 .5523.4477 1 1 1h6c.5523 0 1-.4477 1-1v-4h1.5c.2761 0 .5.2239.5.5v2c0 .8284.6716 1.5 1.5 1.5s1.5-.6716 1.5-1.5v-6.5c0-.5523-.4477-1-1-1v-1.51c-.0054-.2722-.2277-.4901-.5-.49-.2816.0047-.5062.2367-.5015.5184.0002.0105.0007.0211.0015.0316v2.45c0 .5523.4477 1 1 1s1-.4477 1-1-.4477-1-1-1zm-5 .5c0 .2761-.2239.5-.5.5h-5c-.2761 0-.5-.2239-.5-.5v-3c0-.2761.2239-.5.5-.5h5c.2761 0 .5.2239.5.5z" fill="#d97706"/></svg><span class="font-mono text-slate-900 text-[11px]">Combustible</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="water" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M6,1A2,2,0,0,0,4,3V6.5a.5.5,0,0,0,.5.5h2A.5.5,0,0,0,7,6.5v-2A.5.5,0,0,1,7.5,4H14V1ZM7,15H4a.5.5,0,0,1-.48-.38L2,8.62a.5.5,0,0,1,.365-.606A.558.558,0,0,1,2.5,8h6a.5.5,0,0,1,.514.485A.47.47,0,0,1,9,8.62l-1.5,6A.5.5,0,0,1,7,15ZM3.65,11H7.36l.5-2H3.14Z" fill="#1d4ed8"/></svg><span class="font-mono text-slate-900 text-[11px]">Agua potable</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="bike" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M7.5,2c-0.6761-0.01-0.6761,1.0096,0,1H9v1.2656l-2.8027,2.334L5.2226,4H5.5c0.6761,0.01,0.6761-1.0096,0-1h-2c-0.6761-0.01-0.6761,1.0096,0,1h0.6523L5.043,6.375C4.5752,6.1424,4.0559,6,3.5,6C1.5729,6,0,7.5729,0,9.5S1.5729,13,3.5,13S7,11.4271,7,9.5c0-0.6699-0.2003-1.2911-0.5293-1.8242L9.291,5.3262l0.4629,1.1602C8.7114,7.0937,8,8.2112,8,9.5c0,1.9271,1.5729,3.5,3.5,3.5S15,11.4271,15,9.5S13.4271,6,11.5,6c-0.2831,0-0.5544,0.0434-0.8184,0.1074L10,4.4023V2.5c0-0.2761-0.2239-0.5-0.5-0.5H7.5z M3.5,7c0.5923,0,1.1276,0.2119,1.5547,0.5527l-1.875,1.5625c-0.5109,0.4273,0.1278,1.1945,0.6406,0.7695l1.875-1.5625C5.8835,8.674,6,9.0711,6,9.5C6,10.8866,4.8866,12,3.5,12S1,10.8866,1,9.5S2.1133,7,3.5,7L3.5,7z M11.5,7C12.8866,7,14,8.1134,14,9.5S12.8866,12,11.5,12S9,10.8866,9,9.5c0-0.877,0.4468-1.6421,1.125-2.0879l0.9102,2.2734c0.246,0.6231,1.1804,0.2501,0.9297-0.3711l-0.9082-2.2695C11.2009,7.0193,11.3481,7,11.5,7L11.5,7z" fill="#475569"/></svg><span class="font-mono text-slate-900 text-[11px]">Taller de bicis</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="pharmacy" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M9.5,4l1.07-1.54c0.0599,0.0046,0.1201,0.0046,0.18,0c0.6904-0.0004,1.2497-0.5603,1.2494-1.2506C11.999,0.519,11.4391-0.0404,10.7487-0.04C10.0584-0.0396,9.499,0.5203,9.4994,1.2106c0,0.0131,0.0002,0.0262,0.0006,0.0394c0,0,0,0.07,0,0.1L7,4H9.5z M12,6V5H3v1l1.5,3.5L3,13v1h9v-1l-1-3.5L12,6z M10,10H8v2H7v-2H5V9h2V7h1v2h2V10z" fill="#dc2626"/></svg><span class="font-mono text-slate-900 text-[11px]">Farmacia</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="hospital" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M7,1C6.4,1,6,1.4,6,2v4H2C1.4,6,1,6.4,1,7v1c0,0.6,0.4,1,1,1h4v4c0,0.6,0.4,1,1,1h1c0.6,0,1-0.4,1-1V9h4c0.6,0,1-0.4,1-1V7c0-0.6-0.4-1-1-1H9V2c0-0.6-0.4-1-1-1H7z" fill="#b91c1c"/></svg><span class="font-mono text-slate-900 text-[11px]">Hospital</span></label>
+      <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="food" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M3.5,0l-1,5.5c-0.1464,0.805,1.7815,1.181,1.75,2L4,14c-0.0384,0.9993,1,1,1,1s1.0384-0.0007,1-1L5.75,7.5c-0.0314-0.8176,1.7334-1.1808,1.75-2L6.5,0H6l0.25,4L5.5,4.5L5.25,0h-0.5L4.5,4.5L3.75,4L4,0H3.5z M12,0c-0.7364,0-1.9642,0.6549-2.4551,1.6367C9.1358,2.3731,9,4.0182,9,5v2.5c0,0.8182,1.0909,1,1.5,1L10,14c-0.0905,0.9959,1,1,1,1s1,0,1-1V0z" fill="#059669"/></svg><span class="font-mono text-slate-900 text-[11px]">Comida</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="hotel" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M0.5,2.5C0.2,2.5,0,2.7,0,3v7.5v2C0,12.8,0.2,13,0.5,13S1,12.8,1,12.5V11h13v1.5c0,0.3,0.2,0.5,0.5,0.5s0.5-0.2,0.5-0.5v-2c0-0.3-0.2-0.5-0.5-0.5H1V3C1,2.7,0.8,2.5,0.5,2.5z M3.5,3C2.7,3,2,3.7,2,4.5l0,0C2,5.3,2.7,6,3.5,6l0,0C4.3,6,5,5.3,5,4.5l0,0C5,3.7,4.3,3,3.5,3L3.5,3z M7,4C5.5,4,5.5,5.5,5.5,5.5V7h-3C2.2,7,2,7.2,2,7.5v1C2,8.8,2.2,9,2.5,9H6h9V6.5C15,4,12.5,4,12.5,4H7z" fill="#ec4899"/></svg><span class="font-mono text-slate-900 text-[11px]">Hotel</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="hostel" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M0.5,2.5C0.2,2.5,0,2.7,0,3v7.5v2C0,12.8,0.2,13,0.5,13S1,12.8,1,12.5V11h13v1.5c0,0.3,0.2,0.5,0.5,0.5s0.5-0.2,0.5-0.5v-2c0-0.3-0.2-0.5-0.5-0.5H1V3C1,2.7,0.8,2.5,0.5,2.5z M3.5,3C2.7,3,2,3.7,2,4.5l0,0C2,5.3,2.7,6,3.5,6l0,0C4.3,6,5,5.3,5,4.5l0,0C5,3.7,4.3,3,3.5,3L3.5,3z M7,4C5.5,4,5.5,5.5,5.5,5.5V7h-3C2.2,7,2,7.2,2,7.5v1C2,8.8,2.2,9,2.5,9H6h9V6.5C15,4,12.5,4,12.5,4H7z" fill="#6366f1"/></svg><span class="font-mono text-slate-900 text-[11px]">Albergue</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="guest_house" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M0.5,2.5C0.2,2.5,0,2.7,0,3v7.5v2C0,12.8,0.2,13,0.5,13S1,12.8,1,12.5V11h13v1.5c0,0.3,0.2,0.5,0.5,0.5s0.5-0.2,0.5-0.5v-2c0-0.3-0.2-0.5-0.5-0.5H1V3C1,2.7,0.8,2.5,0.5,2.5z M3.5,3C2.7,3,2,3.7,2,4.5l0,0C2,5.3,2.7,6,3.5,6l0,0C4.3,6,5,5.3,5,4.5l0,0C5,3.7,4.3,3,3.5,3L3.5,3z M7,4C5.5,4,5.5,5.5,5.5,5.5V7h-3C2.2,7,2,7.2,2,7.5v1C2,8.8,2.2,9,2.5,9H6h9V6.5C15,4,12.5,4,12.5,4H7z" fill="#14b8a6"/></svg><span class="font-mono text-slate-900 text-[11px]">Casa de huespedes</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="camp_site" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M14 10V11C14 11.5523 13.5523 12 13 12H2C1.44772 12 1 11.5523 1 11V10C1 9.44772 1.44772 9.00001 2 9.00001H2.25L7.03206 1.25762C7.24699 0.90965 7.75302 0.909651 7.96794 1.25762L12.75 9.00001H13C13.5523 9.00001 14 9.44772 14 10ZM10.5 9.00001L7.5 4.00001L4.5 9.00001H10.5Z" fill="#84cc16"/></svg><span class="font-mono text-slate-900 text-[11px]">Camping</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="wilderness_hut" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M13 2L1 6V8L2 7.66667V13H12V11H4V7L13 4V2Z" fill="#f59e0b"/></svg><span class="font-mono text-slate-900 text-[11px]">Refugio</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-poi-filter="attraction" class="poi-filter-cb accent-slate-700 w-3 h-3"><svg width="16" height="16" viewBox="0 0 15 15"><path d="M7.5 1l2 4 4.5.7-3.25 3.15.75 4.5-4-2.1-4 2.1.75-4.5L1 5.7 5.5 5z" fill="#06b6d4"/></svg><span class="font-mono text-slate-900 text-[11px]">Atracciones turísticas</span></label>
         <button id="poi-toggle-all" class="w-full mt-1 px-2 py-1 rounded bg-slate-600 border border-slate-700 text-white font-mono text-[10px] uppercase hover:bg-slate-700 transition-colors">Todos</button>
       <button id="poi-clear-all" class="w-full mt-1 px-2 py-1 rounded bg-red-600 border border-red-700 text-white font-mono text-[10px] uppercase hover:bg-red-700 transition-colors">Borrar todo</button>
         <div id="poi-loading" class="hidden mt-2 text-center">
@@ -615,16 +615,16 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
     <!-- Panel derecho: Clima en ruta (desktop) -->
     <div id="weather-panel" style="display:none" class="fixed z-40 bg-[#f4f2ed] backdrop-blur-md border border-emerald-400/30 rounded-lg shadow-[0_0_35px_rgba(16,185,129,0.2)] transition-all duration-300 hidden md:block" style="right: 0; top: 60px; bottom: 0; width: 380px;">
       <!-- Pestaña espejada para colapsar panel Clima -->
-      <button id="weather-panel-tab" style="display:none" class="fixed z-50 hidden top-1/2 -translate-y-1/2 w-6 h-10 rounded-l-md bg-[#f4f2ed] border border-r-0 border-emerald-400/30 text-emerald-400 hover:bg-slate-100 transition-colors flex items-center justify-center shadow-lg" style="right: 300px;" title="Ocultar panel de clima">
+      <button id="weather-panel-tab" style="display:none" class="fixed z-50 hidden top-1/2 -translate-y-1/2 w-6 h-10 rounded-l-md bg-[#f4f2ed] border border-r-0 border-emerald-400/30 text-slate-700 hover:bg-slate-100 transition-colors flex items-center justify-center shadow-lg" style="right: 300px;" title="Ocultar panel de clima">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
       </button>
       <div class="flex items-center justify-between p-2 border-b border-emerald-400/30">
         <div class="flex gap-1 flex-1">
-          <button id="tab-clima" class="panel-tab flex-1 px-1 py-1 rounded bg-slate-100 border border-slate-300 text-emerald-300 font-mono text-[9px] uppercase">Clima</button>
-          <button id="tab-perfil" class="panel-tab flex-1 px-1 py-1 rounded bg-white border border-slate-200 text-emerald-400 font-mono text-[9px] uppercase">Perfil</button>
-          <button id="tab-superficie" class="panel-tab flex-1 px-1 py-1 rounded bg-white border border-slate-200 text-emerald-400 font-mono text-[9px] uppercase">Superficie</button>
-            <button id="tab-indicaciones" class="panel-tab flex-1 px-1 py-1 rounded bg-white border border-slate-200 text-emerald-400 font-mono text-[10px] uppercase hover:bg-emerald-400/20 transition-colors">Indicaciones</button>
-            <button id="tab-tranquilidad" class="panel-tab flex-1 px-1 py-1 rounded bg-white border border-slate-200 text-emerald-400 font-mono text-[10px] uppercase hover:bg-emerald-400/20 transition-colors">Rutas tranquilas</button>
+          <button id="tab-clima" class="panel-tab flex-1 px-1 py-1 rounded bg-slate-100 border border-slate-300 text-slate-900 font-mono text-[10px] uppercase">Clima</button>
+          <button id="tab-perfil" class="panel-tab flex-1 px-1 py-1 rounded bg-white border border-slate-200 text-slate-700 font-mono text-[10px] uppercase">Perfil</button>
+          <button id="tab-superficie" class="panel-tab flex-1 px-1 py-1 rounded bg-white border border-slate-200 text-slate-700 font-mono text-[9px] uppercase">Superficie</button>
+            <button id="tab-indicaciones" class="panel-tab flex-1 px-1 py-1 rounded bg-white border border-slate-200 text-slate-700 font-mono text-[10px] uppercase hover:bg-emerald-400/20 transition-colors">Indicaciones</button>
+            <button id="tab-tranquilidad" class="panel-tab flex-1 px-1 py-1 rounded bg-white border border-slate-200 text-slate-700 font-mono text-[10px] uppercase hover:bg-emerald-400/20 transition-colors">Rutas tranquilas</button>
         </div>
         <button id="weather-panel-toggle" class="text-slate-500 hover:text-slate-700 transition-transform duration-300 ml-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
@@ -639,33 +639,33 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         <div id="tab-content-perfil" class="hidden">
           <div class="p-2 bg-white rounded border border-slate-200 mb-2">
             <div class="font-mono text-slate-900 text-[10px] uppercase mb-2">Perfil de ruta</div>
-            <div id="ruta-data" class="grid grid-cols-2 gap-2 text-xs font-mono text-emerald-100/80">
-              <div>Alt. mínima<br><span class="text-emerald-300">—</span></div>
-              <div>Alt. máxima<br><span class="text-emerald-300">—</span></div>
-              <div>Ascenso<br><span class="text-emerald-300">—</span></div>
-              <div>Descenso<br><span class="text-emerald-300">—</span></div>
-              <div class="col-span-2">Pendiente máxima<br><span class="text-emerald-300">—</span></div>
+            <div id="ruta-data" class="grid grid-cols-2 gap-2 text-xs font-mono text-slate-700">
+              <div>Alt. mínima<br><span class="text-slate-900">—</span></div>
+              <div>Alt. máxima<br><span class="text-slate-900">—</span></div>
+              <div>Ascenso<br><span class="text-slate-900">—</span></div>
+              <div>Descenso<br><span class="text-slate-900">—</span></div>
+              <div class="col-span-2">Pendiente máxima<br><span class="text-slate-900">—</span></div>
             </div>
           </div>
           <div class="font-mono text-slate-600 text-[9px]">La ruta se colorea por elevación (verde→rojo).</div>
         </div>
         <div id="tab-content-superficie" class="hidden">
           <div class="p-2 bg-white rounded border border-slate-200 mb-2">
-            <div id="superficie-data" class="text-xs font-mono text-emerald-100/80">Calculá una ruta para analizar el piso.</div>
+            <div id="superficie-data" class="text-xs font-mono text-slate-700">Calculá una ruta para analizar el piso.</div>
           </div>
           <div class="font-mono text-slate-600 text-[9px]">La ruta se colorea por tipo de piso.</div>
         </div>
       <div id="tab-content-indicaciones" class="hidden">
         <div class="p-2 bg-white rounded border border-slate-200 mb-2">
           <div class="font-mono text-slate-900 text-[10px] uppercase mb-2">Instrucciones paso a paso</div>
-          <div id="cuesheet-data" class="text-xs font-mono text-emerald-100/80">Calcula una ruta para ver las instrucciones.</div>
+          <div id="cuesheet-data" class="text-xs font-mono text-slate-700">Calcula una ruta para ver las instrucciones.</div>
         </div>
         <div class="font-mono text-slate-600 text-[9px]">Segui las indicaciones para navegar la ruta.</div>
       </div>
       <div id="tab-content-tranquilidad" class="hidden">
         <div class="p-2 bg-white rounded border border-slate-200 mb-2">
           <div class="font-mono text-slate-900 text-[10px] uppercase mb-2">Rutas tranquilas</div>
-          <div id="tranquilidad-data" class="text-xs font-mono text-emerald-100/80">Calcula una ruta para ver el analisis.</div>
+          <div id="tranquilidad-data" class="text-xs font-mono text-slate-700">Calcula una ruta para ver el analisis.</div>
         </div>
         <div class="font-mono text-slate-600 text-[9px]">Evita vias con trafico intenso.</div>
       </div>
@@ -675,7 +675,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       </div>
     </div>
     <!-- Chevron flotante para recuperar panel derecho -->
-    <button id="weather-panel-chevron" class="fixed z-50 hidden top-1/2 -translate-y-1/2 right-0 w-6 h-10 rounded-l-md bg-[#f4f2ed] border border-r-0 border-emerald-400/30 text-emerald-400 hover:bg-slate-100 transition-colors flex items-center justify-center shadow-lg hidden" title="Mostrar panel de clima">
+    <button id="weather-panel-chevron" class="fixed z-50 hidden top-1/2 -translate-y-1/2 right-0 w-6 h-10 rounded-l-md bg-[#f4f2ed] border border-r-0 border-emerald-400/30 text-slate-700 hover:bg-slate-100 transition-colors flex items-center justify-center shadow-lg hidden" title="Mostrar panel de clima">
       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
     </button>
     <!-- Botón mapa completo (aparece cuando ambos paneles están ocultos) -->
@@ -688,7 +688,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 <!-- Botón flotante: reiniciar tutorial -->
 
 
-<button id="btn-restart-tutorial" onclick="if(window.restartTutorial) window.restartTutorial(); else { localStorage.removeItem('sde-onboarding-completed'); location.reload(); }" style="position:fixed;bottom:20px;right:20px;z-index:9999" class="p-2 rounded-full bg-slate-100 border border-slate-300 text-emerald-300 hover:bg-slate-100 transition-colors" title="Reiniciar tutorial">
+<button id="btn-restart-tutorial" onclick="if(window.restartTutorial) window.restartTutorial(); else { localStorage.removeItem('sde-onboarding-completed'); location.reload(); }" style="position:fixed;bottom:20px;right:20px;z-index:9999" class="p-2 rounded-full bg-slate-100 border border-slate-300 text-slate-900 hover:bg-slate-100 transition-colors" title="Reiniciar tutorial">
 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
 </button>
 
@@ -729,9 +729,9 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 [data-sde-visor] label,[data-sde-visor] h2,[data-sde-visor] h3,[data-sde-visor] button,[data-sde-visor] p,[data-sde-visor] span:not(.font-mono){font-family:var(--font-ui)!important}
 [data-sde-visor] #route-stats,[data-sde-visor] #chart-summary,[data-sde-visor] #points-status,[data-sde-visor] #from-input,[data-sde-visor] #to-input,[data-sde-visor] #km-por-dia{font-family:var(--font-mono)!important;font-variant-numeric:tabular-nums}
 [data-sde-visor] .border-emerald-400\/30,[data-sde-visor] .border-emerald-400\/20,[data-sde-visor] .border-emerald-400\/40{border-color:#d1d5db!important}
-[data-sde-visor] .text-emerald-400\/70,[data-sde-visor] .text-emerald-400\/60,[data-sde-visor] .text-emerald-400\/50,[data-sde-visor] .text-emerald-400\/40{color:#6b7280!important}
-[data-sde-visor] .text-emerald-300,[data-sde-visor] .text-emerald-200{color:#111827!important}
-[data-sde-visor] .text-emerald-400{color:#374151!important}
+[data-sde-visor] .text-slate-700\/70,[data-sde-visor] .text-slate-700\/60,[data-sde-visor] .text-slate-700\/50,[data-sde-visor] .text-slate-700\/40{color:#6b7280!important}
+[data-sde-visor] .text-slate-900,[data-sde-visor] .text-slate-900{color:#111827!important}
+[data-sde-visor] .text-slate-700{color:#374151!important}
 [data-sde-visor] .text-\[#00d4ff\],.text-\[#ef4444\]{color:#374151!important}
 [data-sde-visor] #side-panel input::placeholder{color:#9ca3af!important}
 [data-sde-visor] #side-panel .bg-emerald-950\/40,[data-sde-visor] #side-panel .bg-emerald-950\/60,[data-sde-visor] #side-panel .bg-emerald-950\/20{background:#fff!important}
@@ -741,9 +741,9 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 [data-sde-visor] .mode-btn{background:#fff!important;border:1px solid #d1d5db!important;color:#374151!important}
 [data-sde-visor] .mode-btn.active,[data-sde-visor] .mode-btn.ring-2{background:#111827!important;border-color:#111827!important;color:#fff!important}
 [data-sde-visor] #weather-panel,#poi-drawer,[data-sde-visor] .toolbar-menu,[data-sde-visor] [id^="flyout-"]{background:#f4f2ed!important;border-color:#e5e0d5!important;color:#1f2937!important;box-shadow:0 8px 32px rgba(0,0,0,.12)!important;backdrop-filter:none!important}
-[data-sde-visor] .panel-tab{background:#f4f2ed!important;border-color:#e5e0d5!important;color:#1f2937!important}
+[data-sde-visor] .panel-tab{background:rgba(255,255,255,0.7)!important;border:1px solid #d1d5db!important;color:#475569!important;font-size:10px!important;padding:6px 8px!important;transition:all 0.2s ease!important}
 [data-sde-visor] #elevation-panel{background:#f4f2ed!important;border-color:#e5e0d5!important}
-[data-sde-visor] #elevation-panel .text-emerald-400{color:#374151!important}
+[data-sde-visor] #elevation-panel .text-slate-700{color:#374151!important}
 
 :root{--font-ui:"Inter Variable",system-ui,sans-serif;--font-mono:"Geist Mono Variable",ui-monospace,monospace}
 [data-sde-visor]{font-family:var(--font-ui)}
@@ -752,7 +752,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 [data-sde-visor] .text-\[10px\]{font-size:12px}
 
 
-[data-sde-visor] #side-panel .text-emerald-400\/70,[data-sde-visor] #side-panel .text-emerald-400\/60,[data-sde-visor] #side-panel .text-emerald-400\/50,[data-sde-visor] #side-panel .text-emerald-400\/40,[data-sde-visor] #side-panel .text-emerald-300,[data-sde-visor] #side-panel .text-emerald-400{color:#6b7280!important}
+[data-sde-visor] #side-panel .text-slate-700\/70,[data-sde-visor] #side-panel .text-slate-700\/60,[data-sde-visor] #side-panel .text-slate-700\/50,[data-sde-visor] #side-panel .text-slate-700\/40,[data-sde-visor] #side-panel .text-slate-900,[data-sde-visor] #side-panel .text-slate-700{color:#6b7280!important}
 [data-sde-visor] #side-panel input{background:#fff!important;border:1px solid #d1d5db!important;border-radius:10px!important;color:#111827!important;font-family:var(--font-ui)!important}
 [data-sde-visor] #calc-route{background:#111827!important;color:#fff!important;border-color:#111827!important;box-shadow:none!important;font-weight:600}
 [data-sde-visor] #side-panel .filter-btn,[data-sde-visor] #side-panel .bike-profile-btn{border-radius:9999px!important;border-color:#d1d5db!important;background:#fff!important;color:#374151!important;box-shadow:none!important}
@@ -779,7 +779,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 
 
 
-[data-sde-visor] #side-panel .text-emerald-400\/70,[data-sde-visor] #side-panel .text-emerald-400\/60,[data-sde-visor] #side-panel .text-emerald-400\/50,[data-sde-visor] #side-panel .text-emerald-400\/40,[data-sde-visor] #side-panel .text-emerald-300,[data-sde-visor] #side-panel .text-emerald-400{color:#6b7280!important}
+[data-sde-visor] #side-panel .text-slate-700\/70,[data-sde-visor] #side-panel .text-slate-700\/60,[data-sde-visor] #side-panel .text-slate-700\/50,[data-sde-visor] #side-panel .text-slate-700\/40,[data-sde-visor] #side-panel .text-slate-900,[data-sde-visor] #side-panel .text-slate-700{color:#6b7280!important}
 
 
 
@@ -807,7 +807,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 
 [data-sde-visor] #side-panel{background:#f4f2ed!important;color:#1f2937!important;border-right:2px solid #4a3c2e!important;border-color:#4a3c2e!important}
 [data-sde-visor] #side-panel label,[data-sde-visor] #side-panel span,[data-sde-visor] #side-panel div{color:#1f2937!important}
-[data-sde-visor] #side-panel .text-emerald-400\/70,[data-sde-visor] #side-panel .text-emerald-400\/60,[data-sde-visor] #side-panel .text-emerald-400\/50,[data-sde-visor] #side-panel .text-emerald-400\/40,[data-sde-visor] #side-panel .text-emerald-300,[data-sde-visor] #side-panel .text-emerald-400{color:#6b7280!important}
+[data-sde-visor] #side-panel .text-slate-700\/70,[data-sde-visor] #side-panel .text-slate-700\/60,[data-sde-visor] #side-panel .text-slate-700\/50,[data-sde-visor] #side-panel .text-slate-700\/40,[data-sde-visor] #side-panel .text-slate-900,[data-sde-visor] #side-panel .text-slate-700{color:#6b7280!important}
 body,[data-sde-visor]{background:#f4f2ed!important}
 
 [data-sde-visor] #side-panel div::-webkit-scrollbar-track{background:#4a3c2e!important}
@@ -1736,7 +1736,7 @@ async function fetchAttractionsAlongRoute(coords) {
       container.classList.remove('hidden');
       results.forEach(item => {
         const div = document.createElement('div');
-        div.className = 'px-3 py-2 text-emerald-200 font-mono text-xs cursor-pointer hover:bg-emerald-400/20 border-b border-emerald-400/10';
+        div.className = 'px-3 py-2 text-slate-900 font-mono text-xs cursor-pointer hover:bg-emerald-400/20 border-b border-emerald-400/10';
         div.textContent = item.display_name;
         div.addEventListener('click', () => { container.classList.add('hidden'); pickPlace(item, kind); });
         container.appendChild(div);
@@ -2112,11 +2112,11 @@ async function fetchAttractionsAlongRoute(coords) {
       const s = computeAltitudeStats(coords);
       const climbs = detectClimbs(coords);
       let html =
-        '<div>Alt. mínima<br><span class="text-emerald-300">' + s.min + ' m</span></div>' +
-        '<div>Alt. máxima<br><span class="text-emerald-300">' + s.max + ' m</span></div>' +
-        '<div>Ascenso<br><span class="text-emerald-300">' + s.asc + ' m</span></div>' +
-        '<div>Descenso<br><span class="text-emerald-300">' + s.desc + ' m</span></div>' +
-        '<div class="col-span-2">Pendiente máxima<br><span class="text-emerald-300">' + s.maxGrad + ' %</span></div>';
+        '<div>Alt. mínima<br><span class="text-slate-900">' + s.min + ' m</span></div>' +
+        '<div>Alt. máxima<br><span class="text-slate-900">' + s.max + ' m</span></div>' +
+        '<div>Ascenso<br><span class="text-slate-900">' + s.asc + ' m</span></div>' +
+        '<div>Descenso<br><span class="text-slate-900">' + s.desc + ' m</span></div>' +
+        '<div class="col-span-2">Pendiente máxima<br><span class="text-slate-900">' + s.maxGrad + ' %</span></div>';
       html += '<div class="col-span-2 mt-3 pt-3 border-t border-emerald-400/20"><div class="font-mono text-slate-900 text-[10px] uppercase mb-2">Puertos detectados (' + climbs.length + ')</div>';
       if (climbs.length === 0) {
         html += '<div class="text-slate-600 text-[10px]">Sin puertos: terreno llano u ondulaciones suaves.</div>';
@@ -2160,7 +2160,7 @@ async function fetchAttractionsAlongRoute(coords) {
       html += '<div class="font-mono text-slate-900 text-[10px] uppercase mb-2">Tipo de superficie</div>';
       for (const [key, color] of rows) {
         const val = (pct && typeof pct[key] === 'number') ? pct[key] : 0;
-        html += '<div class="flex justify-between text-[10px] font-mono"><span><span style="color:' + color + '">■</span> ' + SURFACE_LABELS[key] + '</span><span class="text-emerald-300">' + val + '%</span></div>';
+        html += '<div class="flex justify-between text-[10px] font-mono"><span><span style="color:' + color + '">■</span> ' + SURFACE_LABELS[key] + '</span><span class="text-slate-900">' + val + '%</span></div>';
       }
       if (inferred) html += '<div class="text-[9px] text-slate-700 mt-1">(inferido de tipo de via)</div>';
       html += '</div>';
@@ -2174,10 +2174,10 @@ async function fetchAttractionsAlongRoute(coords) {
           const km = (distKm * val / 100).toFixed(1);
           const spd = SURFACE_SPEED_KMH[key];
           const h = (distKm * val / 100 / spd).toFixed(1);
-          html += '<div class="text-[9px] font-mono text-emerald-400/80"><span style="color:' + color + '">■</span> ' + SURFACE_LABELS[key] + ' ' + km + ' km @ ' + spd + ' km/h = ' + h + ' h</div>';
+          html += '<div class="text-[9px] font-mono text-slate-600"><span style="color:' + color + '">■</span> ' + SURFACE_LABELS[key] + ' ' + km + ' km @ ' + spd + ' km/h = ' + h + ' h</div>';
         }
         const result = calcTimeBySurface(distKm, pct);
-        html += '<div class="mt-2 pt-2 border-t border-emerald-400/30 text-[10px] font-mono"><span class="text-emerald-300">Total estimado:</span> <span class="text-emerald-100 font-bold">' + result.total + ' h por superficie</span></div>';
+        html += '<div class="mt-2 pt-2 border-t border-emerald-400/30 text-[10px] font-mono"><span class="text-slate-900">Total estimado:</span> <span class="text-slate-700 font-bold">' + result.total + ' h por superficie</span></div>';
         html += '</div>';
       }
       
@@ -2496,7 +2496,7 @@ const fetchRouteWeather = async (coords) => {
         viewportDiv.classList.add('hidden');
         routeDiv.classList.remove('hidden');
         loading.classList.add('hidden');
-        cta.innerHTML = '<p class="text-emerald-400/40 text-[10px] font-mono">Clima actualizado</p>';
+        cta.innerHTML = '<p class="text-slate-700/40 text-[10px] font-mono">Clima actualizado</p>';
         renderRouteDetails();
         const src = document.getElementById('route-details-content');
         const dst = document.getElementById('weather-panel-route');
@@ -2586,7 +2586,7 @@ const fetchRouteWeather = async (coords) => {
       else if (type.includes('uturn') || type.includes('u-turn')) icon = '🔃';
       const label = name || (step.instruction ? step.instruction.replace(/^[^a-zA-ZÀ-ɏ]+/, '').trim() : type);
       const txt = icon + ' ' + label;
-      html += '<div class="flex justify-between text-[10px] font-mono border-b border-emerald-400/10 pb-1"><span><span class="text-emerald-400">' + stepNum + '.</span> ' + txt + '</span><span class="text-emerald-300">' + dist + '</span></div>';
+      html += '<div class="flex justify-between text-[10px] font-mono border-b border-emerald-400/10 pb-1"><span><span class="text-slate-700">' + stepNum + '.</span> ' + txt + '</span><span class="text-slate-900">' + dist + '</span></div>';
       stepNum++;
     });
   });
@@ -2637,7 +2637,7 @@ const renderQuietStats = (segs) => {
   for (const row of stats.breakdown) {
     html += '<div class="flex justify-between text-[10px] font-mono mb-1">';
     html += '<span><span style="color:' + row.color + '">■</span> ' + row.label + '</span>';
-    html += '<span class="text-emerald-300">' + row.pct + '%</span>';
+    html += '<span class="text-slate-900">' + row.pct + '%</span>';
     html += '</div>';
   }
   html += '</div>';
@@ -2853,7 +2853,7 @@ const calculateRoute = async () => {
         div.innerHTML = `
           <div class="flex justify-between items-center">
             <span class="font-mono text-xs font-bold text-blue-300">Día ${etapa.dia}</span>
-            <span class="font-mono text-xs text-emerald-300">${etapa.distancia.toFixed(1)} km</span>
+            <span class="font-mono text-xs text-slate-900">${etapa.distancia.toFixed(1)} km</span>
           </div>
 <div class="font-mono text-[10px] text-slate-600 mt-1 flex gap-2 flex-wrap"><span style="color:#1d4ed8;display:inline-flex;align-items:center;gap:2px">${MAKI_SVGS['drinking-water']} ${conteo.water}</span><span style="color:#059669;display:inline-flex;align-items:center;gap:2px">${MAKI_SVGS['restaurant']} ${conteo.food}</span><span style="color:#ec4899;display:inline-flex;align-items:center;gap:2px">${MAKI_SVGS['lodging']} ${conteo.hotel}</span><span style="color:#6366f1;display:inline-flex;align-items:center;gap:2px">${MAKI_SVGS['lodging']} ${conteo.hostel}</span><span style="color:#14b8a6;display:inline-flex;align-items:center;gap:2px">${MAKI_SVGS['lodging']} ${conteo.guest_house}</span><span style="color:#84cc16;display:inline-flex;align-items:center;gap:2px">${MAKI_SVGS['campsite']} ${conteo.camp_site}</span><span style="color:#f59e0b;display:inline-flex;align-items:center;gap:2px">${MAKI_SVGS['shelter']} ${conteo.wilderness_hut}</span></div>
           <div class="font-mono text-[10px] text-slate-600 mt-1">
@@ -2932,7 +2932,7 @@ const calculateRoute = async () => {
             if (routeViewMode === 'surface') drawSurfaceRoute(surfaceData.segs);
             if (plannedCoords && plannedCoords.length) updateElevationChart(plannedCoords);
           } else if (sd) {
-            sd.innerHTML = '<span class="text-slate-700">Sin datos de superficie.</span><br><span class="text-slate-600 text-[9px]">BRouter no respondió. Reintentá en unos segundos.</span><br><button id="retry-surface" class="mt-2 px-2 py-1 rounded bg-slate-100 border border-slate-300 text-emerald-300 font-mono text-[10px] uppercase">Reintentar</button>';
+            sd.innerHTML = '<span class="text-slate-700">Sin datos de superficie.</span><br><span class="text-slate-600 text-[9px]">BRouter no respondió. Reintentá en unos segundos.</span><br><button id="retry-surface" class="mt-2 px-2 py-1 rounded bg-slate-100 border border-slate-300 text-slate-900 font-mono text-[10px] uppercase">Reintentar</button>';
             const rb = document.getElementById('retry-surface');
             if (rb) rb.addEventListener('click', () => { localStorage.removeItem(surfKey); calculateRoute(); });
           }
@@ -3002,7 +3002,7 @@ const calculateRoute = async () => {
       if (routePanel) routePanel.innerHTML = '';
       if (viewportPanel) viewportPanel.innerHTML = '';
       const rutaData = document.getElementById('ruta-data');
-      if (rutaData) rutaData.innerHTML = '<div>Alt. mínima<br><span class="text-emerald-300">—</span></div><div>Alt. máxima<br><span class="text-emerald-300">—</span></div><div>Ascenso<br><span class="text-emerald-300">—</span></div><div>Descenso<br><span class="text-emerald-300">—</span></div><div class="col-span-2">Pendiente máxima<br><span class="text-emerald-300">—</span></div>';
+      if (rutaData) rutaData.innerHTML = '<div>Alt. mínima<br><span class="text-slate-900">—</span></div><div>Alt. máxima<br><span class="text-slate-900">—</span></div><div>Ascenso<br><span class="text-slate-900">—</span></div><div>Descenso<br><span class="text-slate-900">—</span></div><div class="col-span-2">Pendiente máxima<br><span class="text-slate-900">—</span></div>';
       const superficieData = document.getElementById('superficie-data');
       if (superficieData) superficieData.innerHTML = 'Calculá una ruta para analizar el piso.';
     };
@@ -3253,7 +3253,7 @@ const calculateRoute = async () => {
               wpSuggest.innerHTML = '';
               results.forEach(item => {
                 const div = document.createElement('div');
-                div.className = 'px-3 py-2 text-emerald-200 font-mono text-xs cursor-pointer hover:bg-emerald-400/20 border-b border-emerald-400/20';
+                div.className = 'px-3 py-2 text-slate-900 font-mono text-xs cursor-pointer hover:bg-emerald-400/20 border-b border-emerald-400/20';
                 div.textContent = item.display_name;
                 div.addEventListener('click', () => {
                   wpSuggest.classList.add('hidden');
@@ -3355,7 +3355,7 @@ document.getElementById('to-remove')?.addEventListener('click', () => {
     bikeProfileBtns.forEach(btn => {
       if (btn.dataset.bikeProfile === savedBikeProfile) {
         btn.classList.remove('bg-white', 'border-slate-200', 'text-slate-900');
-        btn.classList.add('bg-emerald-400/20', 'border-emerald-400/40', 'text-emerald-300');
+        btn.classList.add('bg-emerald-400/20', 'border-emerald-400/40', 'text-slate-900');
       }
     });
     const curInit = document.getElementById('bike-profile-current');
@@ -3365,11 +3365,11 @@ document.getElementById('to-remove')?.addEventListener('click', () => {
       const btn = Array.from(bikeProfileBtns).find(b => b.dataset.bikeProfile === profile);
       if (!btn) return;
       bikeProfileBtns.forEach(b => {
-        b.classList.remove('bg-emerald-400/20', 'border-emerald-400/40', 'text-emerald-300');
+        b.classList.remove('bg-emerald-400/20', 'border-emerald-400/40', 'text-slate-900');
         b.classList.add('bg-white', 'border-slate-200', 'text-slate-900');
       });
       btn.classList.remove('bg-white', 'border-slate-200', 'text-slate-900');
-      btn.classList.add('bg-emerald-400/20', 'border-emerald-400/40', 'text-emerald-300');
+      btn.classList.add('bg-emerald-400/20', 'border-emerald-400/40', 'text-slate-900');
       travelMode = profile;
       localStorage.setItem('sde-bike-profile', profile);
       const cur = document.getElementById('bike-profile-current');
@@ -3487,8 +3487,8 @@ document.getElementById('to-remove')?.addEventListener('click', () => {
     const setTabActive = (id, active) => {
       const b = document.getElementById(id);
       if (!b) return;
-      if (active) { b.classList.remove('bg-white','border-slate-200','text-emerald-400'); b.classList.add('bg-slate-100','border-slate-300','text-emerald-300'); }
-      else { b.classList.remove('bg-slate-100','border-slate-300','text-emerald-300'); b.classList.add('bg-white','border-slate-200','text-emerald-400'); }
+      if (active) { b.classList.remove('bg-white','border-slate-200','text-slate-700'); b.classList.add('bg-slate-100','border-slate-300','text-slate-900'); }
+      else { b.classList.remove('bg-slate-100','border-slate-300','text-slate-900'); b.classList.add('bg-white','border-slate-200','text-slate-700'); }
     };
     tabs.forEach(t => {
       const b = document.getElementById(t.btn);
@@ -3871,7 +3871,7 @@ document.getElementById('to-remove')?.addEventListener('click', () => {
           itemsHtml += `
             <label class="flex items-start gap-2 cursor-pointer py-1">
               <input type="checkbox" data-item-id="${item.id}" class="equipment-cb accent-slate-700 w-3 h-3 mt-0.5" ${isChecked ? 'checked' : ''}>
-              <span class="font-mono text-emerald-100/90 text-[11px] flex-1">${item.name}${condText ? `<span class="text-slate-600 text-[9px] block">${condText.trim()}</span>` : ''}</span>
+              <span class="font-mono text-slate-700 text-[11px] flex-1">${item.name}${condText ? `<span class="text-slate-600 text-[9px] block">${condText.trim()}</span>` : ''}</span>
             </label>`;
         });
 
@@ -3932,7 +3932,7 @@ document.getElementById('to-remove')?.addEventListener('click', () => {
       if (printBtn) printBtn.addEventListener('click', () => {
         const drawer = document.getElementById('equipment-drawer');
         const original = drawer.className;
-        drawer.className = 'fixed inset-0 z-50 bg-[#022c22] text-emerald-100 p-8 overflow-y-auto';
+        drawer.className = 'fixed inset-0 z-50 bg-[#022c22] text-slate-700 p-8 overflow-y-auto';
         window.print();
         drawer.className = original;
       });
@@ -4089,7 +4089,7 @@ document.getElementById('to-remove')?.addEventListener('click', () => {
       const monthsText = best.map(m => `${m.name} (${m.tempAvg.toFixed(1)}°C, ${m.rainTotal.toFixed(0)}mm)`).join(', ');
       recEl.innerHTML = `
         <div class="font-mono text-slate-900 text-xs uppercase tracking-wider mb-2">🏆 Mejores meses para viajar</div>
-        <div class="font-mono text-emerald-100 text-sm">${monthsText}</div>
+        <div class="font-mono text-slate-700 text-sm">${monthsText}</div>
         <div class="font-mono text-slate-600 text-[10px] mt-2">Basado en temperatura ideal (15-25°C) y mínima precipitación</div>
       `;
       recEl.classList.remove('hidden');
@@ -4161,7 +4161,7 @@ document.getElementById('to-remove')?.addEventListener('click', () => {
       climatePrintBtn.addEventListener('click', () => {
         const drawer = document.getElementById('climate-drawer');
         const original = drawer.className;
-        drawer.className = 'fixed inset-0 z-50 bg-[#022c22] text-emerald-100 p-8 overflow-y-auto';
+        drawer.className = 'fixed inset-0 z-50 bg-[#022c22] text-slate-700 p-8 overflow-y-auto';
         window.print();
         drawer.className = original;
       });
@@ -4283,8 +4283,8 @@ document.getElementById('to-remove')?.addEventListener('click', () => {
     };
 
     const getVisaStatus = (country) => {
-      if (country.visa_free_days > 0 && !country.visa_on_arrival) return { icon: '✅', color: 'text-emerald-400', label: 'Sin visado' };
-      if (country.visa_on_arrival && country.cost_usd === 0) return { icon: '✅', color: 'text-emerald-400', label: 'Visa on arrival (gratis)' };
+      if (country.visa_free_days > 0 && !country.visa_on_arrival) return { icon: '✅', color: 'text-slate-700', label: 'Sin visado' };
+      if (country.visa_on_arrival && country.cost_usd === 0) return { icon: '✅', color: 'text-slate-700', label: 'Visa on arrival (gratis)' };
       if (country.visa_on_arrival && country.cost_usd > 0) return { icon: '⚠️', color: 'text-amber-700', label: `Visa on arrival ($${country.cost_usd})` };
       if (country.requirements.some(r => r.toLowerCase().includes('evisa'))) return { icon: '⚠️', color: 'text-amber-700', label: 'eVisa requerido' };
       return { icon: '❌', color: 'text-red-400', label: 'Visa obligatorio' };
@@ -4666,9 +4666,9 @@ document.getElementById('export-comparison-pdf')?.addEventListener('click', expo
     var w = rz.worstSegment;
     if (maxR > 20) {
       var d = document.createElement('div');
-      d.className = 'bg-red-950/40 border border-red-400/30 rounded p-2 flex items-center justify-between';
+      d.className = 'bg-red-700 border-l-4 border-red-900 rounded p-2 flex items-center justify-between';
       var rango = (w && w.startKm != null) ? ('Km ' + Math.round(w.startKm) + ' → ' + Math.round(w.endKm)) : 'Tramo remoto';
-      d.innerHTML = '<span class="text-red-300 font-mono text-xs">⚠️ ' + rango + '</span><span class="text-red-300 font-mono text-xs font-bold">' + maxR + ' km</span>';
+      d.innerHTML = '<span class="text-white font-mono text-xs">⚠️ ' + rango + '</span><span class="text-white font-mono text-xs font-bold">' + maxR + ' km</span>';
       list.appendChild(d);
     } else {
       list.innerHTML = '<div class="text-slate-500 font-mono text-xs text-center py-2">Sin tramos críticos</div>';
@@ -4718,9 +4718,9 @@ function initSupervivencia(){
     if(list){ list.innerHTML = ""; var w = rz.worstSegment;
       if (maxR > 20) {
         var d = document.createElement("div");
-        d.className = "bg-red-950/40 border border-red-400/30 rounded p-2 flex items-center justify-between";
+        d.className = "bg-red-700 border-l-4 border-red-900 rounded p-2 flex items-center justify-between";
         var rg = (w && w.startKm != null) ? ("Km " + Math.round(w.startKm) + " → " + Math.round(w.endKm)) : "Tramo remoto";
-        d.innerHTML = "<span class='text-red-300 font-mono text-xs'>⚠️ " + rg + "</span><span class='text-red-300 font-mono text-xs font-bold'>" + maxR + " km</span>";
+        d.innerHTML = "<span class='text-white font-mono text-xs'>⚠️ " + rg + "</span><span class='text-white font-mono text-xs font-bold'>" + maxR + " km</span>";
         list.appendChild(d);
       } else { list.innerHTML = "<div class='text-slate-500 font-mono text-xs text-center py-2'>Sin tramos críticos</div>"; }
     }
@@ -4763,9 +4763,9 @@ else initSupervivencia();
     var w = rz.worstSegment;
     if (maxR > 20) {
       var d = document.createElement('div');
-      d.className = 'bg-red-950/40 border border-red-400/30 rounded p-2 flex items-center justify-between';
+      d.className = 'bg-red-700 border-l-4 border-red-900 rounded p-2 flex items-center justify-between';
       var rango = (w && w.startKm != null) ? ('Km ' + Math.round(w.startKm) + ' → ' + Math.round(w.endKm)) : 'Tramo remoto';
-      d.innerHTML = '<span class="text-red-300 font-mono text-xs">⚠️ ' + rango + '</span><span class="text-red-300 font-mono text-xs font-bold">' + maxR + ' km</span>';
+      d.innerHTML = '<span class="text-white font-mono text-xs">⚠️ ' + rango + '</span><span class="text-white font-mono text-xs font-bold">' + maxR + ' km</span>';
       list.appendChild(d);
     } else {
       list.innerHTML = '<div class="text-slate-500 font-mono text-xs text-center py-2">Sin tramos críticos</div>';
@@ -4813,9 +4813,9 @@ else initSupervivencia();
     var w = rz.worstSegment;
     if (maxR > 20) {
       var d = document.createElement('div');
-      d.className = 'bg-red-950/40 border border-red-400/30 rounded p-2 flex items-center justify-between';
+      d.className = 'bg-red-700 border-l-4 border-red-900 rounded p-2 flex items-center justify-between';
       var rango = (w && w.startKm != null) ? ('Km ' + Math.round(w.startKm) + ' → ' + Math.round(w.endKm)) : 'Tramo remoto';
-      d.innerHTML = '<span class="text-red-300 font-mono text-xs">⚠️ ' + rango + '</span><span class="text-red-300 font-mono text-xs font-bold">' + maxR + ' km</span>';
+      d.innerHTML = '<span class="text-white font-mono text-xs">⚠️ ' + rango + '</span><span class="text-white font-mono text-xs font-bold">' + maxR + ' km</span>';
       list.appendChild(d);
     } else {
       list.innerHTML = '<div class="text-slate-500 font-mono text-xs text-center py-2">Sin tramos críticos</div>';
@@ -5257,7 +5257,7 @@ else initSupervivencia();
   #weather-panel-content::-webkit-scrollbar { width: 0px; background: transparent; }
   #weather-panel-content { scrollbar-width: none; }
   .panel-tab { transition: all 0.2s ease; cursor: pointer; }
-  .panel-tab:hover { background: rgba(16, 185, 129, 0.3) !important; }
+  .panel-tab:hover { background: rgba(255,255,255,0.9) !important; color: #0f172a !important; }
 
   /* Bajar control de capas de Leaflet para no encimar barra superior */
   .leaflet-control-layers {
@@ -5302,7 +5302,7 @@ else initSupervivencia();
   #close-equipment-drawer, #equipment-print, #equipment-reset { display: none !important; }
   .equipment-cb { accent-color: black !important; }
   .font-mono { color: black !important; }
-  .text-emerald-300, .text-emerald-100\/90 { color: black !important; }
+  .text-slate-900, .text-slate-700\/90 { color: black !important; }
 
 /* Feature 9.1: Estilo de zona remota */
 .remote-zone-line {
@@ -5350,7 +5350,27 @@ else initSupervivencia();
 
 #hide-panel#hide-panel{background:#4a3c2e!important;border-color:#3d3126!important;color:#f5f0e8!important}
 #hide-panel#hide-panel:hover{background:#5c4a3a!important;color:#fff!important}
-</style>
+
+  /* Tab activo: fondo blanco sólido + sombra */
+  [data-sde-visor] .panel-tab.active,
+  [data-sde-visor] .panel-tab[aria-selected="true"] {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #10b981 !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+    font-weight: 600 !important;
+  }
+  /* Forzar texto negro en tabs de ANÁLISIS (Superficie, Indicaciones, Rutas tranquilas) */
+  [data-sde-visor] #weather-panel-content [class*="text-emerald"]:not([style*="color"]),
+  [data-sde-visor] #tab-content-superficie [class*="text-emerald"]:not([style*="color"]),
+  [data-sde-visor] #tab-content-indicaciones [class*="text-emerald"]:not([style*="color"]),
+  [data-sde-visor] #tab-content-tranquilidad [class*="text-emerald"]:not([style*="color"]) {
+    color: #0f172a !important;
+  }
+  /* Regla general: cualquier texto emerald -> gris oscuro */
+  [data-sde-visor] [class*="text-emerald"] {
+    color: #1f2937 !important;
+  }</style>
 
 <!-- Modal de comparación (Feature 9) -->
 <!-- Modal de carga para comparación -->
@@ -5360,7 +5380,7 @@ else initSupervivencia();
       <div class="w-16 h-16 border-4 border-emerald-400/30 border-t-emerald-400 rounded-full animate-spin"></div>
       <div class="text-slate-900 font-mono text-lg font-bold">Calculando métricas...</div>
       <div class="text-slate-600 font-mono text-xs text-center">Analizando elevación, servicios y zonas remotas</div>
-      <div class="text-emerald-500/50 font-mono text-[10px] mt-2">Esto puede tardar 10-20 segundos</div>
+      <div class="text-slate-500 font-mono text-[10px] mt-2">Esto puede tardar 10-20 segundos</div>
     </div>
   </div>
 </div>
@@ -5375,8 +5395,8 @@ else initSupervivencia();
     <div id="comparison-table-container"></div>
     <div style="height:220px;position:relative" class="mt-4"><canvas id="comparison-chart"></canvas></div>
     <div class="flex gap-2 mt-4">
-      <button id="export-comparison-image" class="flex-1 px-4 py-2 rounded bg-emerald-400/20 hover:bg-emerald-400/30 text-emerald-300 font-mono text-sm transition-colors">📷 Exportar imagen</button>
-      <button id="export-comparison-pdf" class="flex-1 px-4 py-2 rounded bg-emerald-400/20 hover:bg-emerald-400/30 text-emerald-300 font-mono text-sm transition-colors">📄 Exportar PDF</button>
+      <button id="export-comparison-image" class="flex-1 px-4 py-2 rounded bg-emerald-400/20 hover:bg-emerald-400/30 text-slate-900 font-mono text-sm transition-colors">📷 Exportar imagen</button>
+      <button id="export-comparison-pdf" class="flex-1 px-4 py-2 rounded bg-emerald-400/20 hover:bg-emerald-400/30 text-slate-900 font-mono text-sm transition-colors">📄 Exportar PDF</button>
     </div>
   </div>
 </div>
