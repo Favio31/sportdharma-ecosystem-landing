@@ -1617,7 +1617,80 @@ async function fetchAttractionsAlongRoute(coords) {
       } else { try { await navigator.clipboard.writeText(window.location.href); const toast = document.createElement('div'); toast.textContent = 'Enlace copiado al portapapeles'; toast.className = 'fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-emerald-400/90 text-emerald-950 font-mono text-xs shadow-lg'; document.body.appendChild(toast); setTimeout(() => toast.remove(), 2500); } catch (err) { console.error('Clipboard failed:', err); alert('No se pudo compartir: ' + err.message); } }
     };
 
-    const geocodeSearch = async (query) => {
+    
+    const geoJSONtoKML = (coords, name, origin, destination, waypoints) => {
+      const kml = ['<?xml version="1.0" encoding="UTF-8"?>', '<kml xmlns="http://www.opengis.net/kml/2.2">', '<Document>', '<name>' + name + '</name>'];
+      kml.push('<Style id="routeStyle"><LineStyle><color>ff00d4ff</color><width>4</width></LineStyle></Style>');
+      kml.push('<Placemark><name>' + name + '</name><styleUrl>#routeStyle</styleUrl><LineString><coordinates>');
+      coords.forEach(c => kml.push(c.lng + ',' + c.lat + ',' + (c.ele || 0)));
+      kml.push('</coordinates></LineString></Placemark>');
+      if (origin) kml.push('<Placemark><name>Origen: ' + (origin.name || 'Origen') + '</name><Point><coordinates>' + origin.lng + ',' + origin.lat + ',0</coordinates></Point></Placemark>');
+      if (destination) kml.push('<Placemark><name>Destino: ' + (destination.name || 'Destino') + '</name><Point><coordinates>' + destination.lng + ',' + destination.lat + ',0</coordinates></Point></Placemark>');
+      if (waypoints && waypoints.length > 0) {
+        waypoints.forEach((wp, i) => {
+          if (wp) kml.push('<Placemark><name>Waypoint ' + (i+1) + '</name><Point><coordinates>' + wp.lng + ',' + wp.lat + ',0</coordinates></Point></Placemark>');
+        });
+      }
+      kml.push('</Document></kml>');
+      return kml.join('\n');
+    };
+
+    const downloadKML = (content, filename) => {
+      const blob = new Blob([content], { type: 'application/vnd.google-earth.kml+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    const exportRoutePDF = async () => {
+      if (plannedCoords.length === 0 && (!routeCoords || routeCoords.length === 0)) {
+        alert('No hay ruta para exportar. Calculá o importá una ruta.');
+        return;
+      }
+      try {
+        const { jsPDF } = await import('jspdf');
+        const pdf = new jsPDF('portrait', 'mm', 'a4');
+        const pw = pdf.internal.pageSize.getWidth();
+        const ph = pdf.internal.pageSize.getHeight();
+        pdf.setFontSize(18); pdf.setTextColor(16, 185, 129);
+        pdf.text('SportDharma Ecosystem', 14, 16);
+        pdf.setFontSize(12); pdf.setTextColor(40, 40, 40);
+        pdf.text('Ruta: ' + (origin?.name || 'Origen') + ' → ' + (destination?.name || 'Destino'), 14, 24);
+        let y = 34;
+        const statsEl = document.getElementById('route-stats');
+        const statsText = statsEl?.textContent || '';
+        pdf.setFontSize(10);
+        pdf.text('Metricas:', 14, y); y += 6;
+        pdf.text(statsText, 14, y); y += 8;
+        if (surfaceData && surfaceData.pct) {
+          pdf.text('Superficie:', 14, y); y += 6;
+          Object.entries(surfaceData.pct).forEach(([k, v]) => {
+            if (v > 0) { pdf.text('  ' + k + ': ' + v.toFixed(1) + '%', 14, y); y += 5; }
+          });
+          y += 2;
+        }
+        if (waypoints && waypoints.length > 0) {
+          pdf.text('Waypoints (' + waypoints.filter(w => w).length + '):', 14, y); y += 6;
+          waypoints.filter(w => w).forEach((wp, i) => {
+            pdf.text('  ' + (i+1) + '. ' + (wp.name || 'Punto ' + (i+1)) + ' [' + wp.lat.toFixed(4) + ', ' + wp.lng.toFixed(4) + ']', 14, y);
+            y += 5;
+            if (y > ph - 20) { pdf.addPage(); y = 20; }
+          });
+          y += 4;
+        }
+        const chartCanvas = document.getElementById('elevation-chart');
+        if (chartCanvas && chartCanvas.width > 0) {
+          if (y > ph - 80) { pdf.addPage(); y = 20; }
+          pdf.text('Perfil de elevacion:', 14, y); y += 4;
+          const imgData = chartCanvas.toDataURL('image/png');
+          const chartW = pw - 28;
+          const chartH = (chartCanvas.height / chartCanvas.width) * chartW;
+          pdf.addImage(imgData, 'PNG', 14, y, chartW, chartH);
+        }
+        pdf.save('sportdharma-ruta-' + Date.now() + '.pdf');
+      } catch (err) { console.error('[PDF] Error:', err); alert('Error al generar PDF: ' + err.message); }
+    };const geocodeSearch = async (query) => {
       const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&addressdetails=1&q=${encodeURIComponent(query)}`;
       const r = await fetch(url, { headers: { 'Accept-Language': 'es,en', 'User-Agent': 'SportDharmaEcosystem/1.0 (contact@sportdharmaecosystem.com)' } });
       return await r.json();
@@ -3343,7 +3416,16 @@ document.getElementById('to-remove')?.addEventListener('click', () => {
       } else { alert('No hay ruta para compartir. Calculá o importá una ruta.'); }
     });
 
-    autoFillOriginFromLocation();
+    
+    document.getElementById('export-kml')?.addEventListener('click', () => {
+      const coords = plannedCoords.length > 0 ? plannedCoords : (routeCoords && routeCoords.length > 0 ? routeCoords : []);
+      if (coords.length > 0) {
+        const kmlContent = geoJSONtoKML(coords, 'SportDharma Route', origin, destination, waypoints);
+        downloadKML(kmlContent, 'sportdharma-ruta-' + Date.now() + '.kml');
+      } else { alert('No hay ruta para exportar. Calculá o importá una ruta.'); }
+    });
+
+    document.getElementById('export-pdf')?.addEventListener('click', exportRoutePDF);autoFillOriginFromLocation();
     renderRouteList(); updateStatus();
     setTimeout(() => map.invalidateSize(), 300);
     loadRouteFromURL();

@@ -5,22 +5,35 @@ import { CacheableResponsePlugin } from 'workbox-cacheable-response';
 import { ExpirationPlugin } from 'workbox-expiration';
 import { clientsClaim } from 'workbox-core';
 
+self.skipWaiting();
+clientsClaim();
+
 // Precache de assets de build (inyectado automáticamente)
 precacheAndRoute(self.__WB_MANIFEST);
 
 // Limpieza de cachés outdated
 cleanupOutdatedCaches();
 
-// Navegación offline (NetworkFirst para HTML)
+// Navegación offline: sirve el HTML ignorando el query string (estado del visor)
 registerRoute(
   ({ request }) => request.mode === 'navigate',
-  new StaleWhileRevalidate({
-    cacheName: 'pages',
-    plugins: [
-      new CacheableResponsePlugin({ statuses: [0, 200] }),
-      new ExpirationPlugin({ maxEntries: 50, maxAgeSeconds: 7 * 24 * 60 * 60 })
-    ]
-  })
+  async ({ request, url }) => {
+    const cache = await caches.open('pages');
+    const cached = await cache.match(request, { ignoreSearch: true });
+    if (cached) {
+      fetch(request).then(res => { if (res && res.ok) cache.put(request, res.clone()); }).catch(() => {});
+      return cached;
+    }
+    try {
+      const res = await fetch(request);
+      if (res && res.ok) cache.put(request, res.clone());
+      return res;
+    } catch (e) {
+      const fallback = await cache.match('/es/visor/', { ignoreSearch: true });
+      if (fallback) return fallback;
+      throw e;
+    }
+  }
 );
 
 // 1. Teselas de mapa (CacheFirst, 500 tiles, 30 días)
@@ -71,7 +84,7 @@ registerRoute(
   })
 );
 
-// 5. Workers.dev (NetworkOnly, mantener existente)
+// 5. Workers.dev (NetworkOnly)
 registerRoute(
   ({ url }) => url.hostname.endsWith('workers.dev'),
   new NetworkOnly()
@@ -88,8 +101,3 @@ registerRoute(
     ]
   })
 );
-
-// Activación inmediata
-self.addEventListener('activate', (event) => {
-  event.waitUntil(clientsClaim());
-});
