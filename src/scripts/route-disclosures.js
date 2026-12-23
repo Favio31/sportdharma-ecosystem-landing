@@ -1,4 +1,4 @@
-﻿import { calculateRouteMetrics, renderComparisonTable, renderComparisonChart } from '../scripts/route-comparison.js';
+import { calculateRouteMetrics, renderComparisonTable, renderComparisonChart } from '../scripts/route-comparison.js';
 
 /**
  * route-disclosures.js
@@ -60,8 +60,8 @@ export function initRouteDisclosures(popover, deps) {
         top5.forEach((feature) => {
           const p = feature.properties;
           const li = document.createElement('li');
-          li.className = 'p-2 rounded bg-emerald-950/40 border border-emerald-400/20 hover:bg-emerald-900/40 cursor-pointer transition-colors';
-          li.innerHTML = `<div class="font-mono text-emerald-300 text-[11px] font-bold">${p.name || 'Sin nombre'}</div><div class="text-emerald-100/70 text-[9px]">${p.distance_km || '?'} km · ${p.difficulty || '?'} · ${p.surface || '?'}</div>`;
+          li.className = 'p-2 rounded bg-white border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors';
+          li.innerHTML = `<div class="font-mono text-slate-900 text-[11px] font-bold">${p.name || 'Sin nombre'}</div><div class="text-slate-600 text-[9px]">${p.distance_km || '?'} km · ${p.difficulty || '?'} · ${p.surface || '?'}</div>`;
           li.addEventListener('click', () => {
             try {
               const bounds = L.geoJSON(feature).getBounds();
@@ -118,8 +118,8 @@ export function initRouteDisclosures(popover, deps) {
         top5.forEach((route) => {
           const fechaFmt = route.fecha ? new Date(route.fecha).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
           const li = document.createElement('li');
-          li.className = 'p-2 rounded bg-emerald-950/40 border border-emerald-400/20 hover:bg-emerald-900/40 transition-colors';
-          li.innerHTML = `<div class="font-mono text-emerald-300 text-[11px] font-bold">${route.nombre}</div><div class="text-emerald-100/70 text-[9px] mb-1">${fechaFmt} · ${route.distancia_km} km</div><button class="w-full px-2 py-1 rounded bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-400/20 text-emerald-300 font-mono text-[10px]">CARGAR</button>`;
+          li.className = 'p-2 rounded bg-white border border-slate-200 hover:bg-slate-50 transition-colors';
+          li.innerHTML = `<div class="font-mono text-slate-900 text-[11px] font-bold">${route.nombre}</div><div class="text-slate-600 text-[9px] mb-1">${fechaFmt} · ${route.distancia_km} km</div><button class="w-full px-2 py-1 rounded bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-400/20 text-emerald-300 font-mono text-[10px]">CARGAR</button>`;
           li.querySelector('button').addEventListener('click', (e) => {
             e.stopPropagation();
             try { deps.loadSavedRoute(route.id); closeAll(); } catch (err) { console.error('[flyout] ruta guardada:', err); }
@@ -170,8 +170,8 @@ export function initRouteDisclosures(popover, deps) {
 
         routes.forEach((route) => {
           const li = document.createElement('li');
-          li.className = 'p-2 rounded bg-emerald-950/40 border border-emerald-400/20 hover:bg-emerald-900/40 transition-colors';
-          li.innerHTML = `<div class="flex items-start gap-2"><input type="checkbox" data-route-id="${route.id}" class="mt-1 accent-emerald-400 comparar-cb"><div class="flex-1"><div class="font-mono text-emerald-300 text-[11px] font-bold">${route.nombre}</div><div class="text-emerald-100/70 text-[9px]">${route.distancia_km} km</div></div></div>`;
+          li.className = 'p-2 rounded bg-white border border-slate-200 hover:bg-slate-50 transition-colors';
+          li.innerHTML = `<div class="flex items-start gap-2"><input type="checkbox" data-route-id="${route.id}" class="mt-1 accent-slate-700 comparar-cb"><div class="flex-1"><div class="font-mono text-slate-900 text-[11px] font-bold">${route.nombre}</div><div class="text-slate-600 text-[9px]">${route.distancia_km} km</div></div></div>`;
           const chk = li.querySelector('.comparar-cb');
           chk.addEventListener('change', () => {
             if (chk.checked) {

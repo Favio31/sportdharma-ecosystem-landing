@@ -1,4 +1,4 @@
-﻿import Chart from 'chart.js/auto';
+import Chart from 'chart.js/auto';
 
 const WORKER_URL = 'https://sportdharma-ors-proxy.faviosuenosapedal.workers.dev';
 let lastMetrics = [];
@@ -267,7 +267,7 @@ export function renderComparisonTable(metrics) {
     html += '<td class="p-2 text-emerald-100 font-mono text-xs">' + row.label + '</td>';
     values.forEach((val, idx) => {
       const isBest = idx === bestIdx && values.length > 1;
-      const bgClass = isBest ? 'bg-emerald-400/20 font-bold' : '';
+      const bgClass = isBest ? 'bg-slate-100 font-bold' : '';
       let displayVal = val + (row.unit ? ' ' + row.unit : '');
       if (row.showBreakdown) displayVal += '<br><span class="text-[10px] text-emerald-400/70">' + metrics[idx].timeBreakdown + '</span>';
       if (row.showMPerKm) displayVal += '<br><span class="text-[10px] text-emerald-400/70">' + metrics[idx].terrainMPerKm + ' m/km</span>';
