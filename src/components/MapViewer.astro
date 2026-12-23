@@ -99,7 +99,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
   </div>
 
     <!-- Gráfico de elevación grande centrado -->
-    <div id="elevation-chart-container" class="fixed bottom-4 left-4 right-4 md:left-[380px] md:right-[80px] z-30 bg-[#f4f2ed] backdrop-blur-md border border-emerald-400/30 rounded-lg shadow-[0_0_35px_rgba(16,185,129,0.3)] p-2 transition-all duration-300">
+    <div id="elevation-chart-container" class="fixed bottom-4 left-4 right-4 md:left-[380px] md:right-[80px] z-30 bg-white border border-slate-200 rounded-lg shadow-lg p-3 transition-all duration-300">
       <!-- Pestaña para colapsar gráfico -->
       <button id="chart-tab-btn" class="absolute -top-10 left-1/2 -translate-x-1/2 w-6 h-10 rounded-t-md bg-[#f4f2ed] border border-b-0 border-emerald-400/30 text-slate-700 hover:bg-slate-100 transition-colors flex items-center justify-center shadow-lg" title="Colapsar gráfico">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9l-7 7-7-7"/></svg>
@@ -112,6 +112,14 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
         <button id="chart-collapse-btn" class="text-slate-500 hover:text-slate-700 transition-transform duration-300 shrink-0" title="Colapsar grafico">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </button>
+      </div>
+      <div id="elevation-metrics" class="flex flex-wrap items-center gap-3 mb-2 pb-2 border-b border-slate-100">
+        <div class="flex items-center gap-1"><svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg><span id="metric-distance" class="font-mono text-slate-900 text-xs font-bold">—</span></div>
+        <div class="flex items-center gap-1"><svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span id="metric-time" class="font-mono text-slate-900 text-xs font-bold">—</span></div>
+        <div class="flex items-center gap-1"><svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg><span id="metric-ascent" class="font-mono text-slate-900 text-xs font-bold">—</span></div>
+        <div class="flex items-center gap-1"><svg class="w-3.5 h-3.5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg><span id="metric-descent" class="font-mono text-slate-900 text-xs font-bold">—</span></div>
+        <div class="flex items-center gap-1"><svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg><span id="metric-speed" class="font-mono text-slate-900 text-xs font-bold">—</span></div>
+        <div id="metric-difficulty-badge" class="ml-auto px-2 py-0.5 rounded-full font-mono text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200">—</div>
       </div>
       <div id="chart-body" class="h-64">
         <canvas id="elevation-chart" class="w-full h-full cursor-crosshair"></canvas>
@@ -471,7 +479,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       <div id="equipment-context" class="font-mono text-slate-600 text-[10px] mb-4 p-2 bg-white rounded border border-slate-200"></div>
       <div id="equipment-list" class="space-y-3"></div>
       <div class="flex gap-2 mt-4 pt-4 border-t border-emerald-400/30">
-      <button id="climate-print" onclick="window.printClimateChart()" class="flex-1 px-3 py-2 rounded bg-slate-100 border border-slate-300 text-slate-900 font-mono text-xs uppercase tracking-wider hover:bg-slate-100 transition-colors">📄 PDF</button>
+      <button id="climate-print" onclick="window.printClimateChart()" class="flex-1 px-3 py-2 rounded bg-slate-800 border border-slate-900 text-white font-mono text-xs uppercase tracking-wider hover:bg-slate-900 transition-colors flex items-center justify-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>Imprimir PDF</button>
         <button id="equipment-print" class="flex-1 px-3 py-2 rounded bg-slate-100 border border-slate-300 text-slate-900 font-mono text-xs uppercase hover:bg-slate-100 transition-colors">📄 PDF</button>
         <button id="equipment-reset" class="flex-1 px-3 py-2 rounded bg-red-400/20 border border-red-400/40 text-white font-mono text-xs uppercase hover:bg-red-400 hover:text-[#022c22] transition-colors">🔄 Reset</button>
       </div>
@@ -494,7 +502,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
       <div style="position:relative;height:240px;width:100%"><canvas id="climate-chart"></canvas></div>
       <div id="climate-loading" class="font-mono text-slate-600 text-xs mt-4">Cargando datos climáticos...</div>
       <div id="climate-error" class="font-mono text-red-400 text-xs mt-4 hidden"></div>
-      <div class="flex gap-2 mt-4 pt-4 border-t border-emerald-400/30"><button id="climate-print" onclick="window.printClimateChart()" class="flex-1 px-3 py-2 rounded bg-slate-100 border border-slate-300 text-slate-900 font-mono text-xs uppercase tracking-wider hover:bg-slate-100 transition-colors">📄 PDF</button></div>
+      <div class="flex gap-2 mt-4 pt-4 border-t border-emerald-400/30"><button id="climate-print" onclick="window.printClimateChart()" class="flex-1 px-3 py-2 rounded bg-slate-800 border border-slate-900 text-white font-mono text-xs uppercase tracking-wider hover:bg-slate-900 transition-colors flex items-center justify-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>Imprimir PDF</button></div>
     </div>
   </div>
 </div>
@@ -1790,6 +1798,7 @@ async function fetchAttractionsAlongRoute(coords) {
       });
     };
 
+    let routeCoords = null;
     const attachElevationInteraction = (coords) => {
       routeCoords = coords;
       if (!elevationCanvas || !coords) return;
@@ -1871,8 +1880,8 @@ async function fetchAttractionsAlongRoute(coords) {
         if (tipLeft + tipW > wrap.clientWidth) tipLeft = pxWrap - tipW - 12;
         tip.style.left = Math.max(0, tipLeft) + 'px';
         tip.style.top = (oy + area.top + 4) + 'px';
-        if (elevationMarker) map.removeLayer(elevationMarker);
-        elevationMarker = L.circleMarker([point.lat, point.lng], { radius: 9, fillColor: '#8b5cf6', color: '#fff', weight: 2, fillOpacity: 1 }).addTo(map);
+        console.log('[ELEV] Marker en:', point.lat, point.lng); if (elevationMarker) map.removeLayer(elevationMarker);
+        elevationMarker = L.circleMarker([point.lat, point.lng], { radius: 12, fillColor: '#8b5cf6', color: '#fff', weight: 3, fillOpacity: 1, opacity: 1 }).addTo(map);
       };
       const setPos = (clientX) => { const rect = elevationCanvas.getBoundingClientRect(); applyPx(clientX - rect.left); };
 
@@ -1970,18 +1979,24 @@ async function fetchAttractionsAlongRoute(coords) {
       const sGrad = ctx.createLinearGradient(0, 0, 0, ctx.canvas.height);
       sGrad.addColorStop(0, 'rgba(16, 185, 129, 0.9)');
       sGrad.addColorStop(1, 'rgba(16, 185, 129, 0.08)');
-      const eleMinMaxPlugin = { id: 'eleMinMax', afterDraw(ch) { const { ctx: cc, chartArea: ca } = ch; cc.save(); cc.fillStyle = '#6ee7b7'; cc.font = '10px monospace'; cc.textAlign = 'left'; cc.fillText(Math.round(sMaxEle) + ' m', ca.left - 42, ca.top + 10); cc.fillText(Math.round(sMinEle) + ' m', ca.left - 42, ca.bottom - 2); cc.restore(); } };
+      const eleMinMaxPlugin = { id: 'eleMinMax', afterDraw(ch) { const { ctx: cc, chartArea: ca } = ch; cc.save(); cc.fillStyle = '#0f172a'; cc.font = 'bold 10px ui-monospace, monospace'; cc.textAlign = 'left'; cc.fillText(Math.round(sMaxEle) + ' m', ca.left - 42, ca.top + 10); cc.fillText(Math.round(sMinEle) + ' m', ca.left - 42, ca.bottom - 2); cc.restore(); } };
       
       elevationChart = new Chart(ctx, {
         type: 'line',
-        plugins: [eleMinMaxPlugin],
+        plugins: [],
         data: {
           labels: sPts.map(p => p.km),
           datasets: [
             {
               label: 'Relleno',
               data: sPts.map(p => ({ x: p.km, y: p.ele })),
-              backgroundColor: sGrad,
+              backgroundColor: (ctx) => {
+                const idx = ctx.p0DataIndex;
+                const slope = Math.abs(sSlopes[idx] || 0);
+                if (slope < 5) return 'rgba(16, 185, 129, 0.15)';
+                if (slope < 10) return 'rgba(245, 158, 11, 0.18)';
+                return 'rgba(239, 68, 68, 0.20)';
+              },
               fill: true,
               cubicInterpolationMode: 'default',
               tension: 0.3,
@@ -1995,9 +2010,9 @@ async function fetchAttractionsAlongRoute(coords) {
               borderColor: '#10b981',
               fill: false,
               cubicInterpolationMode: 'default',
-              tension: 0.3,
+              tension: 0.35,
               pointRadius: 0,
-              borderWidth: 2.5,
+              borderWidth: 3,
               order: 1,
               segment: {
                 borderColor: (ctx) => {
@@ -2014,11 +2029,42 @@ async function fetchAttractionsAlongRoute(coords) {
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { left: 44 } },
-          plugins: { legend: { display: false }, tooltip: { enabled: false } },
+          layout: { padding: { left: 4 } },
+          plugins: {
+  legend: { display: false },
+  tooltip: {
+    enabled: true,
+    backgroundColor: 'rgba(15, 23, 42, 0.95)',
+    titleColor: '#ffffff',
+    bodyColor: '#e2e8f0',
+    borderColor: '#475569',
+    borderWidth: 1,
+    titleFont: { family: 'ui-monospace, monospace', size: 11, weight: 'bold' },
+    bodyFont: { family: 'ui-monospace, monospace', size: 10 },
+    padding: 8,
+    displayColors: false,
+    callbacks: {
+      title: (items) => {
+        const idx = items[0].dataIndex;
+        const km = sPts[idx]?.km || 0;
+        return 'Km ' + km.toFixed(1);
+      },
+      label: (item) => {
+        const idx = item.dataIndex;
+        const ele = Math.round(item.raw.y || 0);
+        const slope = (sSlopes[idx] || 0).toFixed(1);
+        const arrow = slope > 0 ? '↑' : slope < 0 ? '↓' : '→';
+        return [
+          'Altitud: ' + ele + ' m',
+          'Pendiente: ' + Math.abs(slope) + '% ' + arrow
+        ];
+      }
+    }
+  }
+},
           scales: {
-            x: { type: 'linear', min: 0, max: sTotalKm, position: 'top', grid: { display: false }, border: { display: false }, ticks: { color: '#6ee7b7', font: { size: 9 }, maxRotation: 0, stepSize: sStepKm, callback: (v) => v === 0 ? 'Inicio' : Math.round(v) + ' km' } },
-            y: { display: false, min: sMinEle - 50, max: sMaxEle + 50 }
+            x: { type: 'linear', min: 0, max: sTotalKm, position: 'top', grid: { color: 'rgba(15, 23, 42, 0.08)', drawTicks: false, borderDash: [4, 4] }, border: { display: false }, ticks: { color: '#0f172a', font: { size: 9, family: 'ui-monospace, monospace' }, maxRotation: 0, stepSize: sStepKm, callback: (v) => v === 0 ? 'Inicio' : Math.round(v) + ' km' } },
+            y: { display: true, position: 'left', min: sMinEle - 50, max: sMaxEle + 50, border: { display: false }, grid: { color: 'rgba(15, 23, 42, 0.16)', drawTicks: false, borderDash: [5, 5] }, ticks: { color: '#0f172a', font: { size: 9, family: 'ui-monospace, monospace' }, maxTicksLimit: 6, padding: 6, callback: (v) => Math.round(v) + ' m' } }
           }
         }
       });
@@ -2029,6 +2075,53 @@ async function fetchAttractionsAlongRoute(coords) {
       const _sum = document.getElementById('chart-summary');
       const _maxSlope = sSlopes.length ? Math.max(...sSlopes.map(Math.abs)) : _st.maxGrad;
       if (_sum) _sum.textContent = Math.round(totalKm) + ' km | +' + _st.asc + ' m | max ' + Math.round(_maxSlope) + '%';
+      updateElevationMetrics(coords, window._lastRoute);
+    };
+
+    const updateElevationMetrics = (coords, routeData = null) => {
+      const totalKm = coords.length > 1 ? turf.distance([coords[0].lng, coords[0].lat], [coords[coords.length-1].lng, coords[coords.length-1].lat], { units: 'kilometers' }) : 0;
+      
+      // Calcular ascenso y descenso
+      let asc = 0, desc = 0;
+      for (let i = 1; i < coords.length; i++) {
+        const d = (coords[i].ele || 0) - (coords[i-1].ele || 0);
+        if (d > 0) asc += d; else desc += Math.abs(d);
+      }
+      
+      // Tiempo y velocidad (de routeData o estimados)
+      let timeH = 0, speedKmh = 0;
+      if (routeData && routeData.seconds) {
+        timeH = routeData.seconds / 3600;
+        const distM = routeData.meters || (totalKm * 1000);
+        speedKmh = distM / routeData.seconds * 3.6;
+      } else {
+        // Estimación: 16 km/h promedio en ciclismo
+        timeH = totalKm / 16;
+        speedKmh = 16;
+      }
+      
+      // Pendiente máxima
+      const maxSlope = sSlopes.length ? Math.max(...sSlopes.map(Math.abs)) : 0;
+      
+      // Dificultad
+      let diffLabel = 'Fácil', diffClass = 'diff-easy';
+      if (maxSlope >= 15) { diffLabel = 'Extremo'; diffClass = 'diff-extreme'; }
+      else if (maxSlope >= 10) { diffLabel = 'Difícil'; diffClass = 'diff-hard'; }
+      else if (maxSlope >= 5) { diffLabel = 'Moderado'; diffClass = 'diff-moderate'; }
+      
+      // Actualizar DOM
+      const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      set('metric-distance', totalKm.toFixed(1) + ' km');
+      set('metric-time', timeH.toFixed(1) + ' h');
+      set('metric-ascent', '+' + Math.round(asc) + ' m');
+      set('metric-descent', Math.round(desc) + ' m');
+      set('metric-speed', speedKmh.toFixed(1) + ' km/h');
+      
+      const badge = document.getElementById('metric-difficulty-badge');
+      if (badge) {
+        badge.textContent = diffLabel;
+        badge.className = 'ml-auto px-2 py-0.5 rounded-full font-mono text-[10px] font-bold ' + diffClass;
+      }
     };
 
     const computeAscent = (coords) => {
@@ -3737,7 +3830,7 @@ document.getElementById('to-remove')?.addEventListener('click', () => {
         const idx = Math.round(ratio * (coords.length - 1));
         if (idx >= 0 && idx < coords.length) {
           const point = coords[idx];
-          if (elevationMarker) map.removeLayer(elevationMarker);
+          console.log('[ELEV] Marker en:', point.lat, point.lng); if (elevationMarker) map.removeLayer(elevationMarker);
           elevationMarker = L.circleMarker([point.lat, point.lng], {
             radius: 8,
             fillColor: '#fbbf24',
@@ -4040,13 +4133,13 @@ document.getElementById('to-remove')?.addEventListener('click', () => {
           interaction: { mode: 'index', intersect: false },
           plugins: {
             legend: {
-              labels: { color: '#6ee7b7', font: { family: 'ui-monospace, monospace', size: 11 } }
+              labels: { color: '#0f172a', font: { family: 'ui-monospace, monospace', size: 11 } }
             },
             tooltip: {
-              backgroundColor: 'rgba(74, 60, 46, 0.95)',
-              titleColor: '#6ee7b7',
-              bodyColor: '#d1fae5',
-              borderColor: '#34d399',
+              backgroundColor: 'rgba(15, 23, 42, 0.95)',
+              titleColor: '#ffffff',
+              bodyColor: '#e2e8f0',
+              borderColor: '#475569',
               borderWidth: 1,
               callbacks: {
                 afterBody: (context) => {
@@ -4059,21 +4152,21 @@ document.getElementById('to-remove')?.addEventListener('click', () => {
           },
           scales: {
             x: {
-              ticks: { color: '#6ee7b7', font: { family: 'ui-monospace, monospace', size: 10 } },
-              grid: { color: 'rgba(52, 211, 153, 0.1)' }
+              ticks: { color: '#0f172a', font: { family: 'ui-monospace, monospace', size: 10 } },
+              grid: { color: 'rgba(15, 23, 42, 0.08)' }
             },
             y: {
               type: 'linear',
               position: 'left',
-              title: { display: true, text: '°C', color: '#f59e0b', font: { family: 'ui-monospace, monospace', size: 11 } },
-              ticks: { color: '#f59e0b', font: { family: 'ui-monospace, monospace', size: 10 } },
-              grid: { color: 'rgba(245, 158, 11, 0.1)' }
+              title: { display: true, text: '°C', color: '#0f172a', font: { family: 'ui-monospace, monospace', size: 11 } },
+              ticks: { color: '#0f172a', font: { family: 'ui-monospace, monospace', size: 10 } },
+              grid: { color: 'rgba(15, 23, 42, 0.08)' }
             },
             y1: {
               type: 'linear',
               position: 'right',
-              title: { display: true, text: 'mm', color: '#3b82f6', font: { family: 'ui-monospace, monospace', size: 11 } },
-              ticks: { color: '#3b82f6', font: { family: 'ui-monospace, monospace', size: 10 } },
+              title: { display: true, text: 'mm', color: '#0f172a', font: { family: 'ui-monospace, monospace', size: 11 } },
+              ticks: { color: '#0f172a', font: { family: 'ui-monospace, monospace', size: 10 } },
               grid: { drawOnChartArea: false }
             }
           }
@@ -5370,7 +5463,12 @@ else initSupervivencia();
   /* Regla general: cualquier texto emerald -> gris oscuro */
   [data-sde-visor] [class*="text-emerald"] {
     color: #1f2937 !important;
-  }</style>
+  }
+  /* Badges de dificultad estilo Komoot */
+  [data-sde-visor] .diff-easy { background: #dcfce7 !important; color: #166534 !important; border: 1px solid #86efac !important; }
+  [data-sde-visor] .diff-moderate { background: #fef3c7 !important; color: #92400e !important; border: 1px solid #fcd34d !important; }
+  [data-sde-visor] .diff-hard { background: #fed7aa !important; color: #9a3412 !important; border: 1px solid #fdba74 !important; }
+  [data-sde-visor] .diff-extreme { background: #fee2e2 !important; color: #991b1b !important; border: 1px solid #fca5a5 !important; }</style>
 
 <!-- Modal de comparación (Feature 9) -->
 <!-- Modal de carga para comparación -->
