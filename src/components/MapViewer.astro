@@ -1800,6 +1800,7 @@ async function fetchAttractionsAlongRoute(coords) {
     let routeCoords = null;
     const attachElevationInteraction = (coords) => {
       routeCoords = coords;
+      window.routeCoords = coords;
       if (!elevationCanvas || !coords) return;
       const lerpAt = (pts, key, km) => {
         if (!pts || pts.length < 2) return 0;
@@ -2762,6 +2763,7 @@ const calculateRoute = async () => {
         const SERVICE_CATS = ['water','food','accommodation','bicycle','hotel','hostel','guest_house','camp_site','wilderness_hut','supermarket','restaurant','cafe','fuel','pharmacy','hospital','clinic'];
         const servicePois = routePOIs.filter(p => SERVICE_CATS.includes(p.c)).map(p => ({ lat: p.lat, lng: p.lon }));
         const routeCoords = withEle.map(c => ({ lat: c.lat, lng: c.lng }));
+        window.routeCoords = routeCoords;
         const remoteZones = calculateRemoteZones(routeCoords, servicePois);
             window.remoteZones = remoteZones;
             window.remoteZones = remoteZones;
