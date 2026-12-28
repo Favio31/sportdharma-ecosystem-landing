@@ -696,7 +696,7 @@ const inputCls = 'w-full px-3 py-2 rounded bg-emerald-950/60 border border-emera
 <!-- Botón flotante: reiniciar tutorial -->
 
 
-<button id="btn-restart-tutorial" onclick="if(window.restartTutorial) window.restartTutorial(); else { localStorage.removeItem('sde-onboarding-completed'); location.reload(); }" style="position:fixed;bottom:20px;right:20px;z-index:9999" class="p-2 rounded-full bg-slate-100 border border-slate-300 text-slate-900 hover:bg-slate-100 transition-colors" title="Reiniciar tutorial">
+<button id="btn-restart-tutorial" onclick="if(window.restartTutorial) window.restartTutorial(); else { localStorage.removeItem('sde-onboarding-completed'); location.reload(); }" style="position:fixed;top:9.5rem;right:1rem;z-index:9999;width:36px;height:36px;border-radius:6px;background:#4a3c2e;border:1px solid #3d3126;color:#f4f2ed;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0" class="p-2 rounded-full bg-slate-100 border border-slate-300 text-slate-900 hover:bg-slate-100 transition-colors" title="Reiniciar tutorial">
 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
 </button>
 
@@ -924,10 +924,10 @@ html body .leaflet-container .leaflet-control-attribution a{
   background:#4a3c2e!important;color:#e8e0d5!important;
 }
 /* separar-capas-i */
-html body .leaflet-container .leaflet-bottom .leaflet-control-layers{margin-bottom:52px!important}
+html body .leaflet-container .leaflet-bottom .leaflet-control-layers{margin-bottom:0!important}
 
 /* simetria-botones */
-html body .leaflet-container .leaflet-bottom .leaflet-control-layers{margin-bottom:52px!important}
+html body .leaflet-container .leaflet-bottom .leaflet-control-layers{margin-bottom:0!important}
 html body .leaflet-container .leaflet-control-locate{margin-bottom:52px!important}
 /* capas-nuclear */
 html body .leaflet-container .leaflet-control-layers{background:#4a3c2e!important;color:#fff!important;border:1px solid #3d3126!important;box-shadow:none!important}
@@ -972,8 +972,82 @@ html body .leaflet-container .leaflet-control-layers .leaflet-control-layers-tog
 html body .leaflet-container .leaflet-control-locate{margin-bottom:10px!important}
 /* ocultar-ubicacion-original */
 html body .leaflet-container .leaflet-control-locate{display:none!important}
-</style>
-<script>
+
+/* === Reposicionamiento controles derecha (Capas + i) === */
+/* Anular margin-bottom:52px que bloquea el movimiento */
+[data-sde-visor] html body .leaflet-container .leaflet-bottom .leaflet-control-layers {
+  margin-bottom: 0 !important;
+}
+[data-sde-visor] html body .leaflet-container .leaflet-control-locate {
+  margin-bottom: 0 !important;
+}
+/* Subir contenedor bottom-right completo (Capas + i juntos) */
+[data-sde-visor] .leaflet-bottom.leaflet-right {
+  bottom: 0 !important;
+  top: auto !important;
+}
+/* Separación entre Capas e i dentro del contenedor */
+[data-sde-visor] .leaflet-bottom.leaflet-right .leaflet-control {
+  margin-bottom: 0.5rem !important;
+}
+/* Capas e i arriba, atribución abajo */
+[data-sde-visor] .leaflet-control-layers {
+  position: fixed !important;
+  top: 8rem !important;
+  right: 1rem !important;
+  bottom: auto !important;
+  z-index: 9998 !important;
+}
+[data-sde-visor] #layers-info,
+[data-sde-visor] .info-btn,
+[data-sde-visor] .layers-info-btn {
+  position: fixed !important;
+  top: 12.5rem !important;
+  right: 1rem !important;
+  bottom: auto !important;
+  z-index: 9998 !important;
+}
+/* Atribución Leaflet visible sobre panel de elevación */
+[data-sde-visor] .leaflet-control-attribution {
+  background: rgba(244, 242, 237, 0.9) !important;
+  bottom: 0.5rem !important;
+  right: 1rem !important;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 10px;
+}
+/* Atribución al costado derecho del panel de elevación */
+[data-sde-visor] .leaflet-control-attribution {
+  position: fixed !important;
+  bottom: 0.5rem !important;
+  right: 80px !important;
+  background: rgba(244, 242, 237, 0.95) !important;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 9px;
+  z-index: 1000;
+}
+/* Alineación botones derecha */
+[data-sde-visor] .leaflet-control-layers {
+  position: fixed !important;
+  top: 7.5rem !important;
+  right: 1rem !important;
+  bottom: auto !important;
+  z-index: 9998 !important;
+}
+
+/* Atribución visible abajo a la derecha */
+[data-sde-visor] .leaflet-control-attribution {
+  position: fixed !important;
+  bottom: 0.5rem !important;
+  right: 1rem !important;
+  background: rgba(244, 242, 237, 0.95) !important;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 9px;
+  z-index: 1000 !important;
+}</style>
+<script type="module">
   
   import L from 'leaflet';
 import { maplibreGL } from '@maplibre/maplibre-gl-leaflet';
@@ -5500,7 +5574,57 @@ else initSupervivencia();
   </div>
 </div>
 
-<link rel="stylesheet" href="/leaflet-fix.css">
+
+
+<!-- Botón flotante + Modal de comentarios Garrul -->
+<button id="comments-fab" aria-label="Ver comentarios" style="position:fixed;top:5rem;right:1rem;z-index:9998;width:36px;height:36px;border-radius:6px;background:#4a3c2e;border:1px solid #3d3126;color:#f4f2ed;font-size:1rem;cursor:pointer;box-shadow:none;display:flex;align-items:center;justify-content:center">💬</button>
+<div id="comments-modal" class="fixed inset-0 z-[10000] hidden items-center justify-center bg-black/50 backdrop-blur-sm">
+  <div class="bg-[#f4f2ed] w-[min(92vw,640px)] max-h-[85vh] overflow-y-auto rounded-lg border border-emerald-900/20 shadow-2xl">
+    <div class="sticky top-0 flex items-center justify-between px-4 py-3 bg-[#022c22] rounded-t-lg">
+      <h3 class="text-emerald-300 font-mono text-sm">💬 Comentarios de la comunidad</h3>
+      <button id="close-comments-modal" class="text-slate-300 hover:text-white text-xl leading-none">×</button>
+    </div>
+    <div class="p-4">
+      <div id="garrul" data-slug="visor" data-api="https://garrul.faviosuenosapedal.workers.dev" data-title="Visor SportDharma" data-url="http://localhost:4321/es/visor/"></div>
+      <script src="https://garrul.faviosuenosapedal.workers.dev/embed.js" defer></script>
+    </div>
+  </div>
+</div>
+<script>
+// Reposicionar botones después de que el mapa cargue
+setTimeout(() => {
+  // 1. Mover botón "i" (btn-restart-tutorial) a top:9.5rem
+  const btnI = document.getElementById('btn-restart-tutorial');
+  if (btnI) {
+    btnI.style.cssText = 'position:fixed;top:9.5rem;right:1rem;z-index:9999;width:36px;height:36px;border-radius:6px;background:#4a3c2e;border:1px solid #3d3126;color:#f4f2ed;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0';
+  }
+
+  // 2. Mover Capas a top:7.5rem
+  const layersControl = document.querySelector('.leaflet-control-layers');
+  if (layersControl) {
+    layersControl.style.cssText = 'position:fixed;top:7.5rem;right:1rem;z-index:9998;bottom:auto;margin:0';
+  }
+
+  // 3. Mover atribución a bottom:0.5rem, visible
+  const attribution = document.querySelector('.leaflet-control-attribution');
+  if (attribution) {
+    attribution.style.cssText = 'position:fixed;bottom:0.5rem;right:1rem;background:rgba(244,242,237,0.95);border-radius:4px;padding:2px 6px;font-size:9px;z-index:1000';
+  }
+}, 500);
+</script>
+<script>
+  document.getElementById('comments-fab')?.addEventListener('click', function(){
+    var m = document.getElementById('comments-modal');
+    m.classList.remove('hidden'); m.classList.add('flex');
+  });
+  document.getElementById('close-comments-modal')?.addEventListener('click', function(){
+    var m = document.getElementById('comments-modal');
+    m.classList.add('hidden'); m.classList.remove('flex');
+  });
+  document.getElementById('comments-modal')?.addEventListener('click', function(e){
+    if (e.target === this) { this.classList.add('hidden'); this.classList.remove('flex'); }
+  });
+</script><link rel="stylesheet" href="/leaflet-fix.css">
 
 <script>
   // Modificar botón de ubicación: verde → marrón
