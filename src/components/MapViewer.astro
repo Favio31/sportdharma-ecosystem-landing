@@ -5564,5 +5564,14 @@ else initSupervivencia();
     }
   }
   setTimeout(fix,600); setTimeout(fix,1500); setTimeout(fix,3000);
+
+  setTimeout(function(){
+    var att = document.querySelector('.leaflet-control-attribution');
+    if(att){
+      var force = function(){ att.querySelectorAll('a').forEach(function(a){ a.setAttribute('target','_blank'); a.setAttribute('rel','noopener'); }); };
+      force();
+      new MutationObserver(force).observe(att, {childList:true, subtree:true});
+    }
+  }, 1000);
 })();
 </script>
