@@ -5573,5 +5573,14 @@ else initSupervivencia();
       new MutationObserver(force).observe(att, {childList:true, subtree:true});
     }
   }, 1000);
+
+  setTimeout(function(){
+    var att = document.querySelector('.leaflet-control-attribution');
+    if(att){
+      var force = function(){ att.querySelectorAll('a').forEach(function(a){ a.setAttribute('target','_blank'); a.setAttribute('rel','noopener'); }); };
+      force();
+      new MutationObserver(force).observe(att, {childList:true, subtree:true});
+    }
+  }, 1000);
 })();
 </script>
