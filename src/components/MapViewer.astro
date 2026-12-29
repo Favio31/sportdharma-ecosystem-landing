@@ -5526,10 +5526,10 @@ else initSupervivencia();
 <div id="comments-modal" class="fixed inset-0 z-[10000] hidden items-center justify-center bg-black/50 backdrop-blur-sm">
   <div class="bg-[#f4f2ed] w-[min(94vw,680px)] max-h-[86vh] overflow-y-auto rounded-2xl border border-[#d6d0c4] shadow-2xl animate-[grIn_.18s_ease-out]">
     <div class="sticky top-0 flex items-center justify-between px-4 py-3 bg-[#4a3c2e] rounded-t-lg">
-      <h3 class="text-emerald-300 font-mono text-sm">💬 Comentarios de la comunidad</h3>
+      <h3 class="text-white font-bold font-mono text-sm">💬 Comentarios de la comunidad</h3>
       <button id="close-comments-modal" class="text-slate-300 hover:text-white text-xl leading-none">×</button>
     </div>
-    <div class="p-4"><div class="mb-4 p-3 bg-[#e8e2d6] rounded-lg border border-[#d6d0c4]"><div class="text-sm text-[#4a3c2e] font-semibold mb-2">¿Tenés cuenta de GitHub?</div><div class="text-xs text-[#6b5d4f] mb-2">Iniciá sesión para obtener insignia de verificado</div></div><div id="garrul" data-theme="light" data-lang="es" data-slug="visor" data-api="https://garrul.faviosuenosapedal.workers.dev" data-title="Visor SportDharma"></div></div>
+    <div class="p-4"><div class="mb-4 p-3 bg-[#4a3c2e] rounded-lg border border-[#3d3126]"><div class="text-sm text-[#f4f2ed] font-semibold mb-2">¿Tenés cuenta de GitHub?</div><div class="text-xs text-[#d6d0c4] mb-2">Iniciá sesión para obtener insignia de verificado</div><button id="gh-login-btn" class="mt-1 inline-flex items-center gap-2 px-3 py-1.5 rounded bg-[#f4f2ed] text-[#1f2937] font-mono text-xs font-bold hover:bg-white transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.05-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23.96-.27 1.98-.4 3-.41 1.02.01 2.04.14 3 .41 2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.02 3.28 0 .32.21.7.83.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>GitHub</button></div><div id="garrul" data-theme="light" data-lang="es" data-slug="visor" data-api="https://garrul.faviosuenosapedal.workers.dev" data-title="Visor SportDharma"></div></div>
   </div>
 </div>
 <script src="https://garrul.faviosuenosapedal.workers.dev/embed.js" defer></script>
@@ -5624,29 +5624,35 @@ else initSupervivencia();
     if(!root) return;
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
     var n; while((n = w.nextNode())){ var t = n.nodeValue.trim(); if(dict[t]) n.nodeValue = n.nodeValue.replace(t, dict[t]); }
-    root.querySelectorAll('[placeholder]').forEach(function(el){ if(dict[el.placeholder]) el.placeholder = dict[el.placeholder]; }
-    // Inyectar nota de privacidad debajo del campo nombre
-    var nameField = sr.querySelector('input[placeholder*="Tu nombre"]');
-    if (nameField && !sr.querySelector('.privacy-note')) {
-      var note = document.createElement('div');
-      note.className = 'privacy-note';
-      note.style.cssText = 'font-size:11px;color:#6b5d4f;margin-top:4px;font-style:italic';
-      note.textContent = 'Respetamos tu privacidad: no pedimos correo ni datos personales.';
-      nameField.parentNode.insertBefore(note, nameField.nextSibling);
-    }
-    // Inyectar estilo para toolbar marrón
-    if (!sr.querySelector('#toolbar-style')) {
-      var style = document.createElement('style');
-      style.id = 'toolbar-style';
-      style.textContent = '.gr-toolbar { background: #e8e2d6 !important; border: 1px solid #d6d0c4 !important; border-radius: 6px !important; padding: 4px !important; } .gr-toolbar-btn { background: #f4f2ed !important; border-color: #d6d0c4 !important; color: #4a3c2e !important; } .gr-toolbar-btn:hover { background: #e8e2d6 !important; border-color: #4a3c2e !important; }';
-      sr.appendChild(style);
-    });
+    root.querySelectorAll('[placeholder]').forEach(function(el){ if(dict[el.placeholder]) el.placeholder = dict[el.placeholder]; });
   }
   function watch(){
     var host = document.getElementById('garrul'); if(!host) return;
     var sr = host.shadowRoot; if(!sr) return;
     tr(sr);
+    var nameInput = sr.querySelector('input[name="name"], .gr-name-input');
+    if (nameInput) nameInput.placeholder = 'Tu nombre (opcional)';
     new MutationObserver(function(){ tr(sr); }).observe(sr, {childList:true, subtree:true, characterData:true});
+    // Ocultar signin nativo de Garrul (lo reemplazamos por nuestro botón)
+    if (!sr.querySelector('#hide-signin')) {
+      var hs = document.createElement('style');
+      hs.id = 'hide-signin';
+      hs.textContent = '.gr-signin{display:none !important}';
+      sr.appendChild(hs);
+    }
+    // Enlazar nuestro botón GitHub al flujo nativo
+    var ghBtn = document.getElementById('gh-login-btn');
+    if (ghBtn) {
+      ghBtn.onclick = function(){
+        var nat = sr.querySelector('.gr-signin button');
+        if (nat) nat.click();
+        else {
+          var api = document.getElementById('garrul').dataset.api;
+          var ret = encodeURIComponent(window.location.origin);
+          window.open(api + '/api/v1/auth/github/start?return=' + ret, 'garrul-oauth', 'width=520,height=640');
+        }
+      };
+    }
   }
   setTimeout(watch, 1200); setTimeout(watch, 2500);
 })();
