@@ -5665,7 +5665,23 @@ else initSupervivencia();
     }
     sr.querySelectorAll('.gr-verified').forEach(function(b){ b.title='Verificado con GitHub'; });
   }
-  setTimeout(watch, 1200); setTimeout(watch, 2500); setTimeout(styleCards, 1400); setTimeout(styleCards, 2800);
+
+  function styleCards(){
+    var host = document.getElementById('garrul'); if(!host||!host.shadowRoot) return;
+    var sr = host.shadowRoot;
+    if(!sr.querySelector('#card-style')){
+      var cs = document.createElement('style'); cs.id='card-style';
+      cs.textContent = '.gr-thread{margin-bottom:16px}.gr-comment{background:#fff;border:1px solid #e5e0d5;border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(74,60,46,.06);gap:14px;transition:box-shadow .18s,border-color .18s,transform .18s}.gr-comment:hover{box-shadow:0 6px 20px rgba(74,60,46,.10);border-color:#c8c0b0;transform:translateY(-1px)}.gr-avatar{width:44px;height:44px;box-shadow:0 0 0 2px #f4f2ed,0 0 0 3px #d6d0c4;border-radius:50%}.gr-main{flex:1;min-width:0}.gr-meta{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}.gr-name{font-size:15px;font-weight:700;color:#1f2937;letter-spacing:-.01em}.gr-verified{background:#d1fae5;color:#065f46;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}.gr-time{color:#9ca3af;font-size:12px}.gr-body{font-size:14px;line-height:1.65;color:#374151;margin-top:8px}.gr-body p{margin:.4em 0}.gr-votes{display:flex;align-items:center;gap:0;border:1px solid #e5e0d5;border-radius:999px;overflow:hidden;margin-top:12px;width:fit-content;background:#faf9f6}.gr-vote{border:none;border-radius:0;width:34px;height:34px;background:transparent;color:#6b7280;display:flex;align-items:center;justify-content:center}.gr-vote:hover{background:#f0ede5;color:#4a3c2e}.gr-vote-score{padding:0 10px;font-size:13px;font-weight:700;color:#4a3c2e;background:#faf9f6;border-left:1px solid #e5e0d5;border-right:1px solid #e5e0d5;display:flex;align-items:center;gap:4px}.gr-vote-score::before{content:"🚲";font-size:14px}.gr-reactions{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}.gr-reaction{border:1px solid #e5e0d5;background:#faf9f6;color:#4a3c2e;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;box-shadow:0 1px 2px rgba(74,60,46,.05);transition:all .12s}.gr-reaction:hover{border-color:#4a3c2e;background:#f0ede5}.gr-reaction[data-mine="1"]{background:#d1fae5;border-color:#047857;color:#065f46}.gr-actions{border-top:1px solid #f0ede5;padding-top:10px;margin-top:12px;gap:16px;display:flex;flex-wrap:wrap}.gr-actions button{font-size:12px;font-weight:600;color:#6b7280;transition:color .12s;display:flex;align-items:center;gap:4px}.gr-actions button:hover{color:#047857}.gr-empty{background:#fff;border:1px dashed #d6d0c4;border-radius:12px;padding:32px;color:#6b7280;font-size:14px;text-align:center}.gr-loadmore{border:1px solid #d6d0c4;background:#faf9f6;color:#4a3c2e;font-weight:600;border-radius:999px;padding:9px 20px;font-size:13px}.gr-loadmore:hover{background:#f0ede5;border-color:#4a3c2e}.gr-threadbar{border-top:1px solid #f0ede5;padding-top:12px;margin-top:16px}.gr-sort select{border:1px solid #e5e0d5;background:#faf9f6;color:#4a3c2e;font-weight:600;border-radius:8px;padding:6px 10px;font-size:13px}.gr-reply-form{margin-top:12px;padding:12px;background:#faf9f6;border-radius:10px;border:1px solid #e5e0d5}.gr-reply-form textarea{border:1px solid #e5e0d5;border-radius:8px;padding:10px;font-size:14px}.gr-reply-form button[type=submit]{background:#4a3c2e;color:#f4f2ed;border:none;border-radius:8px;padding:8px 16px;font-weight:600;font-size:13px}.gr-reply-form button[type=submit]:hover{background:#3d3126}';
+      sr.appendChild(cs);
+    }
+    sr.querySelectorAll('.gr-verified').forEach(function(b){ b.title='Verificado con GitHub'; });
+    sr.querySelectorAll('.gr-actions button').forEach(function(b){
+      var t = b.textContent.trim();
+      if(t==='Reply') b.innerHTML='👍 Útil';
+      else if(t==='Report') b.innerHTML='🚩 Reportar';
+    });
+  }
+  setTimeout(watch, 1200); setTimeout(watch, 2500); setTimeout(styleCards, 1400); setTimeout(styleCards, 2800); setTimeout(styleCards, 1400); setTimeout(styleCards, 2800);
 })();
 </script>
 
