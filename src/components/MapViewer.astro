@@ -5539,3 +5539,44 @@ else initSupervivencia();
     }
   }, 1000);
 </script>
+
+<script>
+(function(){
+  function fix(){
+    var layers = document.querySelector('.leaflet-control-layers');
+    if(layers){
+      layers.style.setProperty('position','fixed','important');
+      layers.style.setProperty('top','7.5rem','important');
+      layers.style.setProperty('right','1rem','important');
+      layers.style.setProperty('bottom','auto','important');
+      layers.style.setProperty('margin','0','important');
+      layers.style.setProperty('z-index','9998','important');
+    }
+    var bi = document.getElementById('btn-restart-tutorial');
+    if(bi){
+      bi.style.setProperty('position','fixed','important');
+      bi.style.setProperty('top','10rem','important');
+      bi.style.setProperty('right','1rem','important');
+      bi.style.setProperty('bottom','auto','important');
+      bi.style.setProperty('width','36px','important');
+      bi.style.setProperty('height','36px','important');
+      bi.style.setProperty('z-index','9999','important');
+    }
+    var att = document.querySelector('.leaflet-control-attribution');
+    if(att){
+      att.style.setProperty('position','fixed','important');
+      att.style.setProperty('bottom','0.5rem','important');
+      att.style.setProperty('right','1rem','important');
+      att.style.setProperty('background','rgba(244,242,237,0.95)','important');
+      att.style.setProperty('color','#334155','important');
+      att.style.setProperty('display','block','important');
+      att.style.setProperty('visibility','visible','important');
+      att.style.setProperty('opacity','1','important');
+      att.style.setProperty('z-index','1000','important');
+      att.style.setProperty('padding','2px 6px','important');
+      att.style.setProperty('border-radius','4px','important');
+    }
+  }
+  setTimeout(fix,600); setTimeout(fix,1500); setTimeout(fix,3000);
+})();
+</script>
