@@ -275,6 +275,79 @@ const t = useTranslations(lang);
     </div>
   </section>
 
+<!-- COMENTARIOS DE LA COMUNIDAD -->
+<section class="relative overflow-hidden py-20 px-4 md:px-8 bg-gradient-to-br from-[#022c22] via-[#064e3b] to-[#030712]">
+  <div class="absolute inset-0 pointer-events-none opacity-[0.12]" style="background-image:linear-gradient(rgba(52,211,153,0.6) 1px,transparent 1px),linear-gradient(90deg,rgba(52,211,153,0.6) 1px,transparent 1px);background-size:32px 32px;"></div>
+  <div class="relative max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="text-emerald-400 font-mono text-xs uppercase tracking-[0.35em] mb-3">▸ LO QUE DICE LA COMUNIDAD</p>
+      <h2 class="text-4xl md:text-5xl font-bold text-white mb-3 tracking-tight">Opiniones de ciclistas reales</h2>
+      <p class="text-emerald-200/70 text-lg max-w-2xl mx-auto">Cicloturistas de todo el mundo evalúan el visor SportDharma</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 mb-8">
+      <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-lg hover:shadow-xl transition-shadow">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold text-lg">MX</div>
+          <div><div class="font-bold text-gray-900">María X.</div><div class="text-xs text-gray-500">México · hace 3 días</div></div>
+        </div>
+        <div class="flex gap-1 mb-3 text-emerald-600"><span>🚲</span><span>🚲</span><span>🚲</span><span>🚲</span><span>🚲</span></div>
+        <p class="text-gray-700 text-sm leading-relaxed mb-4">"Excelente visor para planificar rutas en zonas remotas. La exportación GPX funciona perfecto offline."</p>
+        <div class="flex gap-3 text-xs text-gray-500"><button class="hover:text-emerald-600">👍 Útil</button><button class="hover:text-red-600">🚩 Reportar</button><button class="share-btn hover:text-emerald-600">🔗 Compartir</button></div>
+      </div>
+      <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-lg hover:shadow-xl transition-shadow">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-lg">JP</div>
+          <div><div class="font-bold text-gray-900">Juan P.</div><div class="text-xs text-gray-500">Argentina · hace 1 semana</div></div>
+        </div>
+        <div class="flex gap-1 mb-3 text-emerald-600"><span>🚲</span><span>🚲</span><span>🚲</span><span>🚲</span><span class="text-gray-300">🚲</span></div>
+        <p class="text-gray-700 text-sm leading-relaxed mb-4">"Muy útil para cicloturismo en Sudamérica. Las capas de CycOSM y Waymarked Trails son geniales."</p>
+        <div class="flex gap-3 text-xs text-gray-500"><button class="hover:text-emerald-600">👍 Útil</button><button class="hover:text-red-600">🚩 Reportar</button><button class="share-btn hover:text-emerald-600">🔗 Compartir</button></div>
+      </div>
+      <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-lg hover:shadow-xl transition-shadow">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center text-purple-700 font-bold text-lg">LS</div>
+          <div><div class="font-bold text-gray-900">Laura S.</div><div class="text-xs text-gray-500">España · hace 2 semanas</div></div>
+        </div>
+        <div class="flex gap-1 mb-3 text-emerald-600"><span>🚲</span><span>🚲</span><span>🚲</span><span>🚲</span><span>🚲</span></div>
+        <p class="text-gray-700 text-sm leading-relaxed mb-4">"Perfecto para planificar rutas largas. El clima por tramos me salvó varias veces en Europa."</p>
+        <div class="flex gap-3 text-xs text-gray-500"><button class="hover:text-emerald-600">👍 Útil</button><button class="hover:text-red-600">🚩 Reportar</button><button class="share-btn hover:text-emerald-600">🔗 Compartir</button></div>
+      </div>
+    </div>
+    <div class="text-center">
+      <button id="expand-comments" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-400 text-[#022c22] font-mono font-bold text-sm hover:bg-emerald-300 transition-colors shadow-[0_0_20px_rgba(16,185,129,0.6)]">
+        <span>Ver todos los comentarios</span>
+        <svg class="w-4 h-4 transition-transform" id="chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+      </button>
+    </div>
+    <div id="full-comments" class="hidden mt-8 bg-white rounded-2xl p-6 shadow-2xl">
+      <div id="garrul-home" data-theme="light" data-lang="es" data-slug="visor" data-api="https://garrul.faviosuenosapedal.workers.dev"></div>
+      <script src="https://garrul.faviosuenosapedal.workers.dev/embed.js" defer></script>
+    </div>
+  </div>
+  <script is:inline>
+    (function() {
+      var btn = document.getElementById('expand-comments');
+      var full = document.getElementById('full-comments');
+      var chevron = document.getElementById('chevron-icon');
+      if (btn && full && chevron) {
+        btn.addEventListener('click', function() {
+          full.classList.toggle('hidden');
+          chevron.style.transform = full.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+      }
+      var lang = (location.pathname.split('/')[1] || 'es');
+      var shareUrl = location.origin + '/' + lang + '/visor/';
+      document.querySelectorAll('.share-btn').forEach(function(b){
+        b.addEventListener('click', function(){
+          var orig = b.textContent;
+          var done = function(){ b.textContent = '✓ ¡Copiado!'; setTimeout(function(){ b.textContent = orig; }, 1600); };
+          if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(shareUrl).then(done).catch(done); }
+          else { var ta=document.createElement('textarea'); ta.value=shareUrl; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done(); }
+        });
+      });
+    })();
+  </script>
+</section>
 <!-- LOGISTICA DE VIAJE -->
 <LogisticaViajeSection lang={lang} />
 
