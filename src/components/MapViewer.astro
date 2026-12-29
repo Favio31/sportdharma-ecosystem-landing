@@ -5632,7 +5632,7 @@ else initSupervivencia();
     tr(sr);
     var nameInput = sr.querySelector('input[name="name"], .gr-name-input');
     if (nameInput) nameInput.placeholder = 'Tu nombre (opcional)';
-    new MutationObserver(function(){ tr(sr); }).observe(sr, {childList:true, subtree:true, characterData:true});
+    new MutationObserver(function(){ tr(sr); styleCards(); }).observe(sr, {childList:true, subtree:true, characterData:true});
     // Ocultar signin nativo de Garrul (lo reemplazamos por nuestro botón)
     if (!sr.querySelector('#hide-signin')) {
       var hs = document.createElement('style');
@@ -5654,7 +5654,18 @@ else initSupervivencia();
       };
     }
   }
-  setTimeout(watch, 1200); setTimeout(watch, 2500);
+
+  function styleCards(){
+    var host = document.getElementById('garrul'); if(!host||!host.shadowRoot) return;
+    var sr = host.shadowRoot;
+    if(!sr.querySelector('#card-style')){
+      var cs = document.createElement('style'); cs.id='card-style';
+      cs.textContent = '.gr-thread{margin-bottom:14px}.gr-comment{background:#fff;border:1px solid #e5e0d5;border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px rgba(74,60,46,.06);gap:12px;transition:box-shadow .15s,border-color .15s}.gr-comment:hover{box-shadow:0 4px 14px rgba(74,60,46,.10);border-color:#d6d0c4}.gr-avatar{width:42px;height:42px;box-shadow:0 0 0 2px #f4f2ed,0 0 0 3px #d6d0c4}.gr-name{font-size:15px;font-weight:700;color:#1f2937;letter-spacing:-.01em}.gr-verified{background:#d1fae5;color:#065f46;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}.gr-time{color:#9ca3af;font-size:12px}.gr-meta{gap:8px}.gr-body{font-size:14px;line-height:1.65;color:#374151;margin-top:6px}.gr-votes{gap:0;border:1px solid #e5e0d5;border-radius:999px;overflow:hidden;margin-top:10px;width:fit-content}.gr-vote{border:none;border-radius:0;width:32px;height:32px;background:#faf9f6;color:#6b7280}.gr-vote:hover{background:#f0ede5;color:#4a3c2e}.gr-vote-score{padding:0 8px;font-size:12px;font-weight:700;color:#4a3c2e;background:#faf9f6;border-left:1px solid #e5e0d5;border-right:1px solid #e5e0d5}.gr-reactions{margin-top:10px}.gr-reaction{border:1px solid #e5e0d5;background:#faf9f6;color:#4a3c2e;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;box-shadow:0 1px 2px rgba(74,60,46,.05)}.gr-reaction:hover{border-color:#4a3c2e}.gr-reaction[data-mine="1"]{background:#d1fae5;border-color:#047857;color:#065f46}.gr-actions{border-top:1px solid #f0ede5;padding-top:8px;margin-top:10px;gap:14px}.gr-actions button{font-size:12px;font-weight:600;color:#6b7280;transition:color .12s}.gr-actions button:hover{color:#047857}.gr-empty{background:#fff;border:1px dashed #d6d0c4;border-radius:14px;padding:28px;color:#6b7280;font-size:14px}.gr-loadmore{border:1px solid #d6d0c4;background:#faf9f6;color:#4a3c2e;font-weight:600;border-radius:999px;padding:8px 18px}.gr-loadmore:hover{background:#f0ede5;border-color:#4a3c2e}.gr-threadbar{border-top:1px solid #f0ede5;padding-top:10px}.gr-sort select{border:1px solid #e5e0d5;background:#faf9f6;color:#4a3c2e;font-weight:600;border-radius:8px}';
+      sr.appendChild(cs);
+    }
+    sr.querySelectorAll('.gr-verified').forEach(function(b){ b.title='Verificado con GitHub'; });
+  }
+  setTimeout(watch, 1200); setTimeout(watch, 2500); setTimeout(styleCards, 1400); setTimeout(styleCards, 2800);
 })();
 </script>
 
