@@ -972,7 +972,26 @@ html body .leaflet-container .leaflet-control-layers .leaflet-control-layers-tog
 html body .leaflet-container .leaflet-control-locate{margin-bottom:10px!important}
 /* ocultar-ubicacion-original */
 html body .leaflet-container .leaflet-control-locate{display:none!important}
-</style>
+
+/* Tema Garrul alineado a SportDharma (vars heredadas al Shadow DOM) */
+#garrul {
+  --garrul-bg: transparent;
+  --garrul-surface: #ffffff;
+  --garrul-input-bg: #ffffff;
+  --garrul-border: #d6d0c4;
+  --garrul-fg: #1f2937;
+  --garrul-muted: #6b7280;
+  --garrul-accent: #4a3c2e;
+  --garrul-accent-hover: #3d3126;
+  --garrul-accent-fg: #f4f2ed;
+  --garrul-link: #047857;
+  --garrul-badge-bg: #d1fae5;
+  --garrul-badge-fg: #065f46;
+  --garrul-radius: 8px;
+  --garrul-shadow: none;
+  --garrul-font-size: 14px;
+}
+@keyframes grIn { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }</style>
 <script>
   
   import L from 'leaflet';
@@ -5505,12 +5524,12 @@ else initSupervivencia();
 <!-- Botón flotante + Modal de comentarios Garrul -->
 <button id="comments-fab" aria-label="Ver comentarios" style="position:fixed;top:5rem;right:1rem;z-index:9998;width:36px;height:36px;border-radius:6px;background:#4a3c2e;border:1px solid #3d3126;color:#f4f2ed;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center">💬</button>
 <div id="comments-modal" class="fixed inset-0 z-[10000] hidden items-center justify-center bg-black/50 backdrop-blur-sm">
-  <div class="bg-[#f4f2ed] w-[min(92vw,640px)] max-h-[85vh] overflow-y-auto rounded-lg border border-emerald-900/20 shadow-2xl">
+  <div class="bg-[#f4f2ed] w-[min(94vw,680px)] max-h-[86vh] overflow-y-auto rounded-2xl border border-[#d6d0c4] shadow-2xl animate-[grIn_.18s_ease-out]">
     <div class="sticky top-0 flex items-center justify-between px-4 py-3 bg-[#022c22] rounded-t-lg">
       <h3 class="text-emerald-300 font-mono text-sm">💬 Comentarios de la comunidad</h3>
       <button id="close-comments-modal" class="text-slate-300 hover:text-white text-xl leading-none">×</button>
     </div>
-    <div class="p-4"><div id="garrul" data-slug="visor" data-api="https://garrul.faviosuenosapedal.workers.dev" data-title="Visor SportDharma"></div></div>
+    <div class="p-4"><div id="garrul" data-theme="light" data-lang="es" data-slug="visor" data-api="https://garrul.faviosuenosapedal.workers.dev" data-title="Visor SportDharma"></div></div>
   </div>
 </div>
 <script src="https://garrul.faviosuenosapedal.workers.dev/embed.js" defer></script>
@@ -5582,5 +5601,37 @@ else initSupervivencia();
       new MutationObserver(force).observe(att, {childList:true, subtree:true});
     }
   }, 1000);
+})();
+</script>
+
+<script>
+(function(){
+  var modal = document.getElementById('comments-modal');
+  if (modal) {
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+    });
+  }
+  var dict = {
+    'Your name':'Tu nombre','Add a comment…':'Escribe un comentario…','Post comment':'Publicar comentario',
+    'Be the first to comment.':'Sé el primero en comentar.','Sign in to get a verified badge:':'Inicia sesión para obtener la insignia verificada:',
+    'Styling with Markdown is supported':'Formato con Markdown disponible','Write':'Escribir','Preview':'Vista previa',
+    'Email me about new comments':'Avisarme por correo sobre nuevos comentarios','Not you? Clear saved details':'¿No eres tú? Borrar datos guardados',
+    'Loading…':'Cargando…','verified':'verificado','pinned':'destacado','Reply':'Responder','Edit':'Editar','Delete':'Eliminar',
+    'Report':'Reportar','Cancel':'Cancelar','Save':'Guardar','Comment posted':'Comentario publicado','Load older comments':'Cargar comentarios anteriores'
+  };
+  function tr(root){
+    if(!root) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var n; while((n = w.nextNode())){ var t = n.nodeValue.trim(); if(dict[t]) n.nodeValue = n.nodeValue.replace(t, dict[t]); }
+    root.querySelectorAll('[placeholder]').forEach(function(el){ if(dict[el.placeholder]) el.placeholder = dict[el.placeholder]; });
+  }
+  function watch(){
+    var host = document.getElementById('garrul'); if(!host) return;
+    var sr = host.shadowRoot; if(!sr) return;
+    tr(sr);
+    new MutationObserver(function(){ tr(sr); }).observe(sr, {childList:true, subtree:true, characterData:true});
+  }
+  setTimeout(watch, 1200); setTimeout(watch, 2500);
 })();
 </script>
