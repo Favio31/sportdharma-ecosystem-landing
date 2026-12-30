@@ -5534,37 +5534,18 @@ else initSupervivencia();
   <div class="bg-[#f4f2ed] rounded-lg p-4 border border-[#d6d0c4]">
     <h4 class="text-sm font-bold text-[#4a3c2e] mb-3">Dejá tu review</h4>
     
-    <!-- Select país -->
-    <select id="review-country" class="w-full px-3 py-2 rounded-lg border border-[#d6d0c4] bg-white text-sm mb-3 text-gray-900">
-      <option value="🇦🇷">🇦🇷 Argentina</option>
-      <option value="🇧🇴">🇧🇴 Bolivia</option>
-      <option value="🇧🇷">🇧🇷 Brasil</option>
-      <option value="🇨🇱">🇨🇱 Chile</option>
-      <option value="🇨🇴">🇨🇴 Colombia</option>
-      <option value="🇨🇷">🇨🇷 Costa Rica</option>
-      <option value="🇨🇺">🇨🇺 Cuba</option>
-      <option value="🇪🇨">🇪🇨 Ecuador</option>
-      <option value="🇪🇸">🇪🇸 España</option>
-      <option value="🇫🇷">🇫🇷 Francia</option>
-      <option value="🇩🇪">🇩🇪 Alemania</option>
-      <option value="🇬🇹">🇬🇹 Guatemala</option>
-      <option value="🇲🇽">🇲🇽 México</option>
-      <option value="🇵🇪">🇵🇪 Perú</option>
-      <option value="🇵🇹">🇵🇹 Portugal</option>
-      <option value="🇺🇸">🇺🇸 Estados Unidos</option>
-      <option value="🇺🇾">🇺🇾 Uruguay</option>
-      <option value="🇻🇪">🇻🇪 Venezuela</option>
-      <option value="🇱🇦">🇱🇦 Laos</option>
-      <option value="🌍">🌍 Otro</option>
-    </select>
+<select id="review-country" class="w-full px-3 py-2 rounded-lg border border-[#d6d0c4] bg-white text-sm mb-3 text-gray-900"></select>
     
-    <!-- Rating bicicletas -->
-    <div class="flex gap-2 mb-3">
-      <button class="bike-btn text-2xl opacity-40 hover:opacity-100 transition-opacity" data-rating="1">🚲</button>
-      <button class="bike-btn text-2xl opacity-40 hover:opacity-100 transition-opacity" data-rating="2">🚲</button>
-      <button class="bike-btn text-2xl opacity-40 hover:opacity-100 transition-opacity" data-rating="3">🚲</button>
-      <button class="bike-btn text-2xl opacity-40 hover:opacity-100 transition-opacity" data-rating="4">🚲</button>
-      <button class="bike-btn text-2xl opacity-40 hover:opacity-100 transition-opacity" data-rating="5">🚲</button>
+    <!-- Rating bicicletas (cuadrados tipo Trustpilot) -->
+    <div class="mb-3">
+      <label class="text-xs font-semibold text-[#4a3c2e] mb-2 block">Calificá el visor (1-5 bicicletas)</label>
+      <div class="flex gap-1">
+        <button class="bike-box w-10 h-10 rounded border-2 border-gray-300 bg-gray-100 text-gray-600 flex items-center justify-center transition-all hover:border-emerald-500" data-rating="1"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h-3l-2 4-3-2-2 3M9 17h3l2-4 3 2h2"/></svg></button>
+        <button class="bike-box w-10 h-10 rounded border-2 border-gray-300 bg-gray-100 text-gray-600 flex items-center justify-center transition-all hover:border-emerald-500" data-rating="2"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h-3l-2 4-3-2-2 3M9 17h3l2-4 3 2h2"/></svg></button>
+        <button class="bike-box w-10 h-10 rounded border-2 border-gray-300 bg-gray-100 text-gray-600 flex items-center justify-center transition-all hover:border-emerald-500" data-rating="3"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h-3l-2 4-3-2-2 3M9 17h3l2-4 3 2h2"/></svg></button>
+        <button class="bike-box w-10 h-10 rounded border-2 border-gray-300 bg-gray-100 text-gray-600 flex items-center justify-center transition-all hover:border-emerald-500" data-rating="4"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h-3l-2 4-3-2-2 3M9 17h3l2-4 3 2h2"/></svg></button>
+        <button class="bike-box w-10 h-10 rounded border-2 border-gray-300 bg-gray-100 text-gray-600 flex items-center justify-center transition-all hover:border-emerald-500" data-rating="5"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h-3l-2 4-3-2-2 3M9 17h3l2-4 3 2h2"/></svg></button>
+      </div>
     </div>
     
     <!-- Nombre -->
@@ -5775,16 +5756,96 @@ else initSupervivencia();
 <script>
 (function() {
   const API = 'https://garrul.faviosuenosapedal.workers.dev/api/v1/comments';
+const COUNTRIES = [
+  {code:'AF',flag:'🇦🇫',name:'Afganistán'},{code:'AL',flag:'🇦🇱',name:'Albania'},{code:'DZ',flag:'🇩🇿',name:'Argelia'},
+  {code:'AD',flag:'🇦🇩',name:'Andorra'},{code:'AO',flag:'🇦🇴',name:'Angola'},{code:'AG',flag:'🇦🇬',name:'Antigua y Barbuda'},
+  {code:'AR',flag:'🇦🇷',name:'Argentina'},{code:'AM',flag:'🇦🇲',name:'Armenia'},{code:'AU',flag:'🇦🇺',name:'Australia'},
+  {code:'AT',flag:'🇦🇹',name:'Austria'},{code:'AZ',flag:'🇦🇿',name:'Azerbaiyán'},{code:'BS',flag:'🇧🇸',name:'Bahamas'},
+  {code:'BH',flag:'🇧🇭',name:'Baréin'},{code:'BD',flag:'🇧🇩',name:'Bangladés'},{code:'BB',flag:'🇧🇧',name:'Barbados'},
+  {code:'BY',flag:'🇧🇾',name:'Bielorrusia'},{code:'BE',flag:'🇧🇪',name:'Bélgica'},{code:'BZ',flag:'🇧🇿',name:'Belice'},
+  {code:'BJ',flag:'🇧🇯',name:'Benín'},{code:'BT',flag:'🇧🇹',name:'Bután'},{code:'BO',flag:'🇧🇴',name:'Bolivia'},
+  {code:'BA',flag:'🇧🇦',name:'Bosnia y Herzegovina'},{code:'BW',flag:'🇧🇼',name:'Botsuana'},{code:'BR',flag:'🇧🇷',name:'Brasil'},
+  {code:'BN',flag:'🇧🇳',name:'Brunéi'},{code:'BG',flag:'🇧🇬',name:'Bulgaria'},{code:'BF',flag:'🇧🇫',name:'Burkina Faso'},
+  {code:'BI',flag:'🇧🇮',name:'Burundi'},{code:'CV',flag:'🇨🇻',name:'Cabo Verde'},{code:'KH',flag:'🇰🇭',name:'Camboya'},
+  {code:'CM',flag:'🇨🇲',name:'Camerún'},{code:'CA',flag:'🇨🇦',name:'Canadá'},{code:'CF',flag:'🇨🇫',name:'República Centroafricana'},
+  {code:'TD',flag:'🇹🇩',name:'Chad'},{code:'CL',flag:'🇨🇱',name:'Chile'},{code:'CN',flag:'🇨🇳',name:'China'},
+  {code:'CO',flag:'🇨🇴',name:'Colombia'},{code:'KM',flag:'🇰🇲',name:'Comoras'},{code:'CG',flag:'🇨🇬',name:'Congo'},
+  {code:'CD',flag:'🇨🇩',name:'República Democrática del Congo'},{code:'CR',flag:'🇨🇷',name:'Costa Rica'},
+  {code:'CI',flag:'🇨🇮',name:'Costa de Marfil'},{code:'HR',flag:'🇭🇷',name:'Croacia'},{code:'CU',flag:'🇨🇺',name:'Cuba'},
+  {code:'CY',flag:'🇨🇾',name:'Chipre'},{code:'CZ',flag:'🇨🇿',name:'República Checa'},{code:'DK',flag:'🇩🇰',name:'Dinamarca'},
+  {code:'DJ',flag:'🇩🇯',name:'Yibuti'},{code:'DM',flag:'🇩🇲',name:'Dominica'},{code:'DO',flag:'🇩🇴',name:'República Dominicana'},
+  {code:'EC',flag:'🇪🇨',name:'Ecuador'},{code:'EG',flag:'🇪🇬',name:'Egipto'},{code:'SV',flag:'🇸🇻',name:'El Salvador'},
+  {code:'GQ',flag:'🇬🇶',name:'Guinea Ecuatorial'},{code:'ER',flag:'🇪🇷',name:'Eritrea'},{code:'EE',flag:'🇪🇪',name:'Estonia'},
+  {code:'SZ',flag:'🇸🇿',name:'Esuatini'},{code:'ET',flag:'🇪🇹',name:'Etiopía'},{code:'FJ',flag:'🇫🇯',name:'Fiyi'},
+  {code:'FI',flag:'🇫🇮',name:'Finlandia'},{code:'FR',flag:'🇫🇷',name:'Francia'},{code:'GA',flag:'🇬🇦',name:'Gabón'},
+  {code:'GM',flag:'🇬🇲',name:'Gambia'},{code:'GE',flag:'🇬🇪',name:'Georgia'},{code:'DE',flag:'🇩🇪',name:'Alemania'},
+  {code:'GH',flag:'🇬🇭',name:'Ghana'},{code:'GR',flag:'🇬🇷',name:'Grecia'},{code:'GD',flag:'🇬🇩',name:'Granada'},
+  {code:'GT',flag:'🇬🇹',name:'Guatemala'},{code:'GN',flag:'🇬🇳',name:'Guinea'},{code:'GW',flag:'🇬🇼',name:'Guinea-Bisáu'},
+  {code:'GY',flag:'🇬🇾',name:'Guyana'},{code:'HT',flag:'🇭🇹',name:'Haití'},{code:'HN',flag:'🇭🇳',name:'Honduras'},
+  {code:'HU',flag:'🇭🇺',name:'Hungría'},{code:'IS',flag:'🇮🇸',name:'Islandia'},{code:'IN',flag:'🇮🇳',name:'India'},
+  {code:'ID',flag:'🇮🇩',name:'Indonesia'},{code:'IR',flag:'🇮🇷',name:'Irán'},{code:'IQ',flag:'🇮🇶',name:'Irak'},
+  {code:'IE',flag:'🇮🇪',name:'Irlanda'},{code:'IL',flag:'🇮🇱',name:'Israel'},{code:'IT',flag:'🇮🇹',name:'Italia'},
+  {code:'JM',flag:'🇯🇲',name:'Jamaica'},{code:'JP',flag:'🇯🇵',name:'Japón'},{code:'JO',flag:'🇯🇴',name:'Jordania'},
+  {code:'KZ',flag:'🇰🇿',name:'Kazajistán'},{code:'KE',flag:'🇰🇪',name:'Kenia'},{code:'KI',flag:'🇰🇮',name:'Kiribati'},
+  {code:'KP',flag:'🇰🇵',name:'Corea del Norte'},{code:'KR',flag:'🇰🇷',name:'Corea del Sur'},{code:'KW',flag:'🇰🇼',name:'Kuwait'},
+  {code:'KG',flag:'🇰🇬',name:'Kirguistán'},{code:'LA',flag:'🇱🇦',name:'Laos'},{code:'LV',flag:'🇱🇻',name:'Letonia'},
+  {code:'LB',flag:'🇱🇧',name:'Líbano'},{code:'LS',flag:'🇱🇸',name:'Lesoto'},{code:'LR',flag:'🇱🇷',name:'Liberia'},
+  {code:'LY',flag:'🇱🇾',name:'Libia'},{code:'LI',flag:'🇱🇮',name:'Liechtenstein'},{code:'LT',flag:'🇱🇹',name:'Lituania'},
+  {code:'LU',flag:'🇱🇺',name:'Luxemburgo'},{code:'MG',flag:'🇲🇬',name:'Madagascar'},{code:'MW',flag:'🇲🇼',name:'Malaui'},
+  {code:'MY',flag:'🇲🇾',name:'Malasia'},{code:'MV',flag:'🇲🇻',name:'Maldivas'},{code:'ML',flag:'🇲🇱',name:'Malí'},
+  {code:'MT',flag:'🇲🇹',name:'Malta'},{code:'MH',flag:'🇲🇭',name:'Islas Marshall'},{code:'MR',flag:'🇲🇷',name:'Mauritania'},
+  {code:'MU',flag:'🇲🇺',name:'Mauricio'},{code:'MX',flag:'🇲🇽',name:'México'},{code:'FM',flag:'🇫🇲',name:'Micronesia'},
+  {code:'MD',flag:'🇲🇩',name:'Moldavia'},{code:'MC',flag:'🇲🇨',name:'Mónaco'},{code:'MN',flag:'🇲🇳',name:'Mongolia'},
+  {code:'ME',flag:'🇲🇪',name:'Montenegro'},{code:'MA',flag:'🇲🇦',name:'Marruecos'},{code:'MZ',flag:'🇲🇿',name:'Mozambique'},
+  {code:'MM',flag:'🇲🇲',name:'Birmania'},{code:'NA',flag:'🇳🇦',name:'Namibia'},{code:'NR',flag:'🇳🇷',name:'Nauru'},
+  {code:'NP',flag:'🇳🇵',name:'Nepal'},{code:'NL',flag:'🇳🇱',name:'Países Bajos'},{code:'NZ',flag:'🇳🇿',name:'Nueva Zelanda'},
+  {code:'NI',flag:'🇳🇮',name:'Nicaragua'},{code:'NE',flag:'🇳🇪',name:'Níger'},{code:'NG',flag:'🇳🇬',name:'Nigeria'},
+  {code:'MK',flag:'🇲🇰',name:'Macedonia del Norte'},{code:'NO',flag:'🇳🇴',name:'Noruega'},{code:'OM',flag:'🇴🇲',name:'Omán'},
+  {code:'PK',flag:'🇵🇰',name:'Pakistán'},{code:'PW',flag:'🇵🇼',name:'Palaos'},{code:'PS',flag:'🇵🇸',name:'Palestina'},
+  {code:'PA',flag:'🇵🇦',name:'Panamá'},{code:'PG',flag:'🇵🇬',name:'Papúa Nueva Guinea'},{code:'PY',flag:'🇵🇾',name:'Paraguay'},
+  {code:'PE',flag:'🇵🇪',name:'Perú'},{code:'PH',flag:'🇵🇭',name:'Filipinas'},{code:'PL',flag:'🇵🇱',name:'Polonia'},
+  {code:'PT',flag:'🇵🇹',name:'Portugal'},{code:'QA',flag:'🇶🇦',name:'Catar'},{code:'RO',flag:'🇷🇴',name:'Rumania'},
+  {code:'RU',flag:'🇷🇺',name:'Rusia'},{code:'RW',flag:'🇷🇼',name:'Ruanda'},{code:'KN',flag:'🇰🇳',name:'San Cristóbal y Nieves'},
+  {code:'LC',flag:'🇱🇨',name:'Santa Lucía'},{code:'VC',flag:'🇻🇨',name:'San Vicente y las Granadinas'},{code:'WS',flag:'🇼🇸',name:'Samoa'},
+  {code:'SM',flag:'🇸🇲',name:'San Marino'},{code:'ST',flag:'🇸🇹',name:'Santo Tomé y Príncipe'},{code:'SA',flag:'🇸🇦',name:'Arabia Saudita'},
+  {code:'SN',flag:'🇸🇳',name:'Senegal'},{code:'RS',flag:'🇷🇸',name:'Serbia'},{code:'SC',flag:'🇸🇨',name:'Seychelles'},
+  {code:'SL',flag:'🇸🇱',name:'Sierra Leona'},{code:'SG',flag:'🇸🇬',name:'Singapur'},{code:'SK',flag:'🇸🇰',name:'Eslovaquia'},
+  {code:'SI',flag:'🇸🇮',name:'Eslovenia'},{code:'SB',flag:'🇸🇧',name:'Islas Salomón'},{code:'SO',flag:'🇸🇴',name:'Somalia'},
+  {code:'ZA',flag:'🇿🇦',name:'Sudáfrica'},{code:'SS',flag:'🇸🇸',name:'Sudán del Sur'},{code:'ES',flag:'🇪🇸',name:'España'},
+  {code:'LK',flag:'🇱🇰',name:'Sri Lanka'},{code:'SD',flag:'🇸🇩',name:'Sudán'},{code:'SR',flag:'🇸🇷',name:'Surinam'},
+  {code:'SE',flag:'🇸🇪',name:'Suecia'},{code:'CH',flag:'🇨🇭',name:'Suiza'},{code:'SY',flag:'🇸🇾',name:'Siria'},
+  {code:'TW',flag:'🇹🇼',name:'Taiwán'},{code:'TJ',flag:'🇹🇯',name:'Tayikistán'},{code:'TZ',flag:'🇹🇿',name:'Tanzania'},
+  {code:'TH',flag:'🇹🇭',name:'Tailandia'},{code:'TL',flag:'🇹🇱',name:'Timor Oriental'},{code:'TG',flag:'🇹🇬',name:'Togo'},
+  {code:'TO',flag:'🇹🇴',name:'Tonga'},{code:'TT',flag:'🇹🇹',name:'Trinidad y Tobago'},{code:'TN',flag:'🇹🇳',name:'Túnez'},
+  {code:'TR',flag:'🇹🇷',name:'Turquía'},{code:'TM',flag:'🇹🇲',name:'Turkmenistán'},{code:'TV',flag:'🇹🇻',name:'Tuvalu'},
+  {code:'UG',flag:'🇺🇬',name:'Uganda'},{code:'UA',flag:'🇺🇦',name:'Ucrania'},{code:'AE',flag:'🇦🇪',name:'Emiratos Árabes Unidos'},
+  {code:'GB',flag:'🇬🇧',name:'Reino Unido'},{code:'US',flag:'🇺🇸',name:'Estados Unidos'},{code:'UY',flag:'🇺🇾',name:'Uruguay'},
+  {code:'UZ',flag:'🇺🇿',name:'Uzbekistán'},{code:'VU',flag:'🇻🇺',name:'Vanuatu'},{code:'VA',flag:'🇻🇦',name:'Vaticano'},
+  {code:'VE',flag:'🇻🇪',name:'Venezuela'},{code:'VN',flag:'🇻🇳',name:'Vietnam'},{code:'YE',flag:'🇾🇪',name:'Yemen'},
+  {code:'ZM',flag:'🇿🇲',name:'Zambia'},{code:'ZW',flag:'🇿🇼',name:'Zimbabue'},{code:'🌍',flag:'🌍',name:'Otro'}
+];
+const countrySelect = document.getElementById('review-country');
+COUNTRIES.forEach(c => {
+  const opt = document.createElement('option');
+  opt.value = c.flag;
+  opt.textContent = c.flag + ' ' + c.name;
+  countrySelect.appendChild(opt);
+});
   const SLUG = 'visor';
   
-  // Rating bicicletas
+  // Rating bicicletas (cuadrados tipo Trustpilot)
   let currentRating = 0;
-  document.querySelectorAll('.bike-btn').forEach(btn => {
+  document.querySelectorAll('.bike-box').forEach(btn => {
     btn.addEventListener('click', function() {
       currentRating = parseInt(this.dataset.rating);
-      document.querySelectorAll('.bike-btn').forEach((b, i) => {
-        b.classList.toggle('opacity-40', i >= currentRating);
-        b.classList.toggle('opacity-100', i < currentRating);
+      document.querySelectorAll('.bike-box').forEach((b, i) => {
+        if (i < currentRating) {
+          b.classList.remove('border-gray-300', 'bg-gray-100', 'text-gray-600');
+          b.classList.add('border-emerald-500', 'bg-emerald-500', 'text-white');
+        } else {
+          b.classList.remove('border-emerald-500', 'bg-emerald-500', 'text-white');
+          b.classList.add('border-gray-300', 'bg-gray-100', 'text-gray-600');
+        }
       });
     });
   });
