@@ -5524,21 +5524,22 @@ else initSupervivencia();
 <!-- Botón flotante + Modal de comentarios Garrul -->
 <button id="comments-fab" aria-label="Ver comentarios" style="position:fixed;top:5rem;right:1rem;z-index:9998;width:36px;height:36px;border-radius:6px;background:#4a3c2e;border:1px solid #3d3126;color:#f4f2ed;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center">💬</button>
 <div id="comments-modal" class="fixed inset-0 z-[10000] hidden items-center justify-center bg-black/50 backdrop-blur-sm">
-  <div class="bg-[#f4f2ed] w-[min(94vw,680px)] max-h-[86vh] overflow-y-auto rounded-2xl border border-[#d6d0c4] shadow-2xl animate-[grIn_.18s_ease-out]">
+  <div class="bg-[#f4f2ed] w-[min(96vw,920px)] max-h-[92vh] overflow-y-auto rounded-2xl border border-[#d6d0c4] shadow-2xl animate-[grIn_.18s_ease-out]">
     <div class="sticky top-0 flex items-center justify-between px-4 py-3 bg-[#4a3c2e] rounded-t-lg">
       <h3 class="text-white font-bold font-mono text-sm">💬 Comentarios de la comunidad</h3>
       <button id="close-comments-modal" class="text-slate-300 hover:text-white text-xl leading-none">×</button>
     </div>
-    <div class="p-4 space-y-4 max-h-[60vh] overflow-y-auto">
+    <div class="p-5 space-y-4">
   <!-- Formulario de review -->
   <div class="bg-[#f4f2ed] rounded-lg p-4 border border-[#d6d0c4]">
-    <h4 class="text-sm font-bold text-[#4a3c2e] mb-3">Dejá tu review</h4>
-    <div class="mb-3">
-      <button id="gh-login" class="w-full px-4 py-2 rounded-lg bg-[#24292e] text-white font-semibold hover:bg-[#1a1f23] transition-colors flex items-center justify-center gap-2">
-        <svg class="w-5 h-5" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        Publicar con GitHub
+    <h4 class="text-sm font-bold text-[#4a3c2e] mb-2">Dejá tu review</h4>
+    <p class="text-xs text-gray-600 mb-2">¿Tenés cuenta en GitHub? Iniciá sesión para publicar con identidad verificada. También podés comentar como invitado.</p>
+    <div class="flex items-center justify-between mb-3">
+      <button id="gh-login" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#24292e] text-white text-xs font-semibold hover:bg-[#1a1f23] transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
       </button>
-      <div id="gh-status" class="text-xs mt-1 text-gray-600"></div>
+      <div id="gh-status" class="text-xs text-gray-600"></div>
     </div>
     
 <select id="review-country" class="w-full px-3 py-2 rounded-lg border border-[#d6d0c4] bg-white text-sm mb-3 text-gray-900"></select>
@@ -5692,19 +5693,7 @@ else initSupervivencia();
       hs.textContent = '.gr-signin{display:none !important}';
       sr.appendChild(hs);
     }
-    // Enlazar nuestro botón GitHub al flujo nativo
-    var ghBtn = document.getElementById('gh-login-btn');
-    if (ghBtn) {
-      ghBtn.onclick = function(){
-        var nat = sr.querySelector('.gr-signin button');
-        if (nat) nat.click();
-        else {
-          var api = document.getElementById('garrul').dataset.api;
-          var ret = encodeURIComponent(window.location.origin);
-          window.open(api + '/api/v1/auth/github/start?return=' + ret, 'garrul-oauth', 'width=520,height=640');
-        }
-      };
-    }
+
   }
 
   function styleCards(){
@@ -5858,6 +5847,32 @@ COUNTRIES.forEach(c => {
   });
   
   // Publicar review
+  const GARRUL_ORIGIN = API.replace(/\/api\/v1\/comments$/, '');
+  async function checkGhSession() {
+    try {
+      const r = await fetch(GARRUL_ORIGIN + '/api/v1/bootstrap?slug=' + SLUG, { credentials: 'include' });
+      const j = await r.json();
+      const ghStatus = document.getElementById('gh-status');
+      const ghNameInput = document.getElementById('review-name');
+      if (j && j.me && j.me.name) {
+        const ghBtn = document.getElementById('gh-login');
+        if (ghBtn) ghBtn.style.display = 'none';
+        if (ghStatus) ghStatus.textContent = '✓ Publicando como ' + j.me.name + ' (GitHub)';
+        if (ghNameInput && !ghNameInput.value) ghNameInput.value = j.me.name;
+      } else if (ghStatus) {
+        ghStatus.textContent = '';
+      }
+    } catch (e) { /* sin sesión */ }
+  }
+  checkGhSession();
+  // Handler botón GitHub
+  const ghBtnNew = document.getElementById('gh-login');
+  if (ghBtnNew) {
+    ghBtnNew.addEventListener('click', () => {
+      const ret = encodeURIComponent(window.location.href);
+      window.location.href = GARRUL_ORIGIN + '/api/v1/auth/github/start?return=' + ret;
+    });
+  }
   document.getElementById('publish-review').addEventListener('click', async function() {
     const country = document.getElementById('review-country').value;
     const name = document.getElementById('review-name').value.trim() || 'Anónimo';
