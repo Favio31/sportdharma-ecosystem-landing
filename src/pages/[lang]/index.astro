@@ -36,6 +36,26 @@ const mockupReviews = [
   { author: { name: 'Laura S.' }, body_html: '<p>Perfecto para planificar rutas largas. El clima por tramos me salvó varias veces en Europa.</p>', created_at: Date.now() - 14*24*60*60*1000, country: '🇪🇸' }
 ];
 const displayReviews = reviews.length >= 3 ? reviews.slice(0, 3) : [...reviews, ...mockupReviews.slice(0, 3 - reviews.length)];
+const colorClasses = ['bg-emerald-100 text-emerald-700','bg-blue-100 text-blue-700','bg-purple-100 text-purple-700'];
+function bikeStarsHTML(n){
+  const svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h-3l-2 4-3-2-2 3M9 17h3l2-4 3 2h2"/></svg>';
+  let out='';
+  for(let k=1;k<=5;k++){
+    const filled = k<=Math.round(n);
+    out += `<span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:5px;background:${filled?'#ecfdf5':'#f3f4f6'};color:${filled?'#10b981':'#d1d5db'}">${svg}</span>`;
+  }
+  return out;
+}
+const displayCards = displayReviews.map((review, i) => {
+  const country = review.country || (review.author.name.match(/🇦🇷|🇲🇽|🇪🇸|🌍/g) || ['🌍'])[0];
+  const bikes = (review.body_html.match(/🚲/g) || []).length || 5;
+  const cleanName = review.author.name.replace(/[🇦🇷🇲🇽🇪🇸🌍]/g,'').trim() || 'Anónimo';
+  const cleanBody = review.body_html.replace(/<[^>]+>/g,'').replace(/🚲/g,'').trim();
+  const initials = cleanName.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
+  const daysAgo = Math.floor((Date.now()-review.created_at)/86400000);
+  const timeLabel = daysAgo<=0?'hoy':daysAgo===1?'ayer':daysAgo<7?`hace ${daysAgo} días`:daysAgo<30?`hace ${Math.floor(daysAgo/7)} semana${Math.floor(daysAgo/7)>1?'s':''}`:`hace ${Math.floor(daysAgo/30)} mes${Math.floor(daysAgo/30)>1?'es':''}`;
+  return { initials, name: cleanName, country, timeLabel, bikes, body: cleanBody.slice(0,150)+(cleanBody.length>150?'...':''), colorClass: colorClasses[i%3] };
+});
 
 export async function getStaticPaths() {
   return [
@@ -303,38 +323,21 @@ const t = useTranslations(lang);
     <div class="text-center mb-12">
       <p class="text-emerald-400 font-mono text-xs uppercase tracking-[0.35em] mb-3">▸ LO QUE DICE LA COMUNIDAD</p>
       
-<h2 class="text-4xl md:text-5xl font-bold text-white mb-3 tracking-tight">Reviews {totalReviews} • {'🚲'.repeat(Math.round(avgBikes))} {avgBikes}</h2>
-      <p class="text-emerald-200/70 text-lg max-w-2xl mx-auto">Cicloturistas de todo el mundo evalúan el visor SportDharma</p>
-      <p class="text-emerald-200/70 text-lg max-w-2xl mx-auto">Cicloturistas de todo el mundo evalúan el visor SportDharma</p>
+<h2 class="text-4xl md:text-5xl font-bold text-white mb-3 tracking-tight">Comentarios {totalReviews} <span class="inline-flex gap-1 align-middle" set:html={bikeStarsHTML(avgBikes)}></span> {avgBikes}</h2>
+      <p class="text-emerald-200/70 text-lg max-w-2xl mx-auto">Usuarios de todo el mundo evalúan el Visor SportDharma Ecosystem</p>
     </div>
     <div class="grid md:grid-cols-3 gap-6 mb-8">
-      <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-lg hover:shadow-xl transition-shadow">
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold text-lg">MX</div>
-          <div><div class="font-bold text-gray-900">María X.</div><div class="text-xs text-gray-500">México · hace 3 días</div></div>
+      {displayCards.map(c => (
+        <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-lg hover:shadow-xl transition-shadow">
+          <div class="flex items-center gap-3 mb-4">
+            <div class={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg ${c.colorClass}`}>{c.initials}</div>
+            <div><div class="font-bold text-gray-900">{c.name}</div><div class="text-xs text-gray-500">{c.country} · {c.timeLabel}</div></div>
+          </div>
+          <div class="flex gap-1 mb-3" set:html={bikeStarsHTML(c.bikes)}></div>
+          <p class="text-gray-700 text-sm leading-relaxed mb-4">"{c.body}"</p>
+          <div class="flex gap-3 text-xs text-gray-500"><button class="hover:text-emerald-600">👍 Útil</button><button class="hover:text-red-600">🚩 Reportar</button><button class="share-btn hover:text-emerald-600">🔗 Compartir</button></div>
         </div>
-        <div class="flex gap-1 mb-3 text-emerald-600"><span>🚲</span><span>🚲</span><span>🚲</span><span>🚲</span><span>🚲</span></div>
-        <p class="text-gray-700 text-sm leading-relaxed mb-4">"Excelente visor para planificar rutas en zonas remotas. La exportación GPX funciona perfecto offline."</p>
-        <div class="flex gap-3 text-xs text-gray-500"><button class="hover:text-emerald-600">👍 Útil</button><button class="hover:text-red-600">🚩 Reportar</button><button class="share-btn hover:text-emerald-600">🔗 Compartir</button></div>
-      </div>
-      <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-lg hover:shadow-xl transition-shadow">
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-lg">JP</div>
-          <div><div class="font-bold text-gray-900">Juan P.</div><div class="text-xs text-gray-500">Argentina · hace 1 semana</div></div>
-        </div>
-        <div class="flex gap-1 mb-3 text-emerald-600"><span>🚲</span><span>🚲</span><span>🚲</span><span>🚲</span><span class="text-gray-300">🚲</span></div>
-        <p class="text-gray-700 text-sm leading-relaxed mb-4">"Muy útil para cicloturismo en Sudamérica. Las capas de CycOSM y Waymarked Trails son geniales."</p>
-        <div class="flex gap-3 text-xs text-gray-500"><button class="hover:text-emerald-600">👍 Útil</button><button class="hover:text-red-600">🚩 Reportar</button><button class="share-btn hover:text-emerald-600">🔗 Compartir</button></div>
-      </div>
-      <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-lg hover:shadow-xl transition-shadow">
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center text-purple-700 font-bold text-lg">LS</div>
-          <div><div class="font-bold text-gray-900">Laura S.</div><div class="text-xs text-gray-500">España · hace 2 semanas</div></div>
-        </div>
-        <div class="flex gap-1 mb-3 text-emerald-600"><span>🚲</span><span>🚲</span><span>🚲</span><span>🚲</span><span>🚲</span></div>
-        <p class="text-gray-700 text-sm leading-relaxed mb-4">"Perfecto para planificar rutas largas. El clima por tramos me salvó varias veces en Europa."</p>
-        <div class="flex gap-3 text-xs text-gray-500"><button class="hover:text-emerald-600">👍 Útil</button><button class="hover:text-red-600">🚩 Reportar</button><button class="share-btn hover:text-emerald-600">🔗 Compartir</button></div>
-      </div>
+      ))}
     </div>
     <div class="text-center">
       <button id="expand-comments" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-400 text-[#022c22] font-mono font-bold text-sm hover:bg-emerald-300 transition-colors shadow-[0_0_20px_rgba(16,185,129,0.6)]">
