@@ -289,7 +289,7 @@
     "f7_title": "MASF: curación inteligente con modelos locales",
     "f7_desc": "Multi-Agent Swarm Framework con qwen2.5 y qwen3. Extracción, validación y publicación asistida por IA, con supervisión humana final. Grounding verificable con citas textuales.",
     "placeholder_title": "Software 100% open source",
-    "placeholder_desc": "GNU AGPLv3 para el cÃ³digo, CC-BY-SA 4.0 para la documentaciÃ³n. Software soberano, auditado y libre de dependencias propietarias."
+    "placeholder_desc": "GNU AGPL-3.0 para el cÃ³digo, CC-BY-SA 4.0 para la documentaciÃ³n. Software soberano, auditado y libre de dependencias propietarias."
   },
   "app": {
     "page_title": "App Móvil | SportDharma Ecosystem",
@@ -329,7 +329,7 @@
     "alt_image": "Interfaz del sistema MASF",
     "caption": "Interfaz del Motor MASF en acción",
     "f5_title": "FOSS, OPEX Mínimo y Offline-First",
-    "f5_desc": "El código opera bajo GNU AGPLv3 y la documentación bajo CC-BY-SA 4.0. La extracción y validación ocurren sobre snapshots locales, produciendo JSON que la app y la web sirven directamente."
+    "f5_desc": "El código opera bajo GNU AGPL-3.0 y la documentación bajo CC-BY-SA 4.0. La extracción y validación ocurren sobre snapshots locales, produciendo JSON que la app y la web sirven directamente."
   },
   "ecosistema": {
     "page_title": "Ecosistema | SportDharma",

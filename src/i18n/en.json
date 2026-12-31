@@ -323,7 +323,7 @@
     "alt_image": "MASF system interface",
     "caption": "MASF Engine interface in action",
     "f5_title": "FOSS, OPEX Mínimo y Offline-First",
-    "f5_desc": "El código opera bajo GNU AGPLv3 y la documentación bajo CC-BY-SA 4.0. La extracción y validación ocurren sobre snapshots locales, produciendo JSON que la app y la web sirven directamente."
+    "f5_desc": "El código opera bajo GNU AGPL-3.0 y la documentación bajo CC-BY-SA 4.0. La extracción y validación ocurren sobre snapshots locales, produciendo JSON que la app y la web sirven directamente."
   },
   "ecosistema": {
     "page_title": "Ecosystem | SportDharma",
