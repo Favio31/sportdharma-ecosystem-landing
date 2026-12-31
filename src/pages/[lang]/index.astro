@@ -57,6 +57,17 @@ const displayCards = displayReviews.map((review, i) => {
   return { initials, name: cleanName, country, timeLabel, bikes, body: cleanBody.slice(0,150)+(cleanBody.length>150?'...':''), colorClass: colorClasses[i%3] };
 });
 
+const allCards = reviews.map((review, i) => {
+  const country = review.country || (review.author.name.match(/🇦🇷|🇲🇽|🇪🇸|🌍/g) || ['🌍'])[0];
+  const bikes = (review.body_html.match(/🚲/g) || []).length || 5;
+  const cleanName = review.author.name.replace(/[🇦🇷🇲🇽🇪🇸🌍]/g,'').trim() || 'Anónimo';
+  const cleanBody = review.body_html.replace(/<[^>]+>/g,'').replace(/🚲/g,'').trim();
+  const daysAgo = Math.floor((Date.now()-review.created_at)/86400000);
+  let timeLabel = 'hoy';
+  if (daysAgo === 1) { timeLabel = 'ayer'; } else if (daysAgo < 7) { timeLabel = `hace ${daysAgo} días`; } else if (daysAgo < 30) { timeLabel = `hace ${Math.floor(daysAgo/7)} semana${Math.floor(daysAgo/7)>1?'s':''}`; } else { timeLabel = `hace ${Math.floor(daysAgo/30)} mes${Math.floor(daysAgo/30)>1?'es':''}`; }
+  return { name: cleanName, country, timeLabel, bikes, body: cleanBody };
+});
+
 export async function getStaticPaths() {
   return [
     { params: { lang: 'es' } },
@@ -323,7 +334,7 @@ const t = useTranslations(lang);
     <div class="text-center mb-12">
       <p class="text-emerald-400 font-mono text-xs uppercase tracking-[0.35em] mb-3">▸ LO QUE DICE LA COMUNIDAD</p>
       
-<h2 class="text-4xl md:text-5xl font-bold text-white mb-3 tracking-tight">Comentarios {totalReviews} <span class="inline-flex gap-1 align-middle" set:html={bikeStarsHTML(avgBikes)}></span> {avgBikes}</h2>
+<h2 class="text-4xl md:text-5xl font-bold text-white mb-3 tracking-tight">Comentarios y Sugerencias <span class="inline-block bg-white/10 border border-white/20 rounded px-3 py-1 mx-2">{totalReviews}</span> <span class="inline-flex gap-1 align-middle" set:html={bikeStarsHTML(avgBikes)}></span> <span class="inline-block bg-white/10 border border-white/20 rounded px-3 py-1 mx-2">{avgBikes}</span></h2>
       <p class="text-emerald-200/70 text-lg max-w-2xl mx-auto">Usuarios de todo el mundo evalúan el Visor SportDharma Ecosystem</p>
     </div>
     <div class="grid md:grid-cols-3 gap-6 mb-8">
@@ -346,10 +357,20 @@ const t = useTranslations(lang);
       </button>
     </div>
     <div id="full-comments" class="hidden mt-8 bg-white rounded-2xl p-6 shadow-2xl">
-      <div id="garrul-home" data-theme="light" data-lang="es" data-slug="visor" data-api="https://garrul.faviosuenosapedal.workers.dev"></div>
-      <script src="https://garrul.faviosuenosapedal.workers.dev/embed.js" defer></script>
-    </div>
-  </div>
+      <h3 class="text-xl font-bold text-gray-900 mb-4">Todos los comentarios ({allCards.length})</h3>
+      <div class="space-y-4">
+        {allCards.map(c => (
+          <div class="border border-gray-200 rounded-lg p-4">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="font-bold text-gray-900">{c.name}</div>
+              <div class="text-xs text-gray-500">{c.country} · {c.timeLabel}</div>
+            </div>
+            <div class="flex gap-1 mb-2" set:html={bikeStarsHTML(c.bikes)}></div>
+            <p class="text-gray-700 text-sm">"{c.body}"</p>
+          </div>
+        ))}
+      </div>
+    </div>  </div>
   <script is:inline>
     (function() {
       var btn = document.getElementById('expand-comments');
