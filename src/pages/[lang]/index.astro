@@ -16,6 +16,27 @@ import MapViewer from '../../components/MapViewer.astro';
 import GruposCiclistasSection from '../../components/GruposCiclistasSection.astro';
 import ComparteTuRutaSection from '../../components/ComparteTuRutaSection.astro';
 
+// Fetch reviews reales de Garrul (build-time)
+const GARRUL_API = 'https://garrul.faviosuenosapedal.workers.dev';
+let reviewsData = { threads: [], post: null };
+try {
+  const res = await fetch(GARRUL_API + '/api/v1/comments?slug=visor', { headers: { 'Origin': 'https://sportdharmaecosystem.com' } });
+  if (res.ok) reviewsData = await res.json();
+} catch (e) { /* fallback a mockup si falla */ }
+const reviews = reviewsData.threads || [];
+const totalReviews = reviews.length;
+let totalBikes = 0;
+reviews.forEach(r => { const m = r.body_html.match(/🚲/g); if (m) totalBikes += m.length; });
+const avgBikes = totalReviews > 0 ? (totalBikes / totalReviews).toFixed(1) : '0';
+
+// Fallback mockup si hay < 3 reviews reales
+const mockupReviews = [
+  { author: { name: 'María X.' }, body_html: '<p>Excelente visor para planificar rutas en zonas remotas. La exportación GPX funciona perfecto offline.</p>', created_at: Date.now() - 3*24*60*60*1000, country: '🇲🇽' },
+  { author: { name: 'Juan P.' }, body_html: '<p>Muy útil para cicloturismo en Sudamérica. Las capas de CycOSM y Waymarked Trails son geniales.</p>', created_at: Date.now() - 7*24*60*60*1000, country: '🇦🇷' },
+  { author: { name: 'Laura S.' }, body_html: '<p>Perfecto para planificar rutas largas. El clima por tramos me salvó varias veces en Europa.</p>', created_at: Date.now() - 14*24*60*60*1000, country: '🇪🇸' }
+];
+const displayReviews = reviews.length >= 3 ? reviews.slice(0, 3) : [...reviews, ...mockupReviews.slice(0, 3 - reviews.length)];
+
 export async function getStaticPaths() {
   return [
     { params: { lang: 'es' } },
@@ -281,7 +302,9 @@ const t = useTranslations(lang);
   <div class="relative max-w-6xl mx-auto">
     <div class="text-center mb-12">
       <p class="text-emerald-400 font-mono text-xs uppercase tracking-[0.35em] mb-3">▸ LO QUE DICE LA COMUNIDAD</p>
-      <h2 class="text-4xl md:text-5xl font-bold text-white mb-3 tracking-tight">Opiniones de ciclistas reales</h2>
+      
+<h2 class="text-4xl md:text-5xl font-bold text-white mb-3 tracking-tight">Reviews {totalReviews} • {'🚲'.repeat(Math.round(avgBikes))} {avgBikes}</h2>
+      <p class="text-emerald-200/70 text-lg max-w-2xl mx-auto">Cicloturistas de todo el mundo evalúan el visor SportDharma</p>
       <p class="text-emerald-200/70 text-lg max-w-2xl mx-auto">Cicloturistas de todo el mundo evalúan el visor SportDharma</p>
     </div>
     <div class="grid md:grid-cols-3 gap-6 mb-8">
