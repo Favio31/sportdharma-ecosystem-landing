@@ -65,7 +65,8 @@ const allCards = reviews.map((review, i) => {
   const daysAgo = Math.floor((Date.now()-review.created_at)/86400000);
   let timeLabel = 'hoy';
   if (daysAgo === 1) { timeLabel = 'ayer'; } else if (daysAgo < 7) { timeLabel = `hace ${daysAgo} días`; } else if (daysAgo < 30) { timeLabel = `hace ${Math.floor(daysAgo/7)} semana${Math.floor(daysAgo/7)>1?'s':''}`; } else { timeLabel = `hace ${Math.floor(daysAgo/30)} mes${Math.floor(daysAgo/30)>1?'es':''}`; }
-  return { name: cleanName, country, timeLabel, bikes, body: cleanBody };
+  const initials = cleanName.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
+  return { initials, name: cleanName, country, timeLabel, bikes, body: cleanBody };
 });
 
 export async function getStaticPaths() {
@@ -241,7 +242,7 @@ const t = useTranslations(lang);
 
 
   <!-- VISOR SPORTDHARMA ECOSYSTEM -->
-  <section class="relative overflow-hidden py-20 px-4 md:px-8 bg-gradient-to-br from-[#022c22] via-[#064e3b] to-[#030712]">
+  <section class="relative overflow-hidden pt-20 pb-64 px-4 md:px-8 bg-gradient-to-br from-[#022c22] via-[#064e3b] to-[#030712]">
     <div class="absolute inset-0 pointer-events-none opacity-[0.12]" style="background-image:linear-gradient(rgba(52,211,153,0.6) 1px,transparent 1px),linear-gradient(90deg,rgba(52,211,153,0.6) 1px,transparent 1px);background-size:32px 32px;"></div>
     <div class="absolute inset-0 pointer-events-none opacity-[0.07]" style="background-image:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(16,185,129,0.5) 3px,rgba(16,185,129,0.5) 4px);"></div>
     <style is:inline>
@@ -328,7 +329,7 @@ const t = useTranslations(lang);
   </section>
 
 <!-- COMENTARIOS DE LA COMUNIDAD -->
-<section class="relative overflow-hidden py-20 px-4 md:px-8 bg-gradient-to-br from-[#022c22] via-[#064e3b] to-[#030712]">
+<section class="relative overflow-hidden pt-20 pb-64 px-4 md:px-8 bg-gradient-to-br from-[#022c22] via-[#064e3b] to-[#030712]">
   <div class="absolute inset-0 pointer-events-none opacity-[0.12]" style="background-image:linear-gradient(rgba(52,211,153,0.6) 1px,transparent 1px),linear-gradient(90deg,rgba(52,211,153,0.6) 1px,transparent 1px);background-size:32px 32px;"></div>
   <div class="relative max-w-6xl mx-auto">
     <div class="text-center mb-12">
@@ -356,21 +357,22 @@ const t = useTranslations(lang);
         <svg class="w-4 h-4 transition-transform" id="chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
       </button>
     </div>
-    <div id="full-comments" class="hidden mt-8 bg-white rounded-2xl p-6 shadow-2xl">
-      <h3 class="text-xl font-bold text-gray-900 mb-4">Todos los comentarios ({allCards.length})</h3>
-      <div class="space-y-4">
-        {allCards.map(c => (
-          <div class="border border-gray-200 rounded-lg p-4">
-            <div class="flex items-center gap-3 mb-2">
-              <div class="font-bold text-gray-900">{c.name}</div>
-              <div class="text-xs text-gray-500">{c.country} · {c.timeLabel}</div>
+    <div id="full-comments" class="hidden mt-10 mb-20">
+      <h3 class="text-2xl font-bold text-white mb-6 text-center">Todos los comentarios ({allCards.length})</h3>
+      <div class="grid md:grid-cols-3 gap-6">
+        {allCards.slice(3).map(c => (
+          <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-lg hover:shadow-xl transition-shadow">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold text-lg">{c.initials}</div>
+              <div><div class="font-bold text-gray-900">{c.name}</div><div class="text-xs text-gray-500">{c.country} · {c.timeLabel}</div></div>
             </div>
-            <div class="flex gap-1 mb-2" set:html={bikeStarsHTML(c.bikes)}></div>
-            <p class="text-gray-700 text-sm">"{c.body}"</p>
+            <div class="flex gap-1 mb-3" set:html={bikeStarsHTML(c.bikes)}></div>
+            <p class="text-gray-700 text-sm leading-relaxed mb-4">"{c.body}"</p>
+            <div class="flex gap-3 text-xs text-gray-500"><button class="hover:text-emerald-600">👍 Útil</button><button class="hover:text-red-600">🚩 Reportar</button><button class="share-btn hover:text-emerald-600">🔗 Compartir</button></div>
           </div>
         ))}
       </div>
-    </div>  </div>
+    </div>
   <script is:inline>
     (function() {
       var btn = document.getElementById('expand-comments');
