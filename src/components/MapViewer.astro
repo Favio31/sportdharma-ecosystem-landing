@@ -1396,8 +1396,10 @@ async function updateRoutePOIs(coords) {
       if (!coords || coords.length < 2) return;
       // Calcular bbox de la ruta
       const lats = coords.map(c => c[0]), lons = coords.map(c => c[1]);
-      const minLat = Math.min(...lats) - 0.05, maxLat = Math.max(...lats) + 0.05;
-      const minLon = Math.min(...lons) - 0.05, maxLon = Math.max(...lons) + 0.05;
+      let routeLenKm = 0; for (let i = 1; i < coords.length; i++) { routeLenKm += window.haversine({lat: coords[i-1][0], lng: coords[i-1][1]}, {lat: coords[i][0], lng: coords[i][1]}); }
+      const pad = Math.min(0.2, 0.05 + (routeLenKm / 50) * 0.01);
+      const minLat = Math.min(...lats) - pad, maxLat = Math.max(...lats) + pad;
+      const minLon = Math.min(...lons) - pad, maxLon = Math.max(...lons) + pad;
       // Cargar teselas estáticas
       if (!tileIndex) {
         try { tileIndex = new Set(await getJSON(`${base}/index.json?v=2`)); }
@@ -1411,7 +1413,7 @@ async function updateRoutePOIs(coords) {
       }
       const pois = (await Promise.allSettled(jobs)).flatMap(r => r.status === "fulfilled" ? r.value : []);
       const bboxOk = pois.filter(p => p.lat >= minLat && p.lat <= maxLat && p.lon >= minLon && p.lon <= maxLon);
-      const filtered = bboxOk.filter(p => distToPolyline(p.lat, p.lon, coords) <= 2000);
+      const filtered = bboxOk.filter(p => distToPolyline(p.lat, p.lon, coords) <= 5000);
       routePOIs = filtered;
       applyPoiFilters();
       
