@@ -1157,7 +1157,7 @@ const lat2y = lat => Math.floor((1 - Math.asinh(Math.tan(lat * Math.PI / 180)) /
 const base = 'https://pub-f9f23e7fd782436c9983ea0e766f48d4.r2.dev/pois';
 
 async function getJSON(url) {
-  const cache = await caches.open('pois-static-v1');
+  const cache = await caches.open('pois-static-v2');
   try {
     const res = await fetch(url);
     if (res.ok) { await cache.put(url, res.clone()); return res.json(); }
@@ -1358,7 +1358,7 @@ async function updatePOIs() {
   const current = ++seq;
   // Sin guard de zoom: teselas estáticas son ligeras
   if (!tileIndex) {
-    try { tileIndex = new Set(await getJSON(`${base}/index.json`)); }
+    try { tileIndex = new Set(await getJSON(`${base}/index.json?v=2`)); }
     catch (err) { console.warn('POIs:', err); return; }
   }
   const b = map.getBounds();
@@ -1400,7 +1400,7 @@ async function updateRoutePOIs(coords) {
       const minLon = Math.min(...lons) - 0.05, maxLon = Math.max(...lons) + 0.05;
       // Cargar teselas estáticas
       if (!tileIndex) {
-        try { tileIndex = new Set(await getJSON(`${base}/index.json`)); }
+        try { tileIndex = new Set(await getJSON(`${base}/index.json?v=2`)); }
         catch (err) { console.warn("POIs ruta:", err); return; }
       }
       const jobs = [];
